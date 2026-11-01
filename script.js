@@ -207,13 +207,28 @@ const nav = document.getElementById('nav');
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.querySelector('.nav-links');
 
+// Scroll Progress Indicator
+const scrollProgressBar = document.getElementById('scrollProgressBar');
+function updateScrollProgress() {
+    if (!scrollProgressBar) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight > 0) {
+        const scrolled = (window.scrollY / docHeight) * 100;
+        scrollProgressBar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }
+}
+
 window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
         nav.classList.add('scrolled');
     } else {
         nav.classList.remove('scrolled');
     }
-});
+    updateScrollProgress();
+}, { passive: true });
+
+window.addEventListener('resize', updateScrollProgress);
+updateScrollProgress();
 
 function setMenu(open) {
     navToggle.classList.toggle('active', open);

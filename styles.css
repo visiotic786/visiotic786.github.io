@@ -247,7 +247,21 @@ img {
     height: 8px;
     background: #22c55e;
     border-radius: 50%;
-    animation: pulse 2s infinite;
+    position: relative;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    animation: badgeRadar 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes badgeRadar {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
 }
 
 .hero-title {
@@ -2225,8 +2239,9 @@ img {
 /* ===== Scroll Animations ===== */
 .reveal {
     opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(22px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
 }
 
 .reveal.active {
@@ -2236,8 +2251,9 @@ img {
 
 .reveal-left {
     opacity: 0;
-    transform: translateX(-40px);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-22px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
 }
 
 .reveal-left.active {
@@ -2247,8 +2263,9 @@ img {
 
 .reveal-right {
     opacity: 0;
-    transform: translateX(40px);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(22px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
 }
 
 .reveal-right.active {
@@ -2258,8 +2275,9 @@ img {
 
 .reveal-scale {
     opacity: 0;
-    transform: scale(0.9);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: scale(0.96);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
 }
 
 .reveal-scale.active {
@@ -3126,7 +3144,19 @@ main { position:relative; }
 .hero-badge { width:fit-content; }
 .hero-stats { padding-top:24px; border-top:1px solid var(--border); margin:0; gap:32px; }
 .stat-number { font-variant-numeric:tabular-nums; }
-.hero-portrait { position:relative; width:100%; max-width:460px; justify-self:end; isolation:isolate; }
+.hero-portrait {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    justify-self: end;
+    isolation: isolate;
+    animation: portraitFloat 6s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes portraitFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
 .hero-portrait::before { content:''; position:absolute; inset:20px -18px -18px 20px; border:1px solid rgba(167,139,250,.3); border-radius:120px 24px 120px 24px; z-index:-1; }
 .hero-portrait > img { display:block; width:100%; height:auto; aspect-ratio: .9; object-fit:cover; object-position:top center; border-radius:120px 24px 120px 24px; background:linear-gradient(135deg,#25203c,#13121e); border:1px solid var(--border-hover); box-shadow:0 35px 90px #0007; }
 .portrait-orbit { position:absolute; inset:-42px; border:1px solid #a78bfa12; border-radius:50%; z-index:-2; }
@@ -4974,4 +5004,129 @@ body[data-spotlight="false"] .ambient-spotlight { display: none !important; }
 }
 .nav-logo-mark i.active-icon {
     display: inline-block;
+}
+
+/* ============================================================
+   UI ENHANCEMENTS & MINIMAL ANIMATIONS
+   ============================================================ */
+
+/* Top Reading / Scroll Progress Bar */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--gradient-1);
+    z-index: 10005;
+    transition: width 0.08s ease-out;
+    box-shadow: 0 0 10px var(--accent-glow), 0 0 4px var(--accent-light);
+    pointer-events: none;
+}
+
+/* Skill Progress Bar - Shimmer Glow Sweep */
+.skill-progress {
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+    transform: translateX(-100%);
+    animation: skillGlowSweep 3s infinite ease-in-out 1.2s;
+}
+
+@keyframes skillGlowSweep {
+    0% { transform: translateX(-100%); }
+    60%, 100% { transform: translateX(450%); }
+}
+
+/* Smooth micro-interaction for cards */
+.skill-card,
+.education-card,
+.extras-card,
+.testimonial-card,
+.timeline-content {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.skill-card:hover,
+.education-card:hover,
+.extras-card:hover,
+.testimonial-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--accent-rgb), 0.38);
+    box-shadow: 0 14px 32px -10px var(--accent-glow);
+}
+
+/* Button subtle active micro-feedback */
+.btn {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.22s ease,
+                border-color 0.22s ease;
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.98) !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+.btn-outline:hover {
+    transform: translateY(-2px) scale(1.015);
+}
+
+/* Timeline interactive dot */
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.25);
+    box-shadow: 0 0 14px var(--accent-light);
+}
+
+/* Scroll to top hover polish */
+.scroll-to-top {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.3s ease,
+                visibility 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.scroll-to-top:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 12px 28px var(--accent-glow);
+}
+
+.scroll-to-top:active {
+    transform: translateY(-1px) scale(0.96);
+}
+
+/* Section tag micro-hover */
+.section-tag {
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.section-tag:hover {
+    transform: scale(1.04);
+    border-color: var(--accent-light);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .badge-dot { animation: none !important; }
+    .hero-portrait { animation: none !important; }
+    .skill-progress::after { animation: none !important; display: none !important; }
+    .scroll-progress-bar { display: none !important; }
 }
