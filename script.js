@@ -1,5 +1,3 @@
-let dialogOpener = null;
-const savedInert = new Map();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ===== Theme (light / dark) =====
@@ -166,8 +164,11 @@ for (let i = 0; i < particleCount; i++) {
     particles.push(new Particle());
 }
 
+let particleFrame;
 function animateParticles() {
-    if (document.hidden || reducedMotion) return;
+    cancelAnimationFrame(particleFrame);
+    if (document.hidden || reducedMotion || document.body.dataset.motion === 'false' ||
+        document.body.dataset.embers === 'false') return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     particles.forEach(p => {
@@ -193,7 +194,7 @@ function animateParticles() {
         }
     }
 
-    requestAnimationFrame(animateParticles);
+    particleFrame = requestAnimationFrame(animateParticles);
 }
 animateParticles();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !reducedMotion) animateParticles(); });
@@ -230,19 +231,27 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', updateScrollProgress);
 updateScrollProgress();
 
+const compactNav = matchMedia('(max-width: 960px)');
 function setMenu(open) {
     navToggle.classList.toggle('active', open);
     navLinks.classList.toggle('active', open);
     navToggle.setAttribute('aria-expanded', String(open));
-    navLinks.inert = window.innerWidth <= 768 && !open;
+    navLinks.inert = compactNav.matches && !open;
 }
-navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('active')));
-document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => setMenu(false)));
+navToggle.addEventListener('click', () => {
+    const opening = !navLinks.classList.contains('active');
+    setMenu(opening);
+    if (opening) navLinks.querySelector('a').focus({preventScroll:true});
+});
+document.querySelectorAll('.nav-link, .nav-logo, .nav-cta').forEach(link => link.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && navLinks.classList.contains('active')) { setMenu(false); navToggle.focus(); }
 });
 document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
-window.addEventListener('resize', () => setMenu(false));
+compactNav.addEventListener('change', () => setMenu(false));
+nav.addEventListener('focusout', e => {
+    if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
+});
 setMenu(false);
 
 // ===== Typing Effect =====
@@ -262,7 +271,9 @@ let charIndex = 0;
 let isDeleting = false;
 let typeSpeed = 100;
 
+let typingTimer;
 function typeEffect() {
+    if (document.body.dataset.motion === 'false') { typedText.textContent = 'VFX Artist'; return; }
     if (reducedMotion) { typedText.textContent = 'VFX Artist · 3D CGI · Filmmaker'; return; }
     const currentRole = roles[roleIndex];
 
@@ -285,11 +296,11 @@ function typeEffect() {
         typeSpeed = 500;
     }
 
-    setTimeout(typeEffect, typeSpeed);
+    typingTimer = setTimeout(typeEffect, typeSpeed);
 }
 
 // Start typing after page load
-setTimeout(typeEffect, 1000);
+typingTimer = setTimeout(typeEffect, 1000);
 
 // ===== Counter Animation =====
 const counters = document.querySelectorAll('.stat-number');
@@ -374,10 +385,18 @@ const portfolioItems = document.querySelectorAll('.portfolio-item');
 // ===== Contact Form =====
 const contactForm = document.getElementById('contactForm');
 
+const messageField = contactForm.elements.namedItem('message');
+messageField.addEventListener('input', () => messageField.setCustomValidity(''));
 contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const btn = contactForm.querySelector('.btn-submit');
+    if (btn.disabled) return;
+    if (!messageField.value.trim()) {
+        messageField.setCustomValidity('Enter a message.');
+        messageField.reportValidity();
+        return;
+    }
     const originalText = btn.innerHTML;
     const formData = new FormData(contactForm);
     const subject = String(formData.get('subject_display') || '').trim();
@@ -394,7 +413,7 @@ contactForm.addEventListener('submit', async (e) => {
             method: 'POST',
             body: formData,
             headers: { 'Accept': 'application/json' },
-            signal: AbortSignal.timeout(20000)
+            signal: window.AbortSignal?.timeout?.(20000)
         });
 
         const result = await response.json();
@@ -412,8 +431,10 @@ contactForm.addEventListener('submit', async (e) => {
         } else {
             throw new Error('Failed');
         }
-    } catch {
-        status.textContent = 'Message could not be sent. Please retry or contact me by email or WhatsApp.';
+    } catch (error) {
+        status.textContent = error.name === 'TimeoutError'
+            ? 'Delivery could not be confirmed. Please check before retrying.'
+            : 'Message could not be sent. Please retry or contact me by email or WhatsApp.';
         btn.innerHTML = '<span>Error — Try Again</span><i class="fas fa-exclamation"></i>';
         btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
 
@@ -425,45 +446,26 @@ contactForm.addEventListener('submit', async (e) => {
     }
 });
 
-// ===== Smooth Scroll for Anchor Links =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const id = this.getAttribute('href').slice(1);
-        if (!id) return;
-        const target = document.getElementById(id);
-        if (target) {
-            if (id === 'main') target.focus({preventScroll:true});
-            const offset = 80;
-            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
-            window.scrollTo({
-                top: targetPosition,
-                behavior: reducedMotion ? 'auto' : 'smooth'
-            });
-        }
-    });
+// Native fragment navigation preserves deep links, keyboard focus and history.
+const navTargets = Array.from(navLinks.querySelectorAll('a'), link => {
+    const section = document.querySelector(link.hash);
+    section.tabIndex = -1;
+    return {link, section};
 });
-
-// ===== Nav Link Active State =====
-const sections = document.querySelectorAll('section[id]');
-const navLinkElements = document.querySelectorAll('.nav-link');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        if (window.pageYOffset >= sectionTop) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinkElements.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
+function updateActiveLink() {
+    const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    for (const {link, section} of navTargets) {
+        const rect = section.getBoundingClientRect();
+        const active = atBottom ? section.id === 'contact' : rect.top <= 100 && rect.bottom > 100;
+        if (active === link.classList.contains('active')) continue;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+    }
+}
+window.addEventListener('scroll', updateActiveLink, { passive:true });
+window.addEventListener('resize', updateActiveLink);
+updateActiveLink();
 
 // ===== Intro Video Play Button =====
 const introVideo = document.getElementById('introVideo');
@@ -490,6 +492,7 @@ if (introVideo && introPlayBtn) {
     });
 
     introVideo.addEventListener('play', () => {
+        if (document.activeElement === introPlayBtn) introVideo.focus({preventScroll:true});
         introPlayBtn.classList.add('hidden');
         introVideoFrame.classList.add('video-playing');
     });
@@ -507,15 +510,15 @@ document.querySelectorAll('.video-trigger').forEach(trigger => {
         const videoId = trigger.getAttribute('data-video');
         videoFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
         videoModal.classList.add('active');
-        activateDialog(videoModal);
+        videoModal.showModal();
         document.body.style.overflow = 'hidden';
     });
 });
 
 function closeVideoModal() {
     videoModal.classList.remove('active');
-    deactivateDialog(videoModal);
-    videoFrame.src = '';
+    videoModal.close();
+    videoFrame.removeAttribute('src');
     document.body.style.overflow = '';
 }
 
@@ -527,10 +530,9 @@ videoModal.addEventListener('click', (e) => {
     }
 });
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && videoModal.classList.contains('active')) {
-        closeVideoModal();
-    }
+videoModal.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeVideoModal();
 });
 
 // ===== Project Detail Modal =====
@@ -1038,11 +1040,22 @@ async function openProjectDetail(projectKey) {
     projectDetailContent.innerHTML = `
         ${headerHTML}
         <span class="project-detail-category">${project.category}</span>
-        <h2>${project.title}</h2>
+        <h2 id="projectModalTitle">${project.title}</h2>
         <p class="project-detail-subtitle">${project.subtitle}</p>
         ${sectionsHTML}
         ${viewMoreHTML}
     `;
+
+    projectDetailContent.querySelectorAll('div.yt-video-item').forEach(item => {
+        item.setAttribute('role', 'button');
+        item.tabIndex = 0;
+        item.addEventListener('keydown', e => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                item.click();
+            }
+        });
+    });
 
     // Fetch live YouTube stats for channel projects
     if (project.channelHeader) {
@@ -1053,13 +1066,13 @@ async function openProjectDetail(projectKey) {
 
     projectModalContent.scrollTop = 0;
     projectModal.classList.add('active');
-    activateDialog(projectModal);
+    projectModal.showModal();
     document.body.style.overflow = 'hidden';
 }
 
 function closeProjectModal() {
     projectModal.classList.remove('active');
-    deactivateDialog(projectModal);
+    projectModal.close();
     projectDetailContent.innerHTML = '';
     document.body.style.overflow = '';
 }
@@ -1072,15 +1085,9 @@ projectModal.addEventListener('click', (e) => {
     }
 });
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        if (projectModal.classList.contains('active')) {
-            closeProjectModal();
-        }
-        if (videoModal.classList.contains('active')) {
-            closeVideoModal();
-        }
-    }
+projectModal.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeProjectModal();
 });
 
 // Open project detail when clicking portfolio card button
@@ -1137,49 +1144,6 @@ document.querySelectorAll('.portfolio-image').forEach(image => {
 });
 document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
-// Scroll to top button
-const scrollToTopBtn = document.getElementById('scrollToTop');
-if (scrollToTopBtn) {
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 400) {
-            scrollToTopBtn.classList.add('visible');
-        } else {
-            scrollToTopBtn.classList.remove('visible');
-        }
-    });
-    scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? 'auto' : 'smooth'
-        });
-    });
-}
-
-// Dialog focus is contained and restored; the background cannot receive clicks or focus.
-function activateDialog(dialog) {
-    dialogOpener = document.activeElement;
-    dialog.setAttribute('aria-hidden', 'false');
-    Array.from(document.body.children).forEach(el => {
-        if (el !== dialog && el.tagName !== 'SCRIPT') { savedInert.set(el, el.inert); el.inert = true; }
-    });
-    dialog.querySelector('button').focus();
-}
-function deactivateDialog(dialog) {
-    dialog.setAttribute('aria-hidden', 'true');
-    savedInert.forEach((value, el) => el.inert = value);
-    savedInert.clear();
-    if (dialogOpener?.isConnected) dialogOpener.focus();
-}
-document.addEventListener('keydown', e => {
-    if (e.key !== 'Tab') return;
-    const dialog = document.querySelector('.project-modal.active, .video-modal.active');
-    if (!dialog) return;
-    const items = Array.from(dialog.querySelectorAll('a[href], button, input, iframe, [tabindex="0"]')).filter(el => !el.disabled && el.getClientRects().length);
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-});
-
 /* ============================================================
    ENHANCEMENTS (merged from enhancements.js)
    Scroll progress, back to top, tools marquee, hero portrait parallax.
@@ -1190,19 +1154,18 @@ document.addEventListener('keydown', e => {
     var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     function $(s, r) { return (r || document).querySelector(s); }
 
-    // Scroll progress bar
-    var bar = document.createElement('div');
-    bar.className = 'scroll-progress';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.prepend(bar);
-
     // Back to top (appears after 600px)
     var topBtn = document.createElement('button');
     topBtn.type = 'button';
     topBtn.className = 'fab-top';
+    topBtn.inert = true;
     topBtn.setAttribute('aria-label', 'Back to top');
     topBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-    topBtn.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+    topBtn.addEventListener('click', function () {
+        document.getElementById('hero').focus({preventScroll:true});
+        location.hash = 'hero';
+        scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
     document.body.appendChild(topBtn);
 
     var ticking = false;
@@ -1210,9 +1173,8 @@ document.addEventListener('keydown', e => {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(function () {
-            var max = document.documentElement.scrollHeight - innerHeight;
-            bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
             topBtn.classList.toggle('show', scrollY > 600);
+            topBtn.inert = scrollY <= 600;
             ticking = false;
         });
     }
@@ -1242,6 +1204,7 @@ document.addEventListener('keydown', e => {
     var orbit = portrait && $('.portrait-orbit', portrait);
     if (!img) return;
     hero.addEventListener('pointermove', function (e) {
+        if (document.body.dataset.motion === 'false') return;
         var r = hero.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
         img.style.transform = 'translate3d(' + px * 14 + 'px,' + py * 14 + 'px,0)';
@@ -1260,6 +1223,12 @@ document.addEventListener('keydown', e => {
     'use strict';
 
     // ===== Appearance Customizer =====
+    function readPreference(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function savePreference(key, value) {
+        try { localStorage.setItem(key, value); } catch { /* Private browsing */ }
+    }
     var paletteBtn = document.getElementById('themePalette');
     var palettePopup = document.getElementById('palettePopup');
     var allPaletteItems = Array.from(document.querySelectorAll('.palette-item'));
@@ -1268,12 +1237,12 @@ document.addEventListener('keydown', e => {
 
     // ---- Accent color ----
     var accentItems = Array.from(document.querySelectorAll('.palette-item[data-theme-color]'));
-    var savedColor = localStorage.getItem('portfolio-theme-color');
+    var savedColor = readPreference('portfolio-theme-color');
 
     function applyColorTheme(color) {
         if (!color) return;
         html.setAttribute('data-theme-color', color);
-        localStorage.setItem('portfolio-theme-color', color);
+        savePreference('portfolio-theme-color', color);
         accentItems.forEach(function (item) {
             item.setAttribute('aria-pressed', String(item.dataset.themeColor === color));
         });
@@ -1289,23 +1258,24 @@ document.addEventListener('keydown', e => {
 
     // ---- Nav logo icon ----
     var iconItems = Array.from(document.querySelectorAll('.palette-item[data-logo-icon]'));
-    var savedIcon = localStorage.getItem('portfolio-logo-icon');
+    var savedIcon = readPreference('portfolio-logo-icon');
     var logoIconEl = document.querySelector('.nav-logo-mark i');
 
     function applyLogoIcon(iconClass) {
         if (!iconClass || !logoIconEl) return;
         logoIconEl.className = 'fas fa-' + iconClass + ' active-icon';
         html.setAttribute('data-logo-icon', iconClass);
-        localStorage.setItem('portfolio-logo-icon', iconClass);
+        savePreference('portfolio-logo-icon', iconClass);
         iconItems.forEach(function (item) {
             item.setAttribute('aria-pressed', String(item.dataset.logoIcon === iconClass));
         });
     }
 
-    if (savedIcon) applyLogoIcon(savedIcon);
+    applyLogoIcon(savedIcon || 'film');
 
     // ---- Ambient effect toggles ----
     var toggles = {
+        motion: document.getElementById('toggleMotion'),
         embers: document.getElementById('toggleEmbers'),
         grid: document.getElementById('toggleGrid'),
         noise: document.getElementById('toggleNoise'),
@@ -1315,14 +1285,26 @@ document.addEventListener('keydown', e => {
     function applyToggle(key, el) {
         var on = el.checked;
         body.setAttribute('data-' + key, String(on));
-        localStorage.setItem('portfolio-' + key, String(on));
+        savePreference('portfolio-' + key, String(on));
+        if (key === 'motion') {
+            clearTimeout(typingTimer);
+            charIndex = 0;
+            isDeleting = false;
+            typeEffect();
+        }
+        if (key === 'motion' || key === 'embers') animateParticles();
     }
 
     Object.keys(toggles).forEach(function (key) {
         var el = toggles[key];
         if (!el) return;
-        var saved = localStorage.getItem('portfolio-' + key);
+        var saved = readPreference('portfolio-' + key);
         if (saved !== null) el.checked = saved === 'true';
+        if (key === 'motion' && reducedMotion) {
+            el.checked = false;
+            el.disabled = true;
+            el.nextElementSibling.textContent = 'Reduced motion (system)';
+        }
         body.setAttribute('data-' + key, String(el.checked));
         el.addEventListener('change', function () { applyToggle(key, el); });
     });
@@ -1330,11 +1312,22 @@ document.addEventListener('keydown', e => {
     // ---- Open/close + click handlers ----
     if (paletteBtn && palettePopup) {
         paletteBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
+            setMenu(false);
             var isOpen = palettePopup.classList.toggle('open');
             paletteBtn.setAttribute('aria-expanded', String(isOpen));
         });
 
+        function closePalette(restoreFocus) {
+            palettePopup.classList.remove('open');
+            paletteBtn.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) paletteBtn.focus();
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && palettePopup.classList.contains('open')) closePalette(true);
+        });
+        document.addEventListener('focusin', e => {
+            if (!palettePopup.contains(e.target) && e.target !== paletteBtn) closePalette(false);
+        });
         allPaletteItems.forEach(function (item) {
             item.addEventListener('click', function () {
                 var color = item.getAttribute('data-theme-color');
@@ -1346,15 +1339,13 @@ document.addEventListener('keydown', e => {
                     applyLogoIcon(icon);
                 }
 
-                palettePopup.classList.remove('open');
-                paletteBtn.setAttribute('aria-expanded', 'false');
+                closePalette(true);
             });
         });
 
         document.addEventListener('click', function (e) {
-            if (palettePopup.classList.contains('open') && !palettePopup.contains(e.target) && e.target !== paletteBtn) {
-                palettePopup.classList.remove('open');
-                paletteBtn.setAttribute('aria-expanded', 'false');
+            if (palettePopup.classList.contains('open') && !palettePopup.contains(e.target) && !paletteBtn.contains(e.target)) {
+                closePalette(false);
             }
         });
     }
@@ -1362,6 +1353,7 @@ document.addEventListener('keydown', e => {
     var spotlight = document.querySelector('.ambient-spotlight');
     if (spotlight) {
         document.addEventListener('pointermove', function (e) {
+            if (body.dataset.motion === 'false' || body.dataset.spotlight === 'false') return;
             spotlight.style.setProperty('--mx', (e.clientX / innerWidth * 100) + '%');
             spotlight.style.setProperty('--my', (e.clientY / innerHeight * 100) + '%');
         }, { passive: true });
@@ -1393,9 +1385,9 @@ document.addEventListener('keydown', e => {
                 if (card) {
                     card.classList.add('skill-card--flash');
                     card.addEventListener('animationend', function () { card.classList.remove('skill-card--flash'); }, { once: true });
-                    setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+                    setTimeout(function () { card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' }); }, 60);
                 } else {
-                    setTimeout(function () { skillsSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+                    setTimeout(function () { skillsSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }); }, 60);
                 }
                 return;
             }
@@ -1405,19 +1397,22 @@ document.addEventListener('keydown', e => {
                 var modelCard = document.querySelector('.ai-model-card[data-model="' + model + '"]');
                 document.querySelectorAll('.ai-model-card').forEach(function (c) {
                     c.classList.remove('is-open', 'is-focus');
+                    c.setAttribute('aria-expanded', 'false');
                 });
                 if (modelCard) {
+                    if (modelCard.hidden) document.querySelector('.ai-filter[data-filter=all]').click();
                     modelCard.classList.add('is-open', 'is-focus');
-                    setTimeout(function () { modelCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+                    modelCard.setAttribute('aria-expanded', 'true');
+                    setTimeout(function () { modelCard.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' }); }, 80);
                     var btn = modelCard.querySelector('button') || modelCard;
                     setTimeout(function () { btn.focus({ preventScroll: true }); }, 350);
                 } else {
-                    aiSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    aiSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
                 }
                 return;
             }
 
-            setTimeout(function () { aiSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+            setTimeout(function () { aiSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }); }, 60);
         });
     });
 
@@ -1437,18 +1432,16 @@ document.addEventListener('keydown', e => {
                 var show = cat === 'all' || c.dataset.cat === cat;
                 c.toggleAttribute('hidden', !show);
                 c.classList.remove('is-open', 'is-focus');
+                c.setAttribute('aria-expanded', 'false');
             });
         });
     });
 
-    // Nav AI link
-    var navAi = document.querySelector('.nav-link--ai');
-    if (navAi && badgeLabel && aiSection) {
-        navAi.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (badgeLabel) badgeLabel.textContent = 'AI Creative Lab';
-            closeAllChips();
-            aiSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    modelCards.forEach(card => {
+        card.setAttribute('aria-expanded', 'false');
+        card.addEventListener('click', () => {
+            const expanded = card.classList.toggle('is-open');
+            card.setAttribute('aria-expanded', String(expanded));
         });
-    }
+    });
 })();

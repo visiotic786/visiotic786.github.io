@@ -117,29 +117,29 @@
                     <i class="fas fa-sun" data-icon="light" aria-hidden="true"></i>
                     <i class="fas fa-moon" data-icon="dark" aria-hidden="true"></i>
                 </button>
-                <button class="theme-toggle theme-palette" id="themePalette" type="button" aria-label="Customize appearance" title="Customize colors & icons">
+                <button class="theme-toggle theme-palette" id="themePalette" aria-controls="palettePopup" aria-expanded="false" type="button" aria-label="Customize appearance" title="Customize colors & icons">
                     <i class="fas fa-palette" aria-hidden="true"></i>
                 </button>
-                <div class="palette-popup" id="palettePopup" role="menu" aria-label="Appearance customizer">
+                <div class="palette-popup" id="palettePopup" role="group" aria-label="Appearance customizer">
                     <div class="palette-section">
                         <span class="palette-section-title">Accent Color</span>
-                        <button type="button" class="palette-item" role="menuitem" data-theme-color="purple" aria-pressed="false">
+                        <button type="button" class="palette-item" data-theme-color="purple" aria-pressed="false">
                             <span class="palette-swatch" style="background: linear-gradient(135deg,#7c3aed,#a855f7,#6366f1)"></span>
                             <span class="palette-name">Purple</span>
                         </button>
-                        <button type="button" class="palette-item" role="menuitem" data-theme-color="blue" aria-pressed="false">
+                        <button type="button" class="palette-item" data-theme-color="blue" aria-pressed="false">
                             <span class="palette-swatch" style="background: linear-gradient(135deg,#2563eb,#3b82f6,#0ea5e9)"></span>
                             <span class="palette-name">Blue</span>
                         </button>
-                        <button type="button" class="palette-item" role="menuitem" data-theme-color="emerald" aria-pressed="false">
+                        <button type="button" class="palette-item" data-theme-color="emerald" aria-pressed="false">
                             <span class="palette-swatch" style="background: linear-gradient(135deg,#10b981,#34d399,#059669)"></span>
                             <span class="palette-name">Emerald</span>
                         </button>
-                        <button type="button" class="palette-item" role="menuitem" data-theme-color="amber" aria-pressed="false">
+                        <button type="button" class="palette-item" data-theme-color="amber" aria-pressed="false">
                             <span class="palette-swatch" style="background: linear-gradient(135deg,#d97706,#f59e0b,#fbbf24)"></span>
                             <span class="palette-name">Amber</span>
                         </button>
-                        <button type="button" class="palette-item" role="menuitem" data-theme-color="rose" aria-pressed="false">
+                        <button type="button" class="palette-item" data-theme-color="rose" aria-pressed="false">
                             <span class="palette-swatch" style="background: linear-gradient(135deg,#f43f5e,#fb7185,#ec4899)"></span>
                             <span class="palette-name">Rose</span>
                         </button>
@@ -147,23 +147,23 @@
 
                     <div class="palette-section">
                         <span class="palette-section-title">Nav Logo Icon</span>
-                        <button type="button" class="palette-item palette-icon-item" role="menuitem" data-logo-icon="film" aria-pressed="false">
+                        <button type="button" class="palette-item palette-icon-item" data-logo-icon="film" aria-pressed="false">
                             <span class="palette-swatch" style="background:var(--bg-card); border:1px solid var(--border);"><i class="fas fa-film"></i></span>
                             <span class="palette-name">Film</span>
                         </button>
-                        <button type="button" class="palette-item palette-icon-item" role="menuitem" data-logo-icon="cube" aria-pressed="false">
+                        <button type="button" class="palette-item palette-icon-item" data-logo-icon="cube" aria-pressed="false">
                             <span class="palette-swatch" style="background:var(--bg-card); border:1px solid var(--border);"><i class="fas fa-cube"></i></span>
                             <span class="palette-name">Cube</span>
                         </button>
-                        <button type="button" class="palette-item palette-icon-item" role="menuitem" data-logo-icon="camera" aria-pressed="false">
+                        <button type="button" class="palette-item palette-icon-item" data-logo-icon="camera" aria-pressed="false">
                             <span class="palette-swatch" style="background:var(--bg-card); border:1px solid var(--border);"><i class="fas fa-camera"></i></span>
                             <span class="palette-name">Camera</span>
                         </button>
-                        <button type="button" class="palette-item palette-icon-item" role="menuitem" data-logo-icon="wand-magic-sparkles" aria-pressed="false">
+                        <button type="button" class="palette-item palette-icon-item" data-logo-icon="wand-magic-sparkles" aria-pressed="false">
                             <span class="palette-swatch" style="background:var(--bg-card); border:1px solid var(--border);"><i class="fas fa-wand-magic-sparkles"></i></span>
                             <span class="palette-name">Magic</span>
                         </button>
-                        <button type="button" class="palette-item palette-icon-item" role="menuitem" data-logo-icon="palette" aria-pressed="false">
+                        <button type="button" class="palette-item palette-icon-item" data-logo-icon="palette" aria-pressed="false">
                             <span class="palette-swatch" style="background:var(--bg-card); border:1px solid var(--border);"><i class="fas fa-palette"></i></span>
                             <span class="palette-name">Palette</span>
                         </button>
@@ -171,6 +171,9 @@
 
                     <div class="palette-section">
                         <span class="palette-section-title">Ambient Effects</span>
+                        <label class="palette-toggle">
+                            <input type="checkbox" id="toggleMotion" checked> <span>Background motion &amp; typing</span>
+                        </label>
                         <label class="palette-toggle">
                             <input type="checkbox" id="toggleEmbers" checked> <span>Embers / Orbs</span>
                         </label>
@@ -200,7 +203,7 @@
 
     <main id="main" tabindex="-1">
     <!-- Hero Section -->
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" tabindex="-1">
         <div class="hero-content">
           <div class="hero-copy">
             <div class="hero-badge">
@@ -216,7 +219,7 @@
             </h1>
             <p class="hero-subtitle">
                 <span class="typed-text" id="typedText">VFX Artist</span>
-                <span class="typed-cursor">|</span>
+                <span aria-hidden="true" class="typed-cursor">|</span>
             </p>
             <p class="hero-description">
                 Crafting visual stories that captivate, inspire, and drive results —
@@ -735,7 +738,7 @@
             </div>
             <div class="portfolio-grid">
                 <div class="portfolio-item portfolio-card" data-category="3d">
-                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open project details">
+                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Kashmir fantasy film details">
                         <img src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Kashmir's First Fantasy Film" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
                         <div class="portfolio-play-btn">
                             <i class="fas fa-play"></i>
@@ -765,7 +768,7 @@
                     </div>
                 </div>
                 <div class="portfolio-item portfolio-card" data-category="youtube">
-                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open project details">
+                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Madiotic channel details">
                         <img src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj" alt="Madiotic YouTube Channel" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
                         <div class="portfolio-yt-badge">
                             <i class="fab fa-youtube"></i> Madiotic
@@ -803,7 +806,7 @@
 
     <!-- Showreel Section (self-contained web component) -->
     <section id="showreel" class="section">
-        <graphic-showreel sticky-top="60"></graphic-showreel>
+        <graphic-showreel sticky-top="76"></graphic-showreel>
     </section>
 
     <!-- Services Section -->
@@ -1093,7 +1096,7 @@
                 </div>
                 <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
                     <div class="form-group">
-                        <input type="text" id="name" name="name" autocomplete="name" maxlength="120" placeholder=" " required>
+                        <input type="text" id="name" name="name" pattern=".*\S.*" title="Enter your name" autocomplete="name" maxlength="120" placeholder=" " required>
                         <label for="name">Your Name</label>
                         <div class="input-line"></div>
                     </div>
@@ -1138,31 +1141,26 @@
     </footer>
 
     <!-- Video Modal -->
-    <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
+    <dialog class="video-modal" id="videoModal" aria-label="Video player">
         <div class="video-modal-content">
-            <button class="video-modal-close" id="videoModalClose" aria-label="Close video">
+            <button class="video-modal-close" id="videoModalClose" autofocus aria-label="Close video">
                 <i class="fas fa-times"></i>
             </button>
-            <iframe id="videoFrame" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe id="videoFrame" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-    </div>
+    </dialog>
 
     <!-- Project Detail Modal -->
-    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <dialog class="project-modal" id="projectModal" aria-labelledby="projectModalTitle">
         <div class="project-modal-content" id="projectModalContent" tabindex="-1">
-            <button class="project-modal-close" id="projectModalClose" aria-label="Close project details">
+            <button class="project-modal-close" id="projectModalClose" autofocus aria-label="Close project details">
                 <i class="fas fa-times"></i>
             </button>
             <div class="project-detail" id="projectDetailContent">
                 <!-- Content injected via JavaScript -->
             </div>
         </div>
-    </div>
-
-    <!-- Scroll to Top Button -->
-    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top" title="Scroll to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    </dialog>
 
     <script src="script.js" defer></script>
     <script src="showreel.js" defer></script>
