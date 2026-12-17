@@ -1364,3 +1364,131 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         });
     });
 })();
+
+// ===== Client Work: lightbox, reel rail, show-more =====
+(function initClientWork() {
+    const section = document.getElementById('work');
+    const dialog = document.getElementById('workLightbox');
+    if (!section || !dialog) return;
+
+    const media = document.getElementById('workLbMedia');
+    const caption = document.getElementById('workLbCaption');
+    const tools = document.getElementById('workLbTools');
+    let items = [];
+    let index = 0;
+    let opener = null;
+
+    function visibleTiles(group) {
+        return Array.from(group.querySelectorAll('.work-tile')).filter(t => !t.hidden);
+    }
+
+    function render() {
+        const tile = items[index];
+        media.textContent = '';
+        let el;
+        if (tile.dataset.workVideo) {
+            el = document.createElement('video');
+            el.src = tile.dataset.workVideo;
+            el.poster = tile.dataset.workPoster || '';
+            el.controls = true;
+            el.autoplay = true;
+            el.playsInline = true;
+            el.preload = 'auto';
+        } else {
+            el = document.createElement('img');
+            el.src = tile.dataset.workImage;
+            el.alt = tile.dataset.workCaption || '';
+            el.decoding = 'async';
+        }
+        media.appendChild(el);
+        caption.textContent = tile.dataset.workCaption || '';
+        tools.textContent = tile.dataset.workTools || '';
+        const single = items.length < 2;
+        dialog.querySelector('.work-lb-prev').hidden = single;
+        dialog.querySelector('.work-lb-next').hidden = single;
+    }
+
+    function open(tile) {
+        const group = tile.closest('[data-work-group]');
+        items = visibleTiles(group);
+        index = Math.max(0, items.indexOf(tile));
+        opener = tile;
+        render();
+        document.documentElement.classList.add('work-lb-open');
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+    }
+
+    function step(dir) {
+        if (items.length < 2) return;
+        index = (index + dir + items.length) % items.length;
+        render();
+    }
+
+    function close() {
+        if (dialog.open) dialog.close();
+    }
+
+    dialog.addEventListener('close', () => {
+        media.textContent = ''; // stops playback and frees the video
+        document.documentElement.classList.remove('work-lb-open');
+        if (opener) opener.focus({ preventScroll: true });
+    });
+
+    dialog.addEventListener('click', e => {
+        const btn = e.target.closest('[data-lb]');
+        if (btn) {
+            const action = btn.dataset.lb;
+            if (action === 'close') close();
+            else step(action === 'next' ? 1 : -1);
+            return;
+        }
+        // Click on the dark backdrop (outside the media) closes
+        if (!e.target.closest('video, img, .work-lb-caption')) close();
+    });
+
+    dialog.addEventListener('keydown', e => {
+        if (e.target.tagName === 'VIDEO' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return; // let the video seek
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+
+    section.addEventListener('click', e => {
+        const tile = e.target.closest('.work-tile');
+        if (tile) open(tile);
+    });
+
+    // Reel rail arrows
+    const rail = section.querySelector('.work-rail');
+    const railBtns = section.querySelectorAll('[data-rail-dir]');
+    if (rail && railBtns.length) {
+        const update = () => {
+            const max = rail.scrollWidth - rail.clientWidth - 2;
+            railBtns.forEach(b => {
+                b.disabled = Number(b.dataset.railDir) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max;
+            });
+        };
+        railBtns.forEach(b => b.addEventListener('click', () => {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            rail.scrollBy({ left: Number(b.dataset.railDir) * rail.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+        }));
+        rail.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    }
+
+    // Show all posts
+    const more = document.getElementById('workMore');
+    if (more) {
+        const extras = section.querySelectorAll('[data-work-extra]');
+        const label = more.querySelector('span');
+        const total = label.textContent;
+        more.addEventListener('click', () => {
+            const expand = more.getAttribute('aria-expanded') !== 'true';
+            extras.forEach(t => { t.hidden = !expand; });
+            more.setAttribute('aria-expanded', String(expand));
+            label.textContent = expand ? 'Show fewer posts' : total;
+            if (!expand) document.getElementById('workPosts').scrollIntoView({ block: 'start' });
+        });
+    }
+})();
