@@ -262,28 +262,25 @@
         </div>
     </section>
 
-    <!-- Intro Video Section -->
-    <section class="intro-video-section" id="intro-video">
+    <section class="intro-video-section" id="intro-video" aria-labelledby="introTitle">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Watch Me</span>
-                <h2 class="section-title">Intro <span class="gradient-text">Reel</span></h2>
+            <div class="intro-heading">
+                <h2 class="section-title" id="introTitle">Intro Reel</h2>
+                <span class="intro-specs">1080p <span aria-hidden="true">·</span> 30 fps</span>
             </div>
-            <div class="intro-video-wrapper">
-                <div class="intro-video-frame" id="introVideoFrame">
-                    <video id="introVideo" controls playsinline preload="metadata" poster="assets/Quick%20Introduction%20Reel%20Thumbnail.png">
-                        <source src="assets/muhammad_anas_intro_1080p.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <img src="assets/Quick%20Introduction%20Reel%20Hover.png" alt="Intro Video Hover" class="intro-video-hover-img" id="introHoverImg">
-                    <button class="intro-video-play-btn" id="introPlayBtn" aria-label="Play intro video">
-                        <i class="fas fa-play"></i>
-                    </button>
-                </div>
-                <div class="intro-video-caption">
-                    <p><i class="fas fa-film"></i> A quick look at who I am and what I do — VFX, 3D CGI, Filmmaking & Design</p>
-                </div>
+            <p id="introSummary">A quick introduction to my work in visual effects, filmmaking and brand design.</p>
+            <div class="intro-video-frame">
+                <video id="introVideo" controls playsinline preload="none" width="1920" height="1080"
+                       poster="assets/intro-reel.webp" aria-label="Muhammad Anas — Intro Reel" aria-describedby="introSummary">
+                    <source src="assets/muhammad_anas_intro_1080p.mp4" type="video/mp4">
+                    <a href="assets/muhammad_anas_intro_1080p.mp4">Open the intro reel</a>
+                </video>
+                <button class="intro-video-play-btn" id="introPlayBtn" type="button" hidden aria-label="Play intro reel, 20 seconds">
+                    <span class="intro-action"><i class="fas fa-play" aria-hidden="true"></i> Play reel</span>
+                    <span class="intro-time">0:20</span>
+                </button>
             </div>
+            <p id="introError" role="status" hidden>Playback unavailable. <a href="assets/muhammad_anas_intro_1080p.mp4">Open the video directly</a></p>
         </div>
     </section>
 

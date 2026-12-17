@@ -467,36 +467,41 @@ window.addEventListener('scroll', updateActiveLink, { passive:true });
 window.addEventListener('resize', updateActiveLink);
 updateActiveLink();
 
-// ===== Intro Video Play Button =====
+// Leave native controls available without JavaScript and throughout playback.
 const introVideo = document.getElementById('introVideo');
 const introPlayBtn = document.getElementById('introPlayBtn');
-const introVideoFrame = document.getElementById('introVideoFrame');
+const introError = document.getElementById('introError');
 
-if (introVideo && introPlayBtn) {
-    introPlayBtn.addEventListener('click', () => {
-        introVideo.play().catch(() => {
-            introPlayBtn.classList.remove('hidden');
-            introVideoFrame.classList.remove('video-playing');
-        });
-    });
-
-    introVideo.addEventListener('pause', () => {
-        if (introVideo.currentTime > 0 && !introVideo.ended) {
-            introPlayBtn.classList.remove('hidden');
-        }
-    });
-
-    introVideo.addEventListener('ended', () => {
-        introPlayBtn.classList.remove('hidden');
-        introVideoFrame.classList.remove('video-playing');
-    });
-
-    introVideo.addEventListener('play', () => {
-        if (document.activeElement === introPlayBtn) introVideo.focus({preventScroll:true});
-        introPlayBtn.classList.add('hidden');
-        introVideoFrame.classList.add('video-playing');
-    });
+function showIntroPoster() {
+    introVideo.controls = false;
+    introPlayBtn.hidden = false;
 }
+
+function showIntroError() {
+    introError.hidden = false;
+    introVideo.controls = true;
+    introPlayBtn.hidden = true;
+}
+
+showIntroPoster();
+introPlayBtn.addEventListener('click', () => {
+    introError.hidden = true;
+    introPlayBtn.hidden = true;
+    introVideo.controls = true;
+    introVideo.focus({preventScroll:true});
+    introVideo.play().catch(error => {
+        if (error.name !== 'AbortError') showIntroError();
+    });
+});
+introVideo.addEventListener('playing', () => { introError.hidden = true; });
+introVideo.addEventListener('error', showIntroError);
+introVideo.querySelector('source').addEventListener('error', showIntroError);
+introVideo.addEventListener('ended', () => {
+    const focused = document.activeElement === introVideo;
+    introVideo.load();
+    showIntroPoster();
+    if (focused) introPlayBtn.focus({preventScroll:true});
+});
 
 // ===== Video Modal =====
 const videoModal = document.getElementById('videoModal');
