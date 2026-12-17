@@ -1,5 +1,22 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ===== Profile photos (light / dark variants, responsive WebP) =====
+// Each <picture data-profile> holds a <source> for the system colour scheme and an <img>.
+// Setting both to the same set makes the site theme win; the browser fetches nothing new
+// when the set is unchanged.
+const PROFILE_SRCSET = {
+    dark: 'assets/profile-720.webp 720w, assets/profile.webp 1085w',
+    light: 'assets/profile-light-720.webp 720w, assets/profile-light.webp 1085w'
+};
+function applyProfileTheme(theme) {
+    const set = PROFILE_SRCSET[theme === 'light' ? 'light' : 'dark'];
+    document.querySelectorAll('picture[data-profile]').forEach(pic => {
+        pic.querySelectorAll('source, img').forEach(el => {
+            if (el.getAttribute('srcset') !== set) el.setAttribute('srcset', set);
+        });
+    });
+}
+
 // ===== Theme (light / dark) =====
 (function initTheme() {
     const root = document.documentElement;
@@ -9,25 +26,16 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
         stored = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }
     root.setAttribute('data-theme', stored);
-    
+
     // Switch profile images based on initial theme
-    const profileImgs = document.querySelectorAll('.hero-portrait img, .profile-img');
-    profileImgs.forEach(img => {
-        if (stored === 'light') {
-            img.src = 'assets/profile-light.png';
-        } else {
-            img.src = 'assets/profile.png';
-        }
-    });
-    
+    applyProfileTheme(stored);
+
     // Listen for system theme changes if no manual preference
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
         try {
             if (!localStorage.getItem('portfolio-theme')) {
                 root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
-                profileImgs.forEach(img => {
-                    img.src = e.matches ? 'assets/profile-light.png' : 'assets/profile.png';
-                });
+                applyProfileTheme(e.matches ? 'light' : 'dark');
                 document.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: e.matches ? 'light' : 'dark' } }));
             }
         } catch (err) {}
@@ -45,14 +53,7 @@ function setTheme(theme) {
         btn.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
     }
     // Switch profile images based on theme
-    const profileImgs = document.querySelectorAll('.hero-portrait img, .profile-img');
-    profileImgs.forEach(img => {
-        if (theme === 'light') {
-            img.src = 'assets/profile-light.png';
-        } else {
-            img.src = 'assets/profile.png';
-        }
-    });
+    applyProfileTheme(theme);
     document.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: theme } }));
 }
 const themeToggleBtn = document.getElementById('themeToggle');
@@ -172,7 +173,14 @@ function animateParticles() {
 
     particleFrame = requestAnimationFrame(animateParticles);
 }
-animateParticles();
+// Start the (decorative) particles only once the page has finished loading and the main thread is idle.
+function startParticlesWhenIdle() {
+    const start = () => animateParticles();
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+    else setTimeout(start, 200);
+}
+if (document.readyState === 'complete') startParticlesWhenIdle();
+else window.addEventListener('load', startParticlesWhenIdle, { once: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !reducedMotion) animateParticles(); });
 // Recolor particles when the theme changes.
 document.addEventListener('portfolio:themechange', () => {
@@ -385,6 +393,29 @@ function showIntroError() {
 }
 
 showIntroPoster();
+
+// Load the poster only as the reel nears the viewport, so it never competes with the hero photo.
+// AVIF (4:4:4, visually lossless) where supported; otherwise the original PNG, so quality never drops.
+(function lazyIntroPoster() {
+    const avifSrc = introVideo.dataset.posterAvif;
+    const fallbackSrc = introVideo.dataset.poster;
+    if (!fallbackSrc) return;
+    const probe = new Image();
+    const supportsAvif = new Promise(resolve => {
+        probe.onload = () => resolve(probe.width > 0);
+        probe.onerror = () => resolve(false);
+        probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAD5bWV0YQAAAAAAAAAvaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAFBpY3R1cmVIYW5kbGVyAAAAAA5waXRtAAAAAAABAAAAHmlsb2MAAAAARAAAAQABAAAAAQAAASEAAAAUAAAAKGlpbmYAAAAAAAEAAAAaaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAAGppcHJwAAAAS2lwY28AAAAUaXNwZQAAAAAAAAACAAAAAgAAABBwaXhpAAAAAAMICAgAAAAMYXYxQ4EADAAAAAATY29scm5jbHgAAgACAAIAAAAAF2lwbWEAAAAAAAAAAQABBAECgwQAAAAcbWRhdAoFGAA2wCAyCx/wAABYAAAAAK8w';
+    });
+    const setPoster = () => supportsAvif.then(ok => {
+        introVideo.poster = ok && avifSrc ? avifSrc : fallbackSrc;
+    });
+    if (!('IntersectionObserver' in window)) { setPoster(); return; }
+    const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { io.disconnect(); setPoster(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(introVideo);
+})();
+
 introPlayBtn.addEventListener('click', () => {
     introError.hidden = true;
     introPlayBtn.hidden = true;

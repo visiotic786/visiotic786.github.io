@@ -13,7 +13,7 @@ var LBHTML="<div id=\"lb\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Imag
   +":host([data-sr-light]) .chips a.on{background:rgba(217,119,6,.14)}\n"
   +":host([data-sr-light]) .bstage .open{background:var(--panel);color:var(--text)}\n";
 function ensureFonts(){
-  if(document.querySelector('link[data-sr-fonts]'))return;
+  if(document.querySelector('link[data-sr-fonts], link[href*="fonts.googleapis.com/css2"]'))return;
   if(document.fonts&&document.fonts.check&&document.fonts.check('16px "Space Grotesk"')&&document.fonts.check('16px Inter'))return;
   var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-sr-fonts','');
   l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap';

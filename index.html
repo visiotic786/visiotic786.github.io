@@ -60,12 +60,18 @@
     }
     </script>
     <meta name="description" content="Muhammad Anas — VFX Artist, 3D CGI Artist and AI Filmmaker based in Muzaffarabad, Azad Kashmir. Specializing in cinematic VFX, motion graphics, branding, and AI-assisted video production with Higgsfield and Artlist. Available for freelance projects worldwide.">
-    <link rel="stylesheet" href="styles.css">
+    <!-- Open third-party connections before anything else is requested -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fonts and icons load without blocking the first paint -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    </noscript>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -228,7 +234,10 @@
             </div>
           </div>
           <div class="hero-portrait">
-            <img src="assets/profile.png" alt="Muhammad Anas — VFX and 3D CGI artist" width="560" height="620" fetchpriority="high">
+            <picture data-profile>
+              <source media="(prefers-color-scheme: light)" srcset="assets/profile-light-720.webp 720w, assets/profile-light.webp 1085w" sizes="(max-width: 768px) 90vw, 660px">
+              <img src="assets/profile.webp" srcset="assets/profile-720.webp 720w, assets/profile.webp 1085w" sizes="(max-width: 768px) 90vw, 660px" alt="Muhammad Anas — VFX and 3D CGI artist" width="560" height="620" fetchpriority="high">
+            </picture>
           </div>
         </div>
         <div class="hero-base">
@@ -259,7 +268,7 @@
             <p id="introSummary">A quick introduction to my work in visual effects, filmmaking and brand design.</p>
             <div class="intro-video-frame">
                 <video id="introVideo" controls playsinline preload="none" width="1920" height="1080"
-                       poster="assets/Quick%20Introduction%20Reel%20Thumbnail.png" aria-label="Muhammad Anas — Intro Reel" aria-describedby="introSummary">
+                       data-poster-avif="assets/reel-poster.avif" data-poster="assets/Quick%20Introduction%20Reel%20Thumbnail.png" aria-label="Muhammad Anas — Intro Reel" aria-describedby="introSummary">
                     <source src="assets/muhammad_anas_intro_1080p.mp4" type="video/mp4">
                     <a href="assets/muhammad_anas_intro_1080p.mp4">Open the intro reel</a>
                 </video>
@@ -287,7 +296,7 @@
             <div class="portfolio-grid">
                 <div class="portfolio-item portfolio-card" data-category="3d">
                     <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Kashmir fantasy film details">
-                        <img src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Kashmir's First Fantasy Film" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
+                        <img loading="lazy" decoding="async" src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Kashmir's First Fantasy Film" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
                         <div class="portfolio-play-btn">
                             <i class="fas fa-play"></i>
                         </div>
@@ -317,7 +326,7 @@
                 </div>
                 <div class="portfolio-item portfolio-card" data-category="youtube">
                     <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Madiotic channel details">
-                        <img src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj" alt="Madiotic YouTube Channel" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
+                        <img loading="lazy" decoding="async" src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj" alt="Madiotic YouTube Channel" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
                         <div class="portfolio-yt-badge">
                             <i class="fab fa-youtube"></i> Madiotic
                         </div>
@@ -362,7 +371,10 @@
             <div class="about-grid">
                 <div class="about-image">
                     <div class="image-frame">
-                        <img loading="lazy" decoding="async" width="460" height="520" src="assets/profile.png" alt="Muhammad Anas" class="profile-img">
+                        <picture data-profile>
+                            <source media="(prefers-color-scheme: light)" srcset="assets/profile-light-720.webp 720w, assets/profile-light.webp 1085w" sizes="(max-width: 768px) 90vw, 460px">
+                            <img loading="lazy" decoding="async" width="460" height="520" src="assets/profile.webp" srcset="assets/profile-720.webp 720w, assets/profile.webp 1085w" sizes="(max-width: 768px) 90vw, 460px" alt="Muhammad Anas" class="profile-img">
+                        </picture>
                         <div class="image-glow"></div>
                     </div>
                     <div class="about-badge">
