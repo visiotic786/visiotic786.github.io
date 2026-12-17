@@ -74,30 +74,6 @@ function particleColor() {
     return set[Math.floor(Math.random() * set.length)];
 }
 
-// ===== Custom Cursor =====
-const cursor = document.querySelector('.cursor');
-const cursorFollower = document.querySelector('.cursor-follower');
-
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
-    document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-        cursorFollower.style.left = e.clientX + 'px';
-        cursorFollower.style.top = e.clientY + 'px';
-    });
-
-    document.querySelectorAll('a, button, .portfolio-item, .skill-card, .timeline-content, .contact-item').forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            cursor.classList.add('hover');
-            cursorFollower.classList.add('hover');
-        });
-        el.addEventListener('mouseleave', () => {
-            cursor.classList.remove('hover');
-            cursorFollower.classList.remove('hover');
-        });
-    });
-}
-
 // ===== Particle Canvas =====
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
@@ -302,85 +278,10 @@ function typeEffect() {
 // Start typing after page load
 typingTimer = setTimeout(typeEffect, 1000);
 
-// ===== Counter Animation =====
-const counters = document.querySelectorAll('.stat-number');
-const observerOptions = {
-    threshold: 0.5
-};
-
-const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const counter = entry.target;
-            const target = parseInt(counter.getAttribute('data-count'));
-            const duration = reducedMotion ? 16 : 1500;
-            const step = target / (duration / 16);
-            let current = 0;
-
-            const updateCounter = () => {
-                current += step;
-                if (current < target) {
-                    counter.textContent = Math.floor(current) + '+';
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    counter.textContent = target + '+';
-                }
-            };
-
-            updateCounter();
-            counterObserver.unobserve(counter);
-        }
-    });
-}, observerOptions);
-
-counters.forEach(counter => counterObserver.observe(counter));
-
-// ===== Skill Bar Animation =====
-const skillCards = document.querySelectorAll('.skill-card');
-
-const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const card = entry.target;
-            const percent = card.getAttribute('data-percent');
-            const progressBar = card.querySelector('.skill-progress');
-            progressBar.style.width = percent + '%';
-            skillObserver.unobserve(card);
-        }
-    });
-}, { threshold: 0.5 });
-
-skillCards.forEach(card => skillObserver.observe(card));
-
-// ===== Scroll Reveal Animation =====
-const revealElements = document.querySelectorAll(
-    '.section-header, .about-image, .about-content, .skill-card, .timeline-item, .portfolio-item, .education-card, .extras-card, .contact-info, .contact-form, .service-card, .testimonial-card'
-);
-
-revealElements.forEach(el => {
-    el.classList.add('reveal');
-    if (el.classList.contains('about-image') || el.classList.contains('contact-info')) {
-        el.classList.add('reveal-left');
-    } else if (el.classList.contains('about-content') || el.classList.contains('contact-form')) {
-        el.classList.add('reveal-right');
-    }
+// Show the actual values immediately, including on deep-linked sections.
+document.querySelectorAll('.skill-card[data-percent]').forEach(card => {
+    card.querySelector('.skill-progress').style.width = card.dataset.percent + '%';
 });
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-            setTimeout(() => {
-                entry.target.classList.add('active');
-            }, index * 80);
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.1 });
-
-revealElements.forEach(el => revealObserver.observe(el));
-
-// ===== Portfolio Filter =====
-const portfolioItems = document.querySelectorAll('.portfolio-item');
 
 // ===== Contact Form =====
 const contactForm = document.getElementById('contactForm');
@@ -1151,12 +1052,11 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
 /* ============================================================
    ENHANCEMENTS (merged from enhancements.js)
-   Scroll progress, back to top, tools marquee, hero portrait parallax.
+   Scroll progress, back to top, tools marquee.
    ============================================================ */
 (function () {
     'use strict';
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     function $(s, r) { return (r || document).querySelector(s); }
 
     // Back to top (appears after 600px)
@@ -1202,23 +1102,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         hero.insertAdjacentElement('afterend', strip);
     }
 
-    // Hero portrait parallax (mouse devices only)
-    if (!fine || reduce || !hero) return;
-    var portrait = $('.hero-portrait');
-    var img = portrait && $('img', portrait);
-    var orbit = portrait && $('.portrait-orbit', portrait);
-    if (!img) return;
-    hero.addEventListener('pointermove', function (e) {
-        if (document.body.dataset.motion === 'false') return;
-        var r = hero.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        img.style.transform = 'translate3d(' + px * 14 + 'px,' + py * 14 + 'px,0)';
-        if (orbit) orbit.style.transform = 'translate3d(' + px * -22 + 'px,' + py * -22 + 'px,0)';
-    });
-    hero.addEventListener('pointerleave', function () {
-        img.style.transform = '';
-        if (orbit) orbit.style.transform = '';
-    });
 })();
 /* ============================================================
    v3 interactions — ambient spotlight, appearance customizer,

@@ -69,10 +69,6 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
-
     <!-- Ambient background layers -->
     <div class="ambient-bg" aria-hidden="true">
         <span class="ambient-orb ambient-orb--1"></span>
@@ -103,11 +99,11 @@
                 </span>
             </a>
             <ul class="nav-links" id="navLinks">
+                <li><a href="#portfolio" class="nav-link">Projects</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#ai" class="nav-link nav-link--ai">AI Lab<span class="nav-pulse" aria-hidden="true"></span></a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#portfolio" class="nav-link">Projects</a></li>
                 <li><a href="#showreel" class="nav-link">Designs</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -209,56 +205,51 @@
             <div class="hero-badge">
                 <span class="badge-dot"></span>
                 Available for Freelance
-                <span class="hero-badge-divider" aria-hidden="true"></span>
-                <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <span id="heroChipLabel">AI Filmmaker</span>
             </div>
             <h1 class="hero-title">
                 <span class="line">Muhammad</span>
-                <span class="line gradient-text">Anas</span>
+                <span class="line gradient-text">Anas<span aria-hidden="true">.</span></span>
             </h1>
             <p class="hero-subtitle">
                 <span class="typed-text" id="typedText">VFX Artist</span>
                 <span aria-hidden="true" class="typed-cursor">|</span>
             </p>
             <p class="hero-description">
-                Crafting visual stories that captivate, inspire, and drive results —
-                blending 6+ years of design &amp; VFX craft with Higgsfield and Artlist AI workflows.
+                Based in Kashmir, I create visual effects, 3D animation and AI films for clients worldwide.
             </p>
             <div class="hero-cta">
                 <a href="#portfolio" class="btn btn-primary">
-                    <span>View My Work</span>
+                    <span>View my work</span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
                 <a href="#contact" class="btn btn-outline">
-                    <span>Get In Touch</span>
+                    <span>Get in touch</span>
                 </a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number" data-count="6">6+</span>
-                    <span class="stat-label">Years Experience</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-count="50">50+</span>
-                    <span class="stat-label">Projects Done</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-count="30">30+</span>
-                    <span class="stat-label">Happy Clients</span>
-                </div>
             </div>
           </div>
           <div class="hero-portrait">
-            <div class="portrait-orbit" aria-hidden="true"></div>
             <img src="assets/profile.png" alt="Muhammad Anas — VFX and 3D CGI artist" width="560" height="620" fetchpriority="high">
-            <div class="portrait-caption"><span class="badge-dot"></span> Based in Kashmir. Creating worldwide.</div>
-            <span class="portrait-label">VFX / CGI / DESIGN / AI</span>
           </div>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll Down</span>
-            <div class="scroll-line"></div>
+        <div class="hero-base">
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">6+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Happy Clients</span>
+                </div>
+            </div>
+            <a class="hero-reel" href="#intro-video" aria-label="Watch intro reel, 20 seconds">
+                <span class="reel-symbol"><i class="fas fa-play" aria-hidden="true"></i></span>
+                <span>Watch intro reel<small>00:20</small></span>
+            </a>
         </div>
     </section>
 
@@ -283,6 +274,81 @@
                 </button>
             </div>
             <p id="introError" role="status" hidden>Playback unavailable. <a href="assets/muhammad_anas_intro_1080p.mp4">Open the video directly</a></p>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">My Work</span>
+                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item portfolio-card" data-category="3d">
+                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Kashmir fantasy film details">
+                        <img src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Kashmir's First Fantasy Film" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
+                        <div class="portfolio-play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-info">
+                        <div class="portfolio-card-header">
+                            <h3>Kashmir's First Fantasy Film — VFX & CGI Glimpses</h3>
+                            <a href="https://www.youtube.com/watch?v=zpDXjtl4hls" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
+                                <i class="fab fa-youtube"></i> YouTube
+                            </a>
+                        </div>
+                        <p class="portfolio-card-desc">A 5-year journey of creating Kashmir's first fantasy film using professional 3D CGI, VFX compositing, motion graphics, and cinematic color grading.</p>
+                        <div class="portfolio-card-tags">
+                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
+                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
+                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
+                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
+                            <span class="portfolio-tag"><i class="fas fa-fire"></i> EmberGen</span>
+                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
+                            <span class="portfolio-tag"><i class="fas fa-pen-nib"></i> Illustrator</span>
+                        </div>
+                        <button class="portfolio-card-btn">
+                            <span>View Full Details</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="portfolio-item portfolio-card" data-category="youtube">
+                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Madiotic channel details">
+                        <img src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj" alt="Madiotic YouTube Channel" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
+                        <div class="portfolio-yt-badge">
+                            <i class="fab fa-youtube"></i> Madiotic
+                        </div>
+                    </div>
+                    <div class="portfolio-card-info">
+                        <div class="portfolio-card-header">
+                            <h3>Madiotic — YouTube Channel</h3>
+                            <a href="https://www.youtube.com/channel/UCmCXdyQ-zh-mJEQcpq3d4Xg?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
+                                <i class="fab fa-youtube"></i> Subscribe
+                            </a>
+                        </div>
+                        <p class="portfolio-card-desc">Cinematic travel vlogs, adventure documentaries, and highlight reels from Azad Kashmir, Pakistan, and around the world. Filmed, edited, and produced entirely by me.</p>
+                        <div class="portfolio-card-stats">
+                            <span class="portfolio-stat"><i class="fas fa-play-circle"></i> 57 Videos</span>
+                            <span class="portfolio-stat"><i class="fas fa-eye"></i> 92.2K Views</span>
+                            <span class="portfolio-stat"><i class="fas fa-users"></i> 3.37K Subscribers</span>
+                        </div>
+                        <div class="portfolio-card-tags">
+                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
+                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
+                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
+                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
+                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
+                        </div>
+                        <button class="portfolio-card-btn">
+                            <span>Watch All Videos</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -728,81 +794,6 @@
         </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section class="section portfolio" id="portfolio">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">My Work</span>
-                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-            </div>
-            <div class="portfolio-grid">
-                <div class="portfolio-item portfolio-card" data-category="3d">
-                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Kashmir fantasy film details">
-                        <img src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Kashmir's First Fantasy Film" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
-                        <div class="portfolio-play-btn">
-                            <i class="fas fa-play"></i>
-                        </div>
-                    </div>
-                    <div class="portfolio-card-info">
-                        <div class="portfolio-card-header">
-                            <h3>Kashmir's First Fantasy Film — VFX & CGI Glimpses</h3>
-                            <a href="https://www.youtube.com/watch?v=zpDXjtl4hls" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
-                                <i class="fab fa-youtube"></i> YouTube
-                            </a>
-                        </div>
-                        <p class="portfolio-card-desc">A 5-year journey of creating Kashmir's first fantasy film using professional 3D CGI, VFX compositing, motion graphics, and cinematic color grading.</p>
-                        <div class="portfolio-card-tags">
-                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
-                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
-                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
-                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
-                            <span class="portfolio-tag"><i class="fas fa-fire"></i> EmberGen</span>
-                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
-                            <span class="portfolio-tag"><i class="fas fa-pen-nib"></i> Illustrator</span>
-                        </div>
-                        <button class="portfolio-card-btn">
-                            <span>View Full Details</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="portfolio-item portfolio-card" data-category="youtube">
-                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Madiotic channel details">
-                        <img src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj" alt="Madiotic YouTube Channel" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
-                        <div class="portfolio-yt-badge">
-                            <i class="fab fa-youtube"></i> Madiotic
-                        </div>
-                    </div>
-                    <div class="portfolio-card-info">
-                        <div class="portfolio-card-header">
-                            <h3>Madiotic — YouTube Channel</h3>
-                            <a href="https://www.youtube.com/channel/UCmCXdyQ-zh-mJEQcpq3d4Xg?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
-                                <i class="fab fa-youtube"></i> Subscribe
-                            </a>
-                        </div>
-                        <p class="portfolio-card-desc">Cinematic travel vlogs, adventure documentaries, and highlight reels from Azad Kashmir, Pakistan, and around the world. Filmed, edited, and produced entirely by me.</p>
-                        <div class="portfolio-card-stats">
-                            <span class="portfolio-stat"><i class="fas fa-play-circle"></i> 57 Videos</span>
-                            <span class="portfolio-stat"><i class="fas fa-eye"></i> 92.2K Views</span>
-                            <span class="portfolio-stat"><i class="fas fa-users"></i> 3.37K Subscribers</span>
-                        </div>
-                        <div class="portfolio-card-tags">
-                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
-                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
-                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
-                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
-                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
-                        </div>
-                        <button class="portfolio-card-btn">
-                            <span>Watch All Videos</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Showreel Section (self-contained web component) -->
     <section id="showreel" class="section">
         <graphic-showreel sticky-top="76"></graphic-showreel>
@@ -1016,7 +1007,7 @@
     <!-- CV Download Section -->
     <section class="section cv-download" id="cv-download">
         <div class="container">
-            <div class="section-header reveal">
+            <div class="section-header">
                 <span class="section-tag">Download CV</span>
                 <h2 class="section-title">Get My <span class="gradient-text">Resume</span></h2>
             </div>
@@ -1132,9 +1123,9 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <a href="#hero" class="footer-logo">MA<span class="accent">.</span></a>
+                <a href="#hero" class="footer-logo">Muhammad Anas<span class="accent">.</span></a>
                 <p>&copy; <span id="copyrightYear">2026</span> Muhammad Anas. All rights reserved.</p>
-                <p class="footer-tagline">Designed & Built with <i class="fas fa-heart"></i> by Muhammad Anas</p>
+                <a class="footer-tagline" href="#hero">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>

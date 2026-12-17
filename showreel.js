@@ -247,7 +247,22 @@ class GraphicShowreel extends HTMLElement{
     ensureFonts();
     var st=this.getAttribute('sticky-top');if(st)this.style.setProperty('--sr-top',parseInt(st,10)+'px');
     var root=this.attachShadow({mode:'open'});
-    root.innerHTML='<style>'+CSS+'</style><style>'+SR_LIGHT+'</style>'+HTML;
+    const galleryStyle = `
+      :host, :host([data-sr-light]) {
+        --ink:var(--bg-primary); --panel:var(--bg-card); --line:var(--border);
+        --text:var(--text-primary); --mute:var(--text-secondary); --accent-hi:var(--highlight);
+      }
+      .wrap {max-width:calc(var(--page) + 2 * var(--gutter));padding-inline:var(--gutter)}
+      .top .wrap {padding-inline:var(--gutter)}
+      .top, :host([data-sr-light]) .top {background:var(--bg-primary);border-bottom:1px solid var(--line)}
+      .chips a.on, :host([data-sr-light]) .chips a.on {background:var(--tint);color:var(--highlight)}
+      .hero-head .h1 {letter-spacing:-.055em;font-size:clamp(2.2rem,4.5vw,4rem)}
+      .hero-head {margin-bottom:28px}
+      .cat-head h2 {letter-spacing:-.045em}
+      .stage {box-shadow:none;border-radius:16px}
+      #bPlay {background:var(--highlight);color:var(--on-highlight)}
+    `;
+    root.innerHTML='<style>'+CSS+'</style><style>'+SR_LIGHT+galleryStyle+'</style>'+HTML;
     syncShowreelTheme(this);
     var lbHost=document.createElement('div');lbHost.setAttribute('data-sr-lightbox','');
     document.body.appendChild(lbHost);
