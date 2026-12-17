@@ -5464,6 +5464,3 @@ main { counter-reset: chapter; }
 
 /* Responsive profile photos: <picture> must not affect layout */
 picture[data-profile] { display: contents; }
-
-/* Reserve icon space while Font Awesome loads asynchronously (prevents layout shift) */
-i[class^="fa"], i[class*=" fa-"] { display: inline-block; min-width: 1em; }
