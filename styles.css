@@ -528,22 +528,7 @@ img {
 /* ===== Intro Reel ===== */
 .intro-video-section { padding: clamp(48px, 6vw, 88px) 0 0; }
 .intro-video-section .container { max-width: 1008px; }
-.intro-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-}
-.intro-heading .section-title { line-height: 1.15; }
-.intro-specs, .intro-time {
-    font-size: .8125rem;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: .035em;
-}
-.intro-specs { color: var(--text-secondary); }
-.intro-specs span { margin-inline: 4px; }
+#introTitle { line-height: 1.15; }
 #introSummary {
     margin: 12px 0 24px;
     color: var(--text-secondary);
@@ -563,48 +548,49 @@ img {
     aspect-ratio: 16 / 9;
 }
 .intro-video-play-btn:not([hidden]) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    padding: clamp(12px, 3vw, 32px);
-    background: linear-gradient(transparent 72%, #05030dd9);
-    color: white;
+    width: 100%;
+    padding: 12px clamp(14px, 2vw, 24px);
+    background: #101016;
     border: 0;
+    color: #fff;
     font: inherit;
     cursor: pointer;
 }
+/* Keep the whole poster clickable without obscuring the original artwork. */
+.intro-video-play-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
 .intro-video-play-btn:focus-visible, .intro-video-frame video:focus-visible {
     outline: 3px solid white;
-    outline-offset: -5px;
+    outline-offset: -4px;
 }
 .intro-action {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    min-height: 46px;
-    padding: 0 20px;
-    border-radius: 99px;
-    background: white;
-    color: #151220;
-    font-size: .9rem;
+    gap: 12px;
     font-weight: 600;
-    transition: transform .2s;
 }
-.intro-action i { font-size: .78em; }
-.intro-time { line-height: 46px; }
-.intro-video-play-btn:hover .intro-action { transform: translateY(-2px); }
-.intro-video-play-btn:active .intro-action { transform: scale(.97); }
+.intro-action svg {
+    padding: 10px;
+    border-radius: 50%;
+    background: #fff;
+    color: #101016;
+    transition: transform .18s;
+}
+.intro-time { color: #dedee6; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.intro-video-play-btn:hover svg { transform: scale(1.06); }
+.intro-video-play-btn:active svg { transform: scale(.96); }
 #introError { margin-top: 12px; }
 #introError a { color: var(--accent-light); text-decoration: underline; }
 @media (max-width: 560px) {
-    .intro-heading .section-title { font-size: 1.75rem; }
-    .intro-specs { font-size: .75rem; }
+    #introTitle { font-size: 1.75rem; }
     #introSummary { margin: 10px 0 18px; font-size: .94rem; }
-    .intro-action { min-height: 34px; font-size: .8rem; padding-inline: 14px; gap: 7px; }
-    .intro-time { line-height: 34px; }
+    .intro-video-play-btn:not([hidden]) { padding-block: 8px; }
 }
 
 /* ===== Showreel Section ===== */
