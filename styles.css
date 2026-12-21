@@ -5728,3 +5728,45 @@ html.work-lb-open { overflow: hidden; }
 .design-tile { scroll-snap-align: start; min-width: 0; color: var(--text-primary); }
 .design-tile img { aspect-ratio: 16/10; height: auto; object-fit: contain; background: var(--art-bg); }
 .design-tile span { display:block; padding: 12px 14px; font-size: .9rem; font-weight: 600; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+
+/* ===== Client logos (filter the Work gallery) ===== */
+.work-logos { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; padding: 0; }
+.work-logo { height: 58px; min-width: 80px; padding: 8px 14px; display: grid; place-items: center; border-radius: var(--radius); border: 1px solid rgba(255,255,255,.08); background: #15131d; cursor: pointer; transition: border-color .25s, transform .25s; }
+.work-logo img { display: block; height: 36px; width: auto; max-width: 140px; object-fit: contain; }
+.work-logo-text { color: #f3effa; font: 600 1rem var(--font-display); letter-spacing: -.01em; }
+.work-logo:hover { border-color: var(--accent-light); transform: translateY(-2px); }
+.work-logo[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.work-logo:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
+@media (max-width: 768px) {
+    .work-logos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter, 18px)); padding-inline: var(--gutter, 18px); }
+    .work-logos::-webkit-scrollbar { display: none; }
+    .work-logo { height: 56px; min-width: 84px; padding: 8px 14px; }
+    .work-logo img { height: 34px; }
+}
+
+/* ===== 24x7 Post bundle: full grid on top, nine posts below ===== */
+.work-bundle { display: grid; justify-items: center; gap: 16px; }
+.work-bundle-main { width: min(100%, 440px); }
+.work-bundle-main img { height: auto; }
+.work-bundle-posts { width: min(100%, 900px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.work-bundle-posts .work-post { margin: 0; aspect-ratio: 1; }
+.work-bundle-posts .work-post img { height: 100%; object-fit: cover; }
+@media (max-width: 480px) { .work-bundle-posts { gap: 6px; } }
+
+/* ===== About: me & my AI avatar ===== */
+.about-avatar { margin-top: clamp(48px, 7vw, 88px); }
+.about-avatar-intro { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; margin-bottom: 24px; }
+.about-avatar-clip { margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--bg-card); aspect-ratio: 2 / 3; }
+.about-avatar-clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-avatar-text h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.5px; margin: 6px 0 12px; }
+.about-avatar-text p { color: var(--text-secondary); line-height: 1.65; max-width: 56ch; }
+.about-gallery { columns: 4 200px; column-gap: 12px; }
+.about-photo { margin-bottom: 12px; break-inside: avoid; }
+.about-photo img { height: auto; }
+.about-photo-avatar { border-color: var(--accent); }
+@media (max-width: 640px) {
+    .about-avatar-intro { grid-template-columns: minmax(0, 1fr); }
+    .about-avatar-clip { width: min(100%, 280px); }
+    .about-gallery { columns: 2; column-gap: 10px; }
+    .about-photo { margin-bottom: 10px; }
+}

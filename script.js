@@ -1405,6 +1405,28 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         if (tile) open(tile);
     });
 
+    // About: avatar stills and photos open in the same viewer
+    const aboutGallery = document.querySelector('.about-avatar');
+    if (aboutGallery) aboutGallery.addEventListener('click', e => {
+        const tile = e.target.closest('.work-tile');
+        if (tile) open(tile);
+    });
+
+    // Client logos filter the gallery (click the same logo again to show all)
+    const clientSelect = document.getElementById('workClient');
+    const logoBtns = [...section.querySelectorAll('.work-logo')];
+    if (clientSelect && logoBtns.length) {
+        const syncLogos = () => logoBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.client === clientSelect.value)));
+        logoBtns.forEach(b => b.addEventListener('click', e => {
+            e.stopPropagation();
+            clientSelect.value = clientSelect.value === b.dataset.client ? '' : b.dataset.client;
+            clientSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }));
+        clientSelect.addEventListener('change', syncLogos);
+        const reset = document.getElementById('clearWork');
+        if (reset) reset.addEventListener('click', () => setTimeout(syncLogos));
+    }
+
     const groups = [...section.querySelectorAll('[data-work-group]')];
     const tabs = [...section.querySelectorAll('.work-tabs a')];
     const query = document.getElementById('workSearch');
@@ -1559,4 +1581,31 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         if (startPoint.clientY < bottom - 55 && Math.abs(dx) > Math.max(55, 2*Math.abs(dy))) step(dx < 0 ? 1 : -1);
         startPoint = null;
     }, {passive:true});
+})();
+
+
+// ===== About: play the avatar clip only while it is on screen =====
+(function initAvatarClip() {
+    const video = document.querySelector('.about-avatar-clip video');
+    if (!video) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.controls = true;
+        video.src = video.dataset.src;
+        return;
+    }
+    if (!('IntersectionObserver' in window)) {
+        video.src = video.dataset.src;
+        video.autoplay = true;
+        return;
+    }
+    new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                if (!video.getAttribute('src')) video.src = video.dataset.src;
+                video.play().catch(() => {});
+            } else if (video.getAttribute('src')) {
+                video.pause();
+            }
+        });
+    }, { rootMargin: '200px' }).observe(video);
 })();
