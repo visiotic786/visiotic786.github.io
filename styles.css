@@ -5246,7 +5246,7 @@ body { background: var(--bg-primary); }
     max-width: none;
     animation: none;
     will-change: auto;
-    mask-image: linear-gradient(to right, transparent, black 28%, black 97%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 28%, black 66%, transparent);
 }
 :root[data-theme] .hero-portrait::before { display: none; }
 :root[data-theme] .hero-portrait img {
