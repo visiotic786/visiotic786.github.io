@@ -8,9 +8,15 @@ const PROFILE_SRCSET = {
     dark: 'assets/profile-720.webp 720w, assets/profile.webp 1085w',
     light: 'assets/profile-light-720.webp 720w, assets/profile-light.webp 1085w'
 };
+// The hero uses wider crops with extra background on the right, so the head is never cut by the fade.
+const HERO_SRCSET = {
+    dark: 'assets/profile-hero-720.webp 920w, assets/profile-hero.webp 1386w',
+    light: 'assets/profile-hero-light-720.webp 920w, assets/profile-hero-light.webp 1386w'
+};
 function applyProfileTheme(theme) {
-    const set = PROFILE_SRCSET[theme === 'light' ? 'light' : 'dark'];
+    const key = theme === 'light' ? 'light' : 'dark';
     document.querySelectorAll('picture[data-profile]').forEach(pic => {
+        const set = (pic.dataset.profile === 'hero' ? HERO_SRCSET : PROFILE_SRCSET)[key];
         pic.querySelectorAll('source, img').forEach(el => {
             if (el.getAttribute('srcset') !== set) el.setAttribute('srcset', set);
         });
@@ -243,6 +249,9 @@ document.querySelectorAll('.skill-card[data-percent]').forEach(card => {
     card.querySelector('.skill-progress').style.width = card.dataset.percent + '%';
 });
 
+// ===== Landing page only: contact form, intro reel, video and project popups =====
+// work.html shares this file but has none of these sections.
+if (document.getElementById('contactForm')) {
 // ===== Contact Form =====
 const contactForm = document.getElementById('contactForm');
 
@@ -605,7 +614,7 @@ const projectDetails = {
         subtitle: 'Travel films edited with Premiere Pro, DaVinci Resolve, After Effects & more',
         channelHeader: true,
         channelBanner: '',
-        channelAvatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj',
+        channelAvatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s240-c-k-c0x00ffffff-no-rj',
         channelName: 'Madiotic',
         channelSubs: '3.37K Subscribers',
         channelDesc: 'Cinematic travel vlogs, adventure documentaries & highlight reels from Azad Kashmir, Pakistan & around the world. Every video filmed, edited & produced entirely by me.',
@@ -1031,6 +1040,9 @@ document.querySelectorAll('.portfolio-image').forEach(image => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); image.click(); }
     });
 });
+window.openYtVideo = openYtVideo;
+} // end landing page only
+
 document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
 /* ============================================================
@@ -1050,7 +1062,9 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     topBtn.setAttribute('aria-label', 'Back to top');
     topBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
     topBtn.addEventListener('click', function () {
-        document.getElementById('hero').focus({preventScroll:true});
+        var top = document.getElementById('hero');
+        if (!top) { window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'}); document.getElementById('main').focus({preventScroll:true}); return; }
+        top.focus({preventScroll:true});
         location.hash = 'hero';
         scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
@@ -1142,7 +1156,10 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         });
     }
 
-    applyLogoIcon(savedIcon || 'film');
+    applyLogoIcon('film');
+
+    // Ambient effects are always on now; only the system reduced-motion setting turns motion off
+    if (reducedMotion) body.setAttribute('data-motion', 'false');
 
     // ---- Ambient effect toggles ----
     var toggles = {
@@ -1427,14 +1444,18 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         if (reset) reset.addEventListener('click', () => setTimeout(syncLogos));
     }
 
+    // Search, tabs and filters exist only on work.html; the landing teaser just uses the viewer.
+    const query = document.getElementById('workSearch');
+    const all = [...section.querySelectorAll('.work-tile')];
+    let timer, preview;
+    if (query) initFilters();
+    function initFilters() {
     const groups = [...section.querySelectorAll('[data-work-group]')];
     const tabs = [...section.querySelectorAll('.work-tabs a')];
-    const query = document.getElementById('workSearch');
     const client = document.getElementById('workClient');
     const reset = document.getElementById('clearWork');
     const count = document.getElementById('workCount');
     const rails = [...section.querySelectorAll('.work-rail')];
-    const all = [...section.querySelectorAll('.work-tile')];
     const records = all.map(tile => {
         const {workCaption, workTools, workVideo} = tile.dataset;
         const category = tile.closest('[data-work-group]').dataset.workGroup;
@@ -1443,7 +1464,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         return {tile, category, text, brand: workCaption.split(' — ')[0]};
     });
     let active = 'work';
-    let timer, preview;
 
     function updateRail(rail) {
         const buttons = rail.closest('.work-format').querySelectorAll('[data-rail-dir]');
@@ -1533,6 +1553,8 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     if (location.hash.startsWith('#work') || location.hash === '#showreel') selectWork();
     else filterWork();
 
+    } // end initFilters
+
     // Load a single silent preview only when a visitor lingers over a video.
     function stopPreview() {
         clearTimeout(timer);
@@ -1568,7 +1590,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     });
     section.addEventListener('click', stopPreview, true);
     document.addEventListener('visibilitychange', stopPreview);
-    document.getElementById('toggleMotion').addEventListener('change', stopPreview);
     let startPoint;
     media.addEventListener('touchstart', e => {
         startPoint = e.touches.length === 1 ? e.touches[0] : null;
