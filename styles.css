@@ -5770,3 +5770,34 @@ html.work-lb-open { overflow: hidden; }
     .about-gallery { columns: 2; column-gap: 10px; }
     .about-photo { margin-bottom: 10px; }
 }
+
+/* ===== Landing: selected work teaser (full archive on work.html) ===== */
+.work-teaser .work-group-head h3 { font: 600 .72rem var(--font-display, inherit); letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); margin: 0; }
+.work-featured-films { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.work-featured-reels { grid-auto-columns: calc((100% - 5 * 16px) / 6); }
+.work-logos-static .work-logo { cursor: default; }
+.work-logos-static .work-logo:hover { transform: none; border-color: rgba(255,255,255,.08); }
+.work-teaser-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+.work-teaser-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.work-teaser-links a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-primary); font-size: .86rem; text-decoration: none; transition: border-color .2s; }
+.work-teaser-links a:hover { border-color: var(--accent-light); }
+.work-teaser-links span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+@media (max-width: 960px) {
+    .work-featured-films { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .work-featured-reels { grid-auto-columns: calc((100% - 2 * 12px) / 3.3); }
+}
+@media (max-width: 640px) {
+    .work-featured-reels { grid-auto-columns: min(58%, 220px); }
+    .work-teaser-cta .btn { width: 100%; justify-content: center; }
+}
+
+/* ===== work.html ===== */
+.page-work main > .work { padding-top: calc(var(--nav-height, 72px) + 48px); }
+.breadcrumb { display: flex; gap: 8px; align-items: center; font-size: .82rem; color: var(--text-secondary); margin-bottom: 18px; }
+.breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent-light); }
+.breadcrumb [aria-current] { color: var(--text-primary); }
+
+.about-avatar-text p + p { margin-top: 12px; }
+:root[data-theme] .page-work main > .section.work { padding-top: 128px; }
+@media (max-width: 960px) { :root[data-theme] .page-work main > #work.section { padding-top: 96px; } }

@@ -249,6 +249,9 @@ document.querySelectorAll('.skill-card[data-percent]').forEach(card => {
     card.querySelector('.skill-progress').style.width = card.dataset.percent + '%';
 });
 
+// ===== Landing page only: contact form, intro reel, video and project popups =====
+// work.html shares this file but has none of these sections.
+if (document.getElementById('contactForm')) {
 // ===== Contact Form =====
 const contactForm = document.getElementById('contactForm');
 
@@ -611,7 +614,7 @@ const projectDetails = {
         subtitle: 'Travel films edited with Premiere Pro, DaVinci Resolve, After Effects & more',
         channelHeader: true,
         channelBanner: '',
-        channelAvatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj',
+        channelAvatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s240-c-k-c0x00ffffff-no-rj',
         channelName: 'Madiotic',
         channelSubs: '3.37K Subscribers',
         channelDesc: 'Cinematic travel vlogs, adventure documentaries & highlight reels from Azad Kashmir, Pakistan & around the world. Every video filmed, edited & produced entirely by me.',
@@ -1037,6 +1040,9 @@ document.querySelectorAll('.portfolio-image').forEach(image => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); image.click(); }
     });
 });
+window.openYtVideo = openYtVideo;
+} // end landing page only
+
 document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
 /* ============================================================
@@ -1056,7 +1062,9 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     topBtn.setAttribute('aria-label', 'Back to top');
     topBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
     topBtn.addEventListener('click', function () {
-        document.getElementById('hero').focus({preventScroll:true});
+        var top = document.getElementById('hero');
+        if (!top) { window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'}); document.getElementById('main').focus({preventScroll:true}); return; }
+        top.focus({preventScroll:true});
         location.hash = 'hero';
         scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
@@ -1436,14 +1444,18 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         if (reset) reset.addEventListener('click', () => setTimeout(syncLogos));
     }
 
+    // Search, tabs and filters exist only on work.html; the landing teaser just uses the viewer.
+    const query = document.getElementById('workSearch');
+    const all = [...section.querySelectorAll('.work-tile')];
+    let timer, preview;
+    if (query) initFilters();
+    function initFilters() {
     const groups = [...section.querySelectorAll('[data-work-group]')];
     const tabs = [...section.querySelectorAll('.work-tabs a')];
-    const query = document.getElementById('workSearch');
     const client = document.getElementById('workClient');
     const reset = document.getElementById('clearWork');
     const count = document.getElementById('workCount');
     const rails = [...section.querySelectorAll('.work-rail')];
-    const all = [...section.querySelectorAll('.work-tile')];
     const records = all.map(tile => {
         const {workCaption, workTools, workVideo} = tile.dataset;
         const category = tile.closest('[data-work-group]').dataset.workGroup;
@@ -1452,7 +1464,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         return {tile, category, text, brand: workCaption.split(' — ')[0]};
     });
     let active = 'work';
-    let timer, preview;
 
     function updateRail(rail) {
         const buttons = rail.closest('.work-format').querySelectorAll('[data-rail-dir]');
@@ -1541,6 +1552,8 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     window.addEventListener('hashchange', () => selectWork());
     if (location.hash.startsWith('#work') || location.hash === '#showreel') selectWork();
     else filterWork();
+
+    } // end initFilters
 
     // Load a single silent preview only when a visitor lingers over a video.
     function stopPreview() {
