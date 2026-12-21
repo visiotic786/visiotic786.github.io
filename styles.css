@@ -5562,7 +5562,7 @@ html.work-lb-open { overflow: hidden; }
 :root[data-theme="light"] .hero-content { background-color: var(--bg-primary); }
 :root[data-theme="light"] .hero-portrait {
     mix-blend-mode: multiply;
-    mask-image: linear-gradient(to right, transparent, black 25%);
+    mask-image: linear-gradient(to right, transparent, black 25%, black 72%, transparent);
 }
 :root[data-theme="light"] .hero-portrait img { filter: contrast(1.12) brightness(1.04); }
 

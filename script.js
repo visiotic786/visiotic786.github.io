@@ -1142,7 +1142,10 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         });
     }
 
-    applyLogoIcon(savedIcon || 'film');
+    applyLogoIcon('film');
+
+    // Ambient effects are always on now; only the system reduced-motion setting turns motion off
+    if (reducedMotion) body.setAttribute('data-motion', 'false');
 
     // ---- Ambient effect toggles ----
     var toggles = {
@@ -1568,7 +1571,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     });
     section.addEventListener('click', stopPreview, true);
     document.addEventListener('visibilitychange', stopPreview);
-    document.getElementById('toggleMotion').addEventListener('change', stopPreview);
     let startPoint;
     media.addEventListener('touchstart', e => {
         startPoint = e.touches.length === 1 ? e.touches[0] : null;
