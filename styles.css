@@ -5807,3 +5807,18 @@ html.work-lb-open { overflow: hidden; }
 .work-featured-design .work-post { margin: 0; aspect-ratio: 4 / 5; }
 .work-featured-design .work-post img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 960px) { .work-featured-design { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
+
+/* Hero technique links: compact pills that stay inside the text column, clear of the photo */
+.hero-disciplines { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(100%, 440px); margin: 4px 0 26px; }
+.hero-disciplines a { flex-direction: row; align-items: center; gap: 10px; padding: 5px; border-radius: 10px; font-size: .8rem; }
+.hero-disciplines img { width: 48px; height: 36px; aspect-ratio: auto; flex: none; border-radius: 6px; }
+.hero-disciplines a span { flex: 1; padding: 0 6px 0 0; }
+.hero-disciplines a span::after { content: "↗"; font-size: .9rem; }
+.hero-disciplines a:is(:hover,:focus-visible) { transform: translateY(-2px); }
+.hero-disciplines a[href$="#work-edits"] img { object-position: 50% 42%; }
+.hero-disciplines a[href$="#work-design"] img { object-position: 50% 18%; }
+@media (max-width: 650px) {
+    .hero-disciplines { width: 100%; margin: 0 0 20px; }
+    .hero-disciplines a { font-size: .76rem; }
+}
+@media (min-width: 651px) and (max-width: 960px) { .hero-disciplines { width: min(380px, calc(50vw - 24px)); } .hero-disciplines a span::after { content: none; } }
