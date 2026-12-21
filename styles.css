@@ -3089,7 +3089,6 @@ main { position:relative; }
 .project-modal-close { flex-shrink:0; }
 .project-modal,.video-modal { overscroll-behavior:contain; }
 .project-modal-content { overscroll-behavior:contain; }
-#showreel { padding-top:32px; }
 @media (max-width:1024px) {
  .hero { min-height:auto; }
  .hero-content { grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:32px; text-align:left; }
@@ -5370,7 +5369,6 @@ main { counter-reset: chapter; }
 .portfolio-card-tags { margin-bottom: 26px; }
 .portfolio-card-stats { flex-wrap: wrap; }
 :root[data-theme] .portfolio-tag { color: var(--text-secondary); background: var(--bg-secondary); border-color: var(--border); }
-#showreel.section { padding-top: 0; }
 :root[data-theme] main > .extras { padding-block: 40px; }
 .cv-cards,.education-grid,.extras-grid { max-width: none; }
 :root[data-theme] .cv-card, .education-card { text-align: left; }
@@ -5712,3 +5710,10 @@ html.work-lb-open { overflow: hidden; }
     #workClient { min-width: 0; width: 100%; padding-inline: 7px; }
     #clearWork { padding-inline: 9px; }
 }
+
+#showreel { margin-top: 18px; }
+#showreel summary { color: var(--highlight); font-weight: 600; cursor: pointer; padding-block: 10px; }
+.work-format .design-rail { grid-auto-columns: min(78%, 345px); }
+.design-tile { scroll-snap-align: start; min-width: 0; color: var(--text-primary); }
+.design-tile img { aspect-ratio: 16/10; height: auto; object-fit: contain; background: var(--art-bg); }
+.design-tile span { display:block; padding: 12px 14px; font-size: .9rem; font-weight: 600; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }

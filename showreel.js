@@ -39,8 +39,45 @@ const pad=n=>String(n).padStart(2,'0');
 const IDX={};DATA.forEach((d,i)=>IDX[d.k]=i);
 CATS.forEach(c=>c.items=DATA.filter(d=>d.c===c.id));
 
+
+const rows = document.getElementById('designRows');
+if (rows) {
+  const formats = [
+    ['Logos & branding', ['logos','branding','neon']],
+    ['Lettering & type', ['lettering','madiotech','collections','texteffects']],
+    ['Web & print', ['web','print']]
+  ];
+  const template = document.querySelector('.work-rail-nav');
+  for (const [name, ids] of formats) {
+    const block = document.createElement('div');
+    block.className = 'work-format';
+    block.innerHTML = '<div class="work-group-head"><h4>'+esc(name)+'</h4></div><div class="work-rail design-rail" role="group" tabindex="0"></div>';
+    const nav = template.cloneNode(true);
+    nav.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-label', (btn.dataset.railDir === '1' ? 'Next ' : 'Previous ') + name));
+    block.firstElementChild.append(nav);
+    const track = block.lastElementChild;
+    track.setAttribute('aria-label',name);
+    for (const id of ids) {
+      const category = CATS.find(c => c.id === id);
+      for (const d of category.items) {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'work-tile design-tile';
+        tile.dataset.workImage = d.f;
+        tile.dataset.workCaption = d.t;
+        tile.dataset.workTools = category.name;
+        tile.dataset.keywords = d.s;
+        tile.style.setProperty('--art-bg', d.bg);
+        tile.innerHTML = '<img loading="lazy" decoding="async" alt="" src="'+esc(d.f)+'"><span>'+esc(d.t)+'</span>';
+        track.append(tile);
+      }
+    }
+    rows.append(block);
+  }
+}
+
 /* ---------- header, hero meta, chips, rail ---------- */
-$('#heroMeta').textContent=DATA.length+' designs in '+CATS.length+' categories. Lettering, text effects, logos, neon, branding, print and web, played as a reel and laid out below.';
+$('#heroMeta').textContent=DATA.length+' designs in '+CATS.length+' categories. Lettering, text effects, logos, neon, branding, print and web, in one reel.';
 $('#chips').innerHTML=CATS.map(c=>'<a href="#'+c.id+'" data-id="'+c.id+'">'+esc(c.name)+'</a>').join('');
 
 $('#chips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const s=$('#'+a.dataset.id);if(s)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
@@ -51,7 +88,7 @@ const show=$('#showcase');
 function cardHTML(d){
   return '<button class="card" type="button" data-i="'+IDX[d.k]+'"><span class="im"><img src="'+d.f+'" width="'+d.w+'" height="'+d.h+'" loading="lazy" alt="'+esc(d.t+(d.s?'. '+d.s:''))+'"></span><span class="t">'+esc(d.t)+'</span>'+(d.s?'<span class="s">'+esc(d.s)+'</span>':'')+'</button>';
 }
-show.innerHTML=CATS.map(c=>{
+show.innerHTML=CATS.filter(c=>!rows || c.id==="madiotech").map(c=>{
   let body;
   if(c.id==='madiotech'){
     const st=c.items;
@@ -260,6 +297,8 @@ class GraphicShowreel extends HTMLElement{
       .hero-head {margin-bottom:28px}
       .cat-head h2 {letter-spacing:-.045em}
       .stage {box-shadow:none;border-radius:16px}
+      :host([embedded]) .top, :host([embedded]) .hero-head {display:none}
+      :host([embedded]) .wrap {padding-inline:0}
       #bPlay {background:var(--highlight);color:var(--on-highlight)}
     `;
     root.innerHTML='<style>'+CSS+'</style><style>'+SR_LIGHT+galleryStyle+'</style>'+HTML;

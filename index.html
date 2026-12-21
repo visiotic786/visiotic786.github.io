@@ -64,7 +64,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=hero-grid-2">
+    <link rel="stylesheet" href="styles.css?v=gallery-3">
     <!-- Fonts and icons load without blocking the first paint -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
@@ -111,7 +111,6 @@
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#ai" class="nav-link nav-link--ai">AI Lab<span class="nav-pulse" aria-hidden="true"></span></a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#showreel" class="nav-link">Designs</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -296,11 +295,11 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Portfolio</span>
-                <h2 class="section-title" id="workTitle">Client <span class="gradient-text">work</span></h2>
-                <p class="work-intro">Browse films, edits and artwork for eight UK and US clients.</p>
+                <h2 class="section-title" id="workTitle">Selected <span class="gradient-text">work</span></h2>
+                <p class="work-intro">Explore AI films, 3D work, manual edits and graphic design.</p>
             </div>
             <div class="work-browser">
-                <nav class="work-tabs" aria-label="Filter client work">
+                <nav class="work-tabs" aria-label="Filter work">
                     <a href="#work" aria-current="true">All work</a>
                     <a href="#work-ai">AI films</a>
                     <a href="#work-3d">3D &amp; VFX</a>
@@ -573,8 +572,13 @@
                 <a class="discipline-link" href="#madiotic">Explore travel edits ↗</a>
             </section>
             <section class="work-group" data-work-group="design" aria-labelledby="gallery-design">
-                <h3 class="work-group-title" id="gallery-design">Social design</h3>
-                <p class="work-group-note">Photoshop artwork for seasonal campaigns, promotions and brand communications.</p>
+                <h3 class="work-group-title" id="gallery-design">Graphic design</h3>
+                <p class="work-group-note">Brand identities, lettering, web layouts and social campaigns.</p>
+                <details id="showreel">
+                    <summary>Watch the design reel and explore the lettering process</summary>
+                    <graphic-showreel embedded></graphic-showreel>
+                </details>
+                <div id="designRows"></div>
                 <div class="work-format">
                     <div class="work-group-head">
                         <h4>Campaign artwork</h4>
@@ -654,7 +658,6 @@
                     </button>
                     </div>
                 </div>
-                <a class="discipline-link" href="#showreel">View the graphic design showreel ↗</a>
             </section>
         </div>
     </section>
@@ -1206,11 +1209,6 @@
         </div>
     </section>
 
-    <!-- Showreel Section (self-contained web component) -->
-    <section id="showreel" class="section">
-        <graphic-showreel sticky-top="76"></graphic-showreel>
-    </section>
-
     <!-- Services Section -->
     <section class="section services" id="services">
         <div class="container">
@@ -1564,7 +1562,7 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=work-2" defer></script>
-    <script src="showreel.js" defer></script>
+    <script src="showreel.js?v=gallery-3" defer></script>
+    <script src="script.js?v=gallery-3" defer></script>
 </body>
 </html>

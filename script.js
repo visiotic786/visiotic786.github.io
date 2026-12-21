@@ -1417,7 +1417,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         const {workCaption, workTools, workVideo} = tile.dataset;
         const category = tile.closest('[data-work-group]').dataset.workGroup;
         const label = tile.closest('[data-work-group]').querySelector('h3').textContent;
-        const text = [workCaption, workTools, label, workVideo ? 'video' : 'image'].join(' ').toLowerCase();
+        const text = [workCaption, workTools, label, tile.dataset.keywords, tile.closest(".work-format").querySelector("h4").textContent, workVideo ? 'video' : 'image'].join(' ').toLowerCase();
         return {tile, category, text, brand: workCaption.split(' — ')[0]};
     });
     let active = 'work';
@@ -1446,6 +1446,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         stopPreview();
         const words = query.value.trim().toLowerCase().split(/\s+/);
         let total = 0;
+        document.getElementById('showreel').hidden = !!(client.value || query.value.trim());
         records.forEach(({tile,category,text,brand}) => {
             const matches = (active === 'work' || active === 'work-' + category)
                 && (!client.value || brand === client.value)
@@ -1470,6 +1471,11 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     }
 
     function selectWork(fromShortcut = false) {
+        if (location.hash === '#showreel') {
+            history.replaceState(null, '', '#work-design');
+            document.getElementById('showreel').open = true;
+            fromShortcut = true;
+        }
         const hash = location.hash || '#work';
         if (!tabs.some(tab => tab.hash === hash)) return;
         active = hash.slice(1);
@@ -1502,7 +1508,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         });
     });
     window.addEventListener('hashchange', () => selectWork());
-    if (location.hash.startsWith('#work')) selectWork();
+    if (location.hash.startsWith('#work') || location.hash === '#showreel') selectWork();
     else filterWork();
 
     // Load a single silent preview only when a visitor lingers over a video.
