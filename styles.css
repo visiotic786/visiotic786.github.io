@@ -5246,7 +5246,7 @@ body { background: var(--bg-primary); }
     max-width: none;
     animation: none;
     will-change: auto;
-    mask-image: linear-gradient(to right, transparent, black 28%, black 66%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 26%, black 80%, transparent);
 }
 :root[data-theme] .hero-portrait::before { display: none; }
 :root[data-theme] .hero-portrait img {
@@ -5562,7 +5562,7 @@ html.work-lb-open { overflow: hidden; }
 :root[data-theme="light"] .hero-content { background-color: var(--bg-primary); }
 :root[data-theme="light"] .hero-portrait {
     mix-blend-mode: multiply;
-    mask-image: linear-gradient(to right, transparent, black 25%, black 72%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 24%, black 80%, transparent);
 }
 :root[data-theme="light"] .hero-portrait img { filter: contrast(1.12) brightness(1.04); }
 

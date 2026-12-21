@@ -8,9 +8,15 @@ const PROFILE_SRCSET = {
     dark: 'assets/profile-720.webp 720w, assets/profile.webp 1085w',
     light: 'assets/profile-light-720.webp 720w, assets/profile-light.webp 1085w'
 };
+// The hero uses wider crops with extra background on the right, so the head is never cut by the fade.
+const HERO_SRCSET = {
+    dark: 'assets/profile-hero-720.webp 920w, assets/profile-hero.webp 1386w',
+    light: 'assets/profile-hero-light-720.webp 920w, assets/profile-hero-light.webp 1386w'
+};
 function applyProfileTheme(theme) {
-    const set = PROFILE_SRCSET[theme === 'light' ? 'light' : 'dark'];
+    const key = theme === 'light' ? 'light' : 'dark';
     document.querySelectorAll('picture[data-profile]').forEach(pic => {
+        const set = (pic.dataset.profile === 'hero' ? HERO_SRCSET : PROFILE_SRCSET)[key];
         pic.querySelectorAll('source, img').forEach(el => {
             if (el.getAttribute('srcset') !== set) el.setAttribute('srcset', set);
         });
