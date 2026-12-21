@@ -105,8 +105,8 @@
                 </span>
             </a>
             <ul class="nav-links" id="navLinks">
+                <li><a href="#work" class="nav-link">Work</a></li>
                 <li><a href="#portfolio" class="nav-link">Projects</a></li>
-                <li><a href="#work" class="nav-link">Clients</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#ai" class="nav-link nav-link--ai">AI Lab<span class="nav-pulse" aria-hidden="true"></span></a></li>
@@ -175,7 +175,7 @@
                     <div class="palette-section">
                         <span class="palette-section-title">Ambient Effects</span>
                         <label class="palette-toggle">
-                            <input type="checkbox" id="toggleMotion" checked> <span>Background motion &amp; typing</span>
+                            <input type="checkbox" id="toggleMotion" checked> <span>Background motion</span>
                         </label>
                         <label class="palette-toggle">
                             <input type="checkbox" id="toggleEmbers" checked> <span>Embers / Orbs</span>
@@ -217,15 +217,15 @@
                 <span class="line">Muhammad</span>
                 <span class="line gradient-text">Anas<span aria-hidden="true">.</span></span>
             </h1>
-            <p class="hero-subtitle">
-                <span class="typed-text" id="typedText">VFX Artist</span>
-                <span aria-hidden="true" class="typed-cursor">|</span>
-            </p>
-            <p class="hero-description">
-                Based in Kashmir, I create visual effects, 3D animation and AI films for clients worldwide.
-            </p>
+            <p class="hero-description">VFX artist and filmmaker based in Kashmir. I make films, ads and visual identities for brands worldwide.</p>
+            <nav class="hero-disciplines" aria-label="Explore work by technique">
+                <a href="#work-ai"><img src="assets/work/visuals/247-airport-taxi-sm.webp" width="160" height="100" alt=""><span>AI films</span></a>
+                <a href="#work-3d"><img src="assets/work/visuals/studio-establishing-sm.webp" width="160" height="100" alt=""><span>3D &amp; VFX</span></a>
+                <a href="#work-edits"><img src="assets/work/poster/dessert-island-reel.webp" width="160" height="100" alt=""><span>Manual edits</span></a>
+                <a href="#work-design"><img src="assets/work/posts/3bs-15-off-sm.webp" width="160" height="100" alt=""><span>Design</span></a>
+            </nav>
             <div class="hero-cta">
-                <a href="#portfolio" class="btn btn-primary">
+                <a href="#work" class="btn btn-primary">
                     <span>View my work</span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -287,106 +287,52 @@
         </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section class="section portfolio" id="portfolio">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">My Work</span>
-                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-            </div>
-            <div class="portfolio-grid">
-                <div class="portfolio-item portfolio-card" data-category="3d">
-                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Kashmir fantasy film details">
-                        <img loading="lazy" decoding="async" src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Kashmir's First Fantasy Film" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
-                        <div class="portfolio-play-btn">
-                            <i class="fas fa-play"></i>
-                        </div>
-                    </div>
-                    <div class="portfolio-card-info">
-                        <div class="portfolio-card-header">
-                            <h3>Kashmir's First Fantasy Film — VFX & CGI Glimpses</h3>
-                            <a href="https://www.youtube.com/watch?v=zpDXjtl4hls" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
-                                <i class="fab fa-youtube"></i> YouTube
-                            </a>
-                        </div>
-                        <p class="portfolio-card-desc">A 5-year journey of creating Kashmir's first fantasy film using professional 3D CGI, VFX compositing, motion graphics, and cinematic color grading.</p>
-                        <div class="portfolio-card-tags">
-                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
-                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
-                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
-                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
-                            <span class="portfolio-tag"><i class="fas fa-fire"></i> EmberGen</span>
-                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
-                            <span class="portfolio-tag"><i class="fas fa-pen-nib"></i> Illustrator</span>
-                        </div>
-                        <button class="portfolio-card-btn">
-                            <span>View Full Details</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="portfolio-item portfolio-card" data-category="youtube">
-                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Madiotic channel details">
-                        <img loading="lazy" decoding="async" src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj" alt="Madiotic YouTube Channel" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
-                        <div class="portfolio-yt-badge">
-                            <i class="fab fa-youtube"></i> Madiotic
-                        </div>
-                    </div>
-                    <div class="portfolio-card-info">
-                        <div class="portfolio-card-header">
-                            <h3>Madiotic — YouTube Channel</h3>
-                            <a href="https://www.youtube.com/channel/UCmCXdyQ-zh-mJEQcpq3d4Xg?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
-                                <i class="fab fa-youtube"></i> Subscribe
-                            </a>
-                        </div>
-                        <p class="portfolio-card-desc">Cinematic travel vlogs, adventure documentaries, and highlight reels from Azad Kashmir, Pakistan, and around the world. Filmed, edited, and produced entirely by me.</p>
-                        <div class="portfolio-card-stats">
-                            <span class="portfolio-stat"><i class="fas fa-play-circle"></i> 57 Videos</span>
-                            <span class="portfolio-stat"><i class="fas fa-eye"></i> 92.2K Views</span>
-                            <span class="portfolio-stat"><i class="fas fa-users"></i> 3.37K Subscribers</span>
-                        </div>
-                        <div class="portfolio-card-tags">
-                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
-                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
-                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
-                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
-                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
-                        </div>
-                        <button class="portfolio-card-btn">
-                            <span>Watch All Videos</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Client Work Section -->
-    <section class="section work" id="work" aria-labelledby="workTitle">
+    <section class="section work" id="work" tabindex="-1" aria-labelledby="workTitle">
+        <span class="work-anchor" id="work-ai" aria-hidden="true"></span>
+        <span class="work-anchor" id="work-3d" aria-hidden="true"></span>
+        <span class="work-anchor" id="work-edits" aria-hidden="true"></span>
+        <span class="work-anchor" id="work-design" aria-hidden="true"></span>
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Client Work</span>
-                <h2 class="section-title" id="workTitle">Made for <span class="gradient-text">real brands</span></h2>
-                <p class="work-intro">Ads, reels, 3D and social design for taxi firms, restaurants, tyre shops and a BPO in the UK and US.</p>
+                <span class="section-tag">Portfolio</span>
+                <h2 class="section-title" id="workTitle">Client <span class="gradient-text">work</span></h2>
+                <p class="work-intro">Browse films, edits and artwork for eight UK and US clients.</p>
             </div>
-            <ul class="work-clients" aria-label="Clients">
-                <li>24x7 Stansted</li>
-                <li>Supra BPO</li>
-                <li>A2B Eurocars</li>
-                <li>American Tire &amp; Auto</li>
-                <li>A&amp;A Tires</li>
-                <li>3B's</li>
-                <li>Dessert Island Cafe</li>
-                <li>Net Taxis</li>
-            </ul>
-
-            <div class="work-group" data-work-group="films">
-                <div class="work-group-head">
-                    <h3 class="work-group-title">Films &amp; 3D</h3>
-                    <p class="work-group-note">Longer ads and cinematic 3D</p>
+            <div class="work-browser">
+                <nav class="work-tabs" aria-label="Filter client work">
+                    <a href="#work" aria-current="true">All work</a>
+                    <a href="#work-ai">AI films</a>
+                    <a href="#work-3d">3D &amp; VFX</a>
+                    <a href="#work-edits">Manual edits</a>
+                    <a href="#work-design">Design</a>
+                </nav>
+                <div class="work-query">
+                    <label class="work-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="workSearch" placeholder="Search projects or tools" aria-label="Search projects or tools"></label>
+                    <select id="workClient" aria-label="Filter by client">
+                        <option value="">All clients</option>
+                        <option>24x7 Stansted</option>
+                        <option>Supra BPO</option>
+                        <option>A2B Eurocars</option>
+                        <option>American Tire &amp; Auto</option>
+                        <option>A&amp;A Tires</option>
+                        <option>3B's</option>
+                        <option>Dessert Island Cafe</option>
+                        <option>Net Taxis</option>
+                    </select>
+                    <output id="workCount" aria-live="polite">58 pieces</output>
+                    <button id="clearWork" type="button" hidden>Reset</button>
                 </div>
-                <div class="work-films">
+            </div>
+            <p id="workEmpty" hidden>No matching work. Try a different client or search term.</p>
+            <section class="work-group" data-work-group="ai" aria-labelledby="gallery-ai">
+                <h3 class="work-group-title" id="gallery-ai">AI films &amp; imagery</h3>
+                <p class="work-group-note">AI-generated ads, character animation and campaign imagery, with editing and compositing.</p>
+                <div class="work-format">
+                    <div class="work-group-head">
+                        <h4>Films</h4>
+                    </div>
+                    <div class="work-films">
                     <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-xmas-ad.mp4" data-work-poster="assets/work/poster/247-xmas-ad.webp" data-work-caption="24x7 Stansted — Christmas taxi ad" data-work-tools="AI film · Edit · Sound">
                         <img src="assets/work/poster/247-xmas-ad.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
@@ -399,41 +345,23 @@
                         <span class="work-duration">0:58</span>
                         <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Christmas Is Coming Home</span><span class="work-tools">AI film · Edit</span></span>
                     </button>
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-studio-3d.mp4" data-work-poster="assets/work/poster/supra-studio-3d.webp" data-work-caption="Supra BPO — Supra Studio — 3D set" data-work-tools="Blender">
-                        <img src="assets/work/poster/supra-studio-3d.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
-                        <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-duration">0:07</span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Supra Studio — 3D set</span><span class="work-tools">Blender</span></span>
-                    </button>
                     <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-airport-film.mp4" data-work-poster="assets/work/poster/247-airport-film.webp" data-work-caption="24x7 Stansted — Airport transfers film" data-work-tools="AI video · Edit">
                         <img src="assets/work/poster/247-airport-film.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:19</span>
                         <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Airport transfers film</span><span class="work-tools">AI video · Edit</span></span>
                     </button>
-                </div>
-            </div>
-
-            <div class="work-group" data-work-group="reels">
-                <div class="work-group-head">
-                    <h3 class="work-group-title">Reels &amp; ads</h3>
-                    <p class="work-group-note">22 vertical videos for Instagram, TikTok and Facebook</p>
-                    <div class="work-rail-nav">
-                        <button type="button" class="work-rail-btn" data-rail-dir="-1" aria-label="Scroll reels back"><i class="fas fa-arrow-left"></i></button>
-                        <button type="button" class="work-rail-btn" data-rail-dir="1" aria-label="Scroll reels forward"><i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
-                <div class="work-rail" tabindex="0" aria-label="Reels, scroll sideways">
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-halloween-3d.mp4" data-work-poster="assets/work/poster/247-halloween-3d.webp" data-work-caption="24x7 Stansted — Halloween 3D spot" data-work-tools="Blender · After Effects" data-work-vertical>
-                        <img src="assets/work/poster/247-halloween-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
-                        <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Halloween 3D spot</span><span class="work-tools">Blender · After Effects</span></span>
-                    </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-logo-3d.mp4" data-work-poster="assets/work/poster/supra-logo-3d.webp" data-work-caption="Supra BPO — 3D logo reveal" data-work-tools="Blender · After Effects" data-work-vertical>
-                        <img src="assets/work/poster/supra-logo-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
-                        <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">3D logo reveal</span><span class="work-tools">Blender · After Effects</span></span>
-                    </button>
+                <div class="work-format">
+                    <div class="work-group-head">
+                        <h4>Short videos</h4>
+                        <div class="work-rail-nav">
+                            <button type="button" class="work-rail-btn" data-rail-dir="-1" aria-label="Previous videos"><i class="fas fa-arrow-left"></i></button>
+                            <button type="button" class="work-rail-btn" data-rail-dir="1" aria-label="Next videos"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="work-rail" tabindex="0" aria-label="Short videos">
                     <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-bonfire.mp4" data-work-poster="assets/work/poster/247-bonfire.webp" data-work-caption="24x7 Stansted — Bonfire Night reel" data-work-tools="AI video · Compositing" data-work-vertical>
                         <img src="assets/work/poster/247-bonfire.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
@@ -474,6 +402,111 @@
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Christmas ad</span><span class="work-tools">AI video · Motion graphics</span></span>
                     </button>
+                    </div>
+                </div>
+
+                <div class="work-format">
+                    <div class="work-group-head">
+                        <h4>Still images</h4>
+                    </div>
+                    <div class="work-visuals">
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-airport-taxi.webp" data-work-caption="24x7 Stansted — Airport taxi, website image" data-work-tools="AI image · Photoshop">
+                        <img src="assets/work/visuals/247-airport-taxi-sm.webp" alt="24x7 Stansted — Airport taxi, website image" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">Airport taxi, website image</span><span class="work-tools">AI image · Photoshop</span></span>
+                    </button>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-sunset.webp" data-work-caption="24x7 Stansted — Sunset arrival, website image" data-work-tools="AI image · Photoshop">
+                        <img src="assets/work/visuals/247-sunset-sm.webp" alt="24x7 Stansted — Sunset arrival, website image" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">Sunset arrival, website image</span><span class="work-tools">AI image · Photoshop</span></span>
+                    </button>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-night-pickup.webp" data-work-caption="24x7 Stansted — Night pickup, website image" data-work-tools="AI image · Photoshop">
+                        <img src="assets/work/visuals/247-night-pickup-sm.webp" alt="24x7 Stansted — Night pickup, website image" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">Night pickup, website image</span><span class="work-tools">AI image · Photoshop</span></span>
+                    </button>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-city-aerial.webp" data-work-caption="24x7 Stansted — City aerial, website image" data-work-tools="AI image · Photoshop">
+                        <img src="assets/work/visuals/247-city-aerial-sm.webp" alt="24x7 Stansted — City aerial, website image" width="720" height="518" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">City aerial, website image</span><span class="work-tools">AI image · Photoshop</span></span>
+                    </button>
+                    </div>
+                </div>
+
+                <a class="discipline-link" href="#ai">Explore my AI workflow ↗</a>
+            </section>
+            <section class="work-group" data-work-group="3d" aria-labelledby="gallery-3d">
+                <h3 class="work-group-title" id="gallery-3d">3D &amp; VFX</h3>
+                <p class="work-group-note">Studio sets, logo animation and rendered stills built in Blender.</p>
+                <div class="work-format">
+                    <div class="work-group-head">
+                        <h4>Films</h4>
+                    </div>
+                    <div class="work-films">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-studio-3d.mp4" data-work-poster="assets/work/poster/supra-studio-3d.webp" data-work-caption="Supra BPO — Supra Studio — 3D set" data-work-tools="Blender">
+                        <img src="assets/work/poster/supra-studio-3d.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                        <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                        <span class="work-duration">0:07</span>
+                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Supra Studio — 3D set</span><span class="work-tools">Blender</span></span>
+                    </button>
+                    </div>
+                </div>
+                <div class="work-format">
+                    <div class="work-group-head">
+                        <h4>Short videos</h4>
+                        <div class="work-rail-nav">
+                            <button type="button" class="work-rail-btn" data-rail-dir="-1" aria-label="Previous videos"><i class="fas fa-arrow-left"></i></button>
+                            <button type="button" class="work-rail-btn" data-rail-dir="1" aria-label="Next videos"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="work-rail" tabindex="0" aria-label="Short videos">
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-halloween-3d.mp4" data-work-poster="assets/work/poster/247-halloween-3d.webp" data-work-caption="24x7 Stansted — Halloween 3D spot" data-work-tools="Blender · After Effects" data-work-vertical>
+                        <img src="assets/work/poster/247-halloween-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
+                        <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Halloween 3D spot</span><span class="work-tools">Blender · After Effects</span></span>
+                    </button>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-logo-3d.mp4" data-work-poster="assets/work/poster/supra-logo-3d.webp" data-work-caption="Supra BPO — 3D logo reveal" data-work-tools="Blender · After Effects" data-work-vertical>
+                        <img src="assets/work/poster/supra-logo-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
+                        <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">3D logo reveal</span><span class="work-tools">Blender · After Effects</span></span>
+                    </button>
+                    </div>
+                </div>
+
+                <div class="work-format">
+                    <div class="work-group-head">
+                        <h4>Still images</h4>
+                    </div>
+                    <div class="work-visuals">
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-establishing.webp" data-work-caption="Supra BPO — Supra Studio, establishing shot" data-work-tools="Blender">
+                        <img src="assets/work/visuals/studio-establishing-sm.webp" alt="Supra BPO — Supra Studio, establishing shot" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">Supra Studio, establishing shot</span><span class="work-tools">Blender</span></span>
+                    </button>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-desk.webp" data-work-caption="Supra BPO — Supra Studio, desk and brand wall" data-work-tools="Blender">
+                        <img src="assets/work/visuals/studio-desk-sm.webp" alt="Supra BPO — Supra Studio, desk and brand wall" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">Supra Studio, desk and brand wall</span><span class="work-tools">Blender</span></span>
+                    </button>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-rgb-pc.webp" data-work-caption="Supra BPO — Supra Studio, workstation" data-work-tools="Blender">
+                        <img src="assets/work/visuals/studio-rgb-pc-sm.webp" alt="Supra BPO — Supra Studio, workstation" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">Supra Studio, workstation</span><span class="work-tools">Blender</span></span>
+                    </button>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/supra-logo-render.webp" data-work-caption="Supra BPO — 3D logo still" data-work-tools="Blender">
+                        <img src="assets/work/visuals/supra-logo-render-sm.webp" alt="Supra BPO — 3D logo still" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">3D logo still</span><span class="work-tools">Blender</span></span>
+                    </button>
+                    </div>
+                </div>
+
+                <a class="discipline-link" href="#portfolio">See the fantasy film breakdown ↗</a>
+            </section>
+            <section class="work-group" data-work-group="edits" aria-labelledby="gallery-edits">
+                <h3 class="work-group-title" id="gallery-edits">Manual edits</h3>
+                <p class="work-group-note">Footage cut by hand, from colour grading and captions to motion graphics and sound.</p>
+                <div class="work-format">
+                    <div class="work-group-head">
+                        <h4>Short videos</h4>
+                        <div class="work-rail-nav">
+                            <button type="button" class="work-rail-btn" data-rail-dir="-1" aria-label="Previous videos"><i class="fas fa-arrow-left"></i></button>
+                            <button type="button" class="work-rail-btn" data-rail-dir="1" aria-label="Next videos"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="work-rail" tabindex="0" aria-label="Short videos">
                     <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-halloween.mp4" data-work-poster="assets/work/poster/ats-halloween.webp" data-work-caption="American Tire &amp; Auto — Halloween reel" data-work-tools="Edit · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/ats-halloween.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
@@ -534,133 +567,95 @@
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-tile-text"><span class="work-client">Net Taxis</span><span class="work-title">Night ride reel</span><span class="work-tools">Edit</span></span>
                     </button>
+                    </div>
                 </div>
-            </div>
 
-            <div class="work-group" data-work-group="posts">
-                <div class="work-group-head">
-                    <h3 class="work-group-title">Social posts</h3>
-                    <p class="work-group-note">Campaign graphics, made in Photoshop</p>
-                </div>
-                <div class="work-posts" id="workPosts">
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/247-reliable-taxis.webp" data-work-caption="24x7 Stansted — Reliable taxis">
+                <a class="discipline-link" href="#madiotic">Explore travel edits ↗</a>
+            </section>
+            <section class="work-group" data-work-group="design" aria-labelledby="gallery-design">
+                <h3 class="work-group-title" id="gallery-design">Social design</h3>
+                <p class="work-group-note">Photoshop artwork for seasonal campaigns, promotions and brand communications.</p>
+                <div class="work-format">
+                    <div class="work-group-head">
+                        <h4>Campaign artwork</h4>
+                    </div>
+                    <div class="work-posts">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-reliable-taxis.webp" data-work-caption="24x7 Stansted — Reliable taxis">
                         <img src="assets/work/posts/247-reliable-taxis-sm.webp" alt="24x7 Stansted — Reliable taxis" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/3bs-15-off.webp" data-work-caption="3B's — 15% off online orders">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-15-off.webp" data-work-caption="3B's — 15% off online orders">
                         <img src="assets/work/posts/3bs-15-off-sm.webp" alt="3B's — 15% off online orders" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/ats-new-look.webp" data-work-caption="American Tire &amp; Auto — Christmas wheel offer">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-new-look.webp" data-work-caption="American Tire &amp; Auto — Christmas wheel offer">
                         <img src="assets/work/posts/ats-new-look-sm.webp" alt="American Tire &amp; Auto — Christmas wheel offer" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/supra-missed-calls.webp" data-work-caption="Supra BPO — Missed-calls ad">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-missed-calls.webp" data-work-caption="Supra BPO — Missed-calls ad">
                         <img src="assets/work/posts/supra-missed-calls-sm.webp" alt="Supra BPO — Missed-calls ad" width="520" height="694" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/247-corporate.webp" data-work-caption="24x7 Stansted — Corporate transfers">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-corporate.webp" data-work-caption="24x7 Stansted — Corporate transfers">
                         <img src="assets/work/posts/247-corporate-sm.webp" alt="24x7 Stansted — Corporate transfers" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/3bs-big-burger.webp" data-work-caption="3B's — Big burger, bigger cravings">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-big-burger.webp" data-work-caption="3B's — Big burger, bigger cravings">
                         <img src="assets/work/posts/3bs-big-burger-sm.webp" alt="3B's — Big burger, bigger cravings" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/aa-review.webp" data-work-caption="A&amp;A Tires — Customer review post">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-review.webp" data-work-caption="A&amp;A Tires — Customer review post">
                         <img src="assets/work/posts/aa-review-sm.webp" alt="A&amp;A Tires — Customer review post" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/supra-ad-spend.webp" data-work-caption="Supra BPO — Is your ad spend working?">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-ad-spend.webp" data-work-caption="Supra BPO — Is your ad spend working?">
                         <img src="assets/work/posts/supra-ad-spend-sm.webp" alt="Supra BPO — Is your ad spend working?" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/247-hotel-transfers.webp" data-work-caption="24x7 Stansted — Hotel transfers">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-hotel-transfers.webp" data-work-caption="24x7 Stansted — Hotel transfers">
                         <img src="assets/work/posts/247-hotel-transfers-sm.webp" alt="24x7 Stansted — Hotel transfers" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/ats-free-services.webp" data-work-caption="American Tire &amp; Auto — Free services offer">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-free-services.webp" data-work-caption="American Tire &amp; Auto — Free services offer">
                         <img src="assets/work/posts/ats-free-services-sm.webp" alt="American Tire &amp; Auto — Free services offer" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/3bs-munch-box.webp" data-work-caption="3B's — Munch box">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-munch-box.webp" data-work-caption="3B's — Munch box">
                         <img src="assets/work/posts/3bs-munch-box-sm.webp" alt="3B's — Munch box" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-image="assets/work/posts/supra-support-services.webp" data-work-caption="Supra BPO — Support services">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-support-services.webp" data-work-caption="Supra BPO — Support services">
                         <img src="assets/work/posts/supra-support-services-sm.webp" alt="Supra BPO — Support services" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/247-minibus.webp" data-work-caption="24x7 Stansted — Minibus hire">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-minibus.webp" data-work-caption="24x7 Stansted — Minibus hire">
                         <img src="assets/work/posts/247-minibus-sm.webp" alt="24x7 Stansted — Minibus hire" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/aa-thanksgiving.webp" data-work-caption="A&amp;A Tires — Thanksgiving ad">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-thanksgiving.webp" data-work-caption="A&amp;A Tires — Thanksgiving ad">
                         <img src="assets/work/posts/aa-thanksgiving-sm.webp" alt="A&amp;A Tires — Thanksgiving ad" width="520" height="926" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/3bs-doner.webp" data-work-caption="3B's — Turn up the flavour">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-doner.webp" data-work-caption="3B's — Turn up the flavour">
                         <img src="assets/work/posts/3bs-doner-sm.webp" alt="3B's — Turn up the flavour" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/supra-hiring.webp" data-work-caption="Supra BPO — Hiring post">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-hiring.webp" data-work-caption="Supra BPO — Hiring post">
                         <img src="assets/work/posts/supra-hiring-sm.webp" alt="Supra BPO — Hiring post" width="520" height="646" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/247-business-travel.webp" data-work-caption="24x7 Stansted — Business travel">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-business-travel.webp" data-work-caption="24x7 Stansted — Business travel">
                         <img src="assets/work/posts/247-business-travel-sm.webp" alt="24x7 Stansted — Business travel" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/ats-shop.webp" data-work-caption="American Tire &amp; Auto — Shop ad">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-shop.webp" data-work-caption="American Tire &amp; Auto — Shop ad">
                         <img src="assets/work/posts/ats-shop-sm.webp" alt="American Tire &amp; Auto — Shop ad" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/3bs-grand-opening.webp" data-work-caption="3B's — Grand opening offer">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-grand-opening.webp" data-work-caption="3B's — Grand opening offer">
                         <img src="assets/work/posts/3bs-grand-opening-sm.webp" alt="3B's — Grand opening offer" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/supra-support.webp" data-work-caption="Supra BPO — Reliable customer support">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-support.webp" data-work-caption="Supra BPO — Reliable customer support">
                         <img src="assets/work/posts/supra-support-sm.webp" alt="Supra BPO — Reliable customer support" width="520" height="694" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/247-rides-anytime.webp" data-work-caption="24x7 Stansted — Rides anytime, anywhere">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-rides-anytime.webp" data-work-caption="24x7 Stansted — Rides anytime, anywhere">
                         <img src="assets/work/posts/247-rides-anytime-sm.webp" alt="24x7 Stansted — Rides anytime, anywhere" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/ats-all-tires.webp" data-work-caption="American Tire &amp; Auto — All tires available">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-all-tires.webp" data-work-caption="American Tire &amp; Auto — All tires available">
                         <img src="assets/work/posts/ats-all-tires-sm.webp" alt="American Tire &amp; Auto — All tires available" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/supra-jummah.webp" data-work-caption="Supra BPO — Jummah Mubarak">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-jummah.webp" data-work-caption="Supra BPO — Jummah Mubarak">
                         <img src="assets/work/posts/supra-jummah-sm.webp" alt="Supra BPO — Jummah Mubarak" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-extra hidden data-work-image="assets/work/posts/supra-monday.webp" data-work-caption="Supra BPO — Monday motivation">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-monday.webp" data-work-caption="Supra BPO — Monday motivation">
                         <img src="assets/work/posts/supra-monday-sm.webp" alt="Supra BPO — Monday motivation" width="520" height="520" loading="lazy" decoding="async">
                     </button>
+                    </div>
                 </div>
-                <button type="button" class="work-more" id="workMore" aria-controls="workPosts" aria-expanded="false">
-                    <span>Show all 24 posts</span> <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <div class="work-group" data-work-group="visuals">
-                <div class="work-group-head">
-                    <h3 class="work-group-title">3D renders &amp; key visuals</h3>
-                    <p class="work-group-note">Stills from Blender scenes and website imagery</p>
-                </div>
-                <div class="work-visuals">
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-establishing.webp" data-work-caption="Supra BPO — Supra Studio, establishing shot" data-work-tools="Blender">
-                        <img src="assets/work/visuals/studio-establishing-sm.webp" alt="Supra BPO — Supra Studio, establishing shot" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Supra Studio, establishing shot</span><span class="work-tools">Blender</span></span>
-                    </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-desk.webp" data-work-caption="Supra BPO — Supra Studio, desk and brand wall" data-work-tools="Blender">
-                        <img src="assets/work/visuals/studio-desk-sm.webp" alt="Supra BPO — Supra Studio, desk and brand wall" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Supra Studio, desk and brand wall</span><span class="work-tools">Blender</span></span>
-                    </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-rgb-pc.webp" data-work-caption="Supra BPO — Supra Studio, workstation" data-work-tools="Blender">
-                        <img src="assets/work/visuals/studio-rgb-pc-sm.webp" alt="Supra BPO — Supra Studio, workstation" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Supra Studio, workstation</span><span class="work-tools">Blender</span></span>
-                    </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/supra-logo-render.webp" data-work-caption="Supra BPO — 3D logo still" data-work-tools="Blender">
-                        <img src="assets/work/visuals/supra-logo-render-sm.webp" alt="Supra BPO — 3D logo still" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">3D logo still</span><span class="work-tools">Blender</span></span>
-                    </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-airport-taxi.webp" data-work-caption="24x7 Stansted — Airport taxi, website image" data-work-tools="AI image · Photoshop">
-                        <img src="assets/work/visuals/247-airport-taxi-sm.webp" alt="24x7 Stansted — Airport taxi, website image" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Airport taxi, website image</span><span class="work-tools">AI image · Photoshop</span></span>
-                    </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-sunset.webp" data-work-caption="24x7 Stansted — Sunset arrival, website image" data-work-tools="AI image · Photoshop">
-                        <img src="assets/work/visuals/247-sunset-sm.webp" alt="24x7 Stansted — Sunset arrival, website image" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Sunset arrival, website image</span><span class="work-tools">AI image · Photoshop</span></span>
-                    </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-night-pickup.webp" data-work-caption="24x7 Stansted — Night pickup, website image" data-work-tools="AI image · Photoshop">
-                        <img src="assets/work/visuals/247-night-pickup-sm.webp" alt="24x7 Stansted — Night pickup, website image" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Night pickup, website image</span><span class="work-tools">AI image · Photoshop</span></span>
-                    </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-city-aerial.webp" data-work-caption="24x7 Stansted — City aerial, website image" data-work-tools="AI image · Photoshop">
-                        <img src="assets/work/visuals/247-city-aerial-sm.webp" alt="24x7 Stansted — City aerial, website image" width="720" height="518" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">City aerial, website image</span><span class="work-tools">AI image · Photoshop</span></span>
-                    </button>
-                </div>
-            </div>
+                <a class="discipline-link" href="#showreel">View the graphic design showreel ↗</a>
+            </section>
         </div>
     </section>
 
@@ -670,10 +665,84 @@
             <button type="button" class="work-lb-btn work-lb-prev" data-lb="prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
             <div class="work-lb-media" id="workLbMedia"></div>
             <button type="button" class="work-lb-btn work-lb-next" data-lb="next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
-            <p class="work-lb-caption"><span id="workLbCaption"></span><span class="work-lb-tools" id="workLbTools"></span></p>
+            <p class="work-lb-caption"><span aria-live="polite" id="workLbCaption"></span><span class="work-lb-tools" id="workLbTools"></span></p>
         </div>
     </dialog>
 
+    <!-- Portfolio Section -->
+    <section class="section portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">My Work</span>
+                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item portfolio-card" data-category="3d">
+                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Kashmir fantasy film details">
+                        <img loading="lazy" decoding="async" src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Kashmir's First Fantasy Film" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
+                        <div class="portfolio-play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-info">
+                        <div class="portfolio-card-header">
+                            <h3>Kashmir's First Fantasy Film — VFX & CGI Glimpses</h3>
+                            <a href="https://www.youtube.com/watch?v=zpDXjtl4hls" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
+                                <i class="fab fa-youtube"></i> YouTube
+                            </a>
+                        </div>
+                        <p class="portfolio-card-desc">A 5-year journey of creating Kashmir's first fantasy film using professional 3D CGI, VFX compositing, motion graphics, and cinematic color grading.</p>
+                        <div class="portfolio-card-tags">
+                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
+                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
+                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
+                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
+                            <span class="portfolio-tag"><i class="fas fa-fire"></i> EmberGen</span>
+                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
+                            <span class="portfolio-tag"><i class="fas fa-pen-nib"></i> Illustrator</span>
+                        </div>
+                        <button class="portfolio-card-btn">
+                            <span>View Full Details</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="portfolio-item portfolio-card" data-category="youtube" id="madiotic">
+                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Madiotic channel details">
+                        <img loading="lazy" decoding="async" src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s900-c-k-c0x00ffffff-no-rj" alt="Madiotic YouTube Channel" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
+                        <div class="portfolio-yt-badge">
+                            <i class="fab fa-youtube"></i> Madiotic
+                        </div>
+                    </div>
+                    <div class="portfolio-card-info">
+                        <div class="portfolio-card-header">
+                            <h3>Madiotic — YouTube Channel</h3>
+                            <a href="https://www.youtube.com/channel/UCmCXdyQ-zh-mJEQcpq3d4Xg?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
+                                <i class="fab fa-youtube"></i> Subscribe
+                            </a>
+                        </div>
+                        <p class="portfolio-card-desc">Cinematic travel vlogs, adventure documentaries, and highlight reels from Azad Kashmir, Pakistan, and around the world. Filmed, edited, and produced entirely by me.</p>
+                        <div class="portfolio-card-stats">
+                            <span class="portfolio-stat"><i class="fas fa-play-circle"></i> 57 Videos</span>
+                            <span class="portfolio-stat"><i class="fas fa-eye"></i> 92.2K Views</span>
+                            <span class="portfolio-stat"><i class="fas fa-users"></i> 3.37K Subscribers</span>
+                        </div>
+                        <div class="portfolio-card-tags">
+                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
+                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
+                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
+                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
+                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
+                        </div>
+                        <button class="portfolio-card-btn">
+                            <span>Watch All Videos</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- About Section -->
     <section class="section about" id="about">
@@ -743,6 +812,10 @@
                 <span class="section-tag">My Skills</span>
                 <h2 class="section-title">Tools I <span class="gradient-text">Master</span></h2>
             </div>
+            <div class="skill-heading">
+                <h3>3D &amp; VFX</h3>
+                <a href="#work-3d" class="discipline-link">View work ↗</a>
+            </div>
             <div class="skills-grid">
                 <div class="skill-card" data-level="Expert" data-percent="95">
                     <div class="skill-icon">
@@ -755,6 +828,62 @@
                     </div>
                     <span class="skill-percent">95%</span>
                 </div>
+                <div class="skill-card" data-level="Intermediate" data-percent="70">
+                    <div class="skill-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>EmberGen</h3>
+                    <p>Real-time fluid simulation</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress"></div>
+                    </div>
+                    <span class="skill-percent">70%</span>
+                </div>
+            </div>
+            <div class="skill-heading">
+                <h3>Manual editing &amp; motion</h3>
+                <a href="#work-edits" class="discipline-link">View work ↗</a>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card" data-level="Advanced" data-percent="85">
+                    <div class="skill-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Premiere Pro</h3>
+                    <p>Video editing & production</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress"></div>
+                    </div>
+                    <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-card" data-level="Advanced" data-percent="88">
+                    <div class="skill-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>After Effects</h3>
+                    <p>Motion graphics & VFX</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress"></div>
+                    </div>
+                    <span class="skill-percent">88%</span>
+                </div>
+                <div class="skill-card" data-level="Advanced" data-percent="82">
+                    <div class="skill-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>DaVinci Resolve</h3>
+                    <p>Color grading & editing</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress"></div>
+                    </div>
+                    <span class="skill-percent">82%</span>
+                </div>
+            </div>
+            <div class="skill-heading">
+                <h3>Graphic &amp; UI design</h3>
+                <a href="#work-design" class="discipline-link">View work ↗</a>
+            </div>
+            <div class="skills-grid">
                 <div class="skill-card" data-level="Expert" data-percent="95">
                     <div class="skill-icon">
                         <i class="fas fa-pen-nib"></i>
@@ -777,28 +906,6 @@
                     </div>
                     <span class="skill-percent">92%</span>
                 </div>
-                <div class="skill-card" data-level="Advanced" data-percent="88">
-                    <div class="skill-icon">
-                        <i class="fas fa-film"></i>
-                    </div>
-                    <h3>After Effects</h3>
-                    <p>Motion graphics & VFX</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">88%</span>
-                </div>
-                <div class="skill-card" data-level="Advanced" data-percent="85">
-                    <div class="skill-icon">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <h3>Premiere Pro</h3>
-                    <p>Video editing & production</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">85%</span>
-                </div>
                 <div class="skill-card" data-level="Advanced" data-percent="85">
                     <div class="skill-icon">
                         <i class="fas fa-layer-group"></i>
@@ -810,28 +917,6 @@
                     </div>
                     <span class="skill-percent">85%</span>
                 </div>
-                <div class="skill-card" data-level="Advanced" data-percent="82">
-                    <div class="skill-icon">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <h3>DaVinci Resolve</h3>
-                    <p>Color grading & editing</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">82%</span>
-                </div>
-                <div class="skill-card" data-level="Intermediate" data-percent="70">
-                    <div class="skill-icon">
-                        <i class="fas fa-fire"></i>
-                    </div>
-                    <h3>EmberGen</h3>
-                    <p>Real-time fluid simulation</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">70%</span>
-                </div>
             </div>
         </div>
     </section>
@@ -841,12 +926,13 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">AI Creative Lab</span>
-                <h2 class="section-title">Human Craft, <span class="gradient-text">AI Speed</span></h2>
+                <h2 class="section-title">AI <span class="gradient-text">workflow</span></h2>
                 <p class="ai-intro">
                     I use generative AI as a production tool, not a shortcut. Concepts, previs and variant
                     exploration happen inside <strong>Higgsfield</strong> and <strong>Artlist AI</strong> —
                     then every frame is finished by hand in Blender, After Effects and DaVinci Resolve.
                 </p>
+                <a class="discipline-link" href="#work-ai">View AI films &amp; images ↗</a>
             </div>
 
             <div class="ai-platforms">

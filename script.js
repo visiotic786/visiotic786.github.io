@@ -238,54 +238,6 @@ nav.addEventListener('focusout', e => {
 });
 setMenu(false);
 
-// ===== Typing Effect =====
-const typedText = document.getElementById('typedText');
-const roles = [
-    'Graphic Designer',
-    'VFX Artist',
-    'Motion Graphics Designer',
-    'Brand Designer',
-    'Web Designer',
-    '3D CGI Artist',
-    'Filmmaker'
-];
-
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let typeSpeed = 100;
-
-let typingTimer;
-function typeEffect() {
-    if (document.body.dataset.motion === 'false') { typedText.textContent = 'VFX Artist'; return; }
-    if (reducedMotion) { typedText.textContent = 'VFX Artist · 3D CGI · Filmmaker'; return; }
-    const currentRole = roles[roleIndex];
-
-    if (isDeleting) {
-        typedText.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-        typeSpeed = 50;
-    } else {
-        typedText.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-        typeSpeed = 100;
-    }
-
-    if (!isDeleting && charIndex === currentRole.length) {
-        typeSpeed = 2000;
-        isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        typeSpeed = 500;
-    }
-
-    typingTimer = setTimeout(typeEffect, typeSpeed);
-}
-
-// Start typing after page load
-typingTimer = setTimeout(typeEffect, 1000);
-
 // Show the actual values immediately, including on deep-linked sections.
 document.querySelectorAll('.skill-card[data-percent]').forEach(card => {
     card.querySelector('.skill-progress').style.width = card.dataset.percent + '%';
@@ -1205,12 +1157,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         var on = el.checked;
         body.setAttribute('data-' + key, String(on));
         savePreference('portfolio-' + key, String(on));
-        if (key === 'motion') {
-            clearTimeout(typingTimer);
-            charIndex = 0;
-            isDeleting = false;
-            typeEffect();
-        }
+
         if (key === 'motion' || key === 'embers') animateParticles();
     }
 
@@ -1365,7 +1312,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     });
 })();
 
-// ===== Client Work: lightbox, reel rail, show-more =====
+// ===== Client Work: viewer, category routes, search and previews =====
 (function initClientWork() {
     const section = document.getElementById('work');
     const dialog = document.getElementById('workLightbox');
@@ -1458,37 +1405,152 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         if (tile) open(tile);
     });
 
-    // Reel rail arrows
-    const rail = section.querySelector('.work-rail');
-    const railBtns = section.querySelectorAll('[data-rail-dir]');
-    if (rail && railBtns.length) {
-        const update = () => {
-            const max = rail.scrollWidth - rail.clientWidth - 2;
-            railBtns.forEach(b => {
-                b.disabled = Number(b.dataset.railDir) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max;
+    const groups = [...section.querySelectorAll('[data-work-group]')];
+    const tabs = [...section.querySelectorAll('.work-tabs a')];
+    const query = document.getElementById('workSearch');
+    const client = document.getElementById('workClient');
+    const reset = document.getElementById('clearWork');
+    const count = document.getElementById('workCount');
+    const rails = [...section.querySelectorAll('.work-rail')];
+    const all = [...section.querySelectorAll('.work-tile')];
+    const records = all.map(tile => {
+        const {workCaption, workTools, workVideo} = tile.dataset;
+        const category = tile.closest('[data-work-group]').dataset.workGroup;
+        const label = tile.closest('[data-work-group]').querySelector('h3').textContent;
+        const text = [workCaption, workTools, label, workVideo ? 'video' : 'image'].join(' ').toLowerCase();
+        return {tile, category, text, brand: workCaption.split(' — ')[0]};
+    });
+    let active = 'work';
+    let timer, preview;
+
+    function updateRail(rail) {
+        const buttons = rail.closest('.work-format').querySelectorAll('[data-rail-dir]');
+        const max = rail.scrollWidth - rail.clientWidth;
+        buttons.forEach(button => {
+            button.disabled = Number(button.dataset.railDir) < 0 ? rail.scrollLeft < 2 : rail.scrollLeft >= max - 2;
+        });
+        buttons[0].parentElement.hidden = max <= 2;
+    }
+    rails.forEach(rail => {
+        rail.closest('.work-format').querySelectorAll('[data-rail-dir]').forEach(button => {
+            button.addEventListener('click', () => rail.scrollBy({
+                left: Number(button.dataset.railDir) * rail.clientWidth * .85,
+                behavior: reducedMotion ? 'instant' : 'smooth'
+            }));
+        });
+        rail.addEventListener('scroll', () => updateRail(rail), {passive:true});
+        new ResizeObserver(() => updateRail(rail)).observe(rail);
+    });
+
+    function filterWork() {
+        stopPreview();
+        const words = query.value.trim().toLowerCase().split(/\s+/);
+        let total = 0;
+        records.forEach(({tile,category,text,brand}) => {
+            const matches = (active === 'work' || active === 'work-' + category)
+                && (!client.value || brand === client.value)
+                && words.every(word => text.includes(word));
+            tile.hidden = !matches;
+            if (matches) total++;
+        });
+        groups.forEach(group => {
+            group.hidden = !group.querySelector('.work-tile:not([hidden])');
+            group.querySelectorAll('.work-format').forEach(block => {
+                block.hidden = !block.querySelector('.work-tile:not([hidden])');
             });
-        };
-        railBtns.forEach(b => b.addEventListener('click', () => {
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            rail.scrollBy({ left: Number(b.dataset.railDir) * rail.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
-        }));
-        rail.addEventListener('scroll', update, { passive: true });
-        window.addEventListener('resize', update);
-        update();
+        });
+        tabs.forEach(tab => {
+            if (tab.hash === '#' + active) tab.setAttribute('aria-current','true');
+            else tab.removeAttribute('aria-current');
+        });
+        reset.hidden = !query.value && !client.value && active === 'work';
+        count.textContent = total + (total === 1 ? ' piece' : ' pieces');
+        document.getElementById('workEmpty').hidden = total > 0;
+        rails.forEach(rail => { rail.scrollLeft = 0; updateRail(rail); });
     }
 
-    // Show all posts
-    const more = document.getElementById('workMore');
-    if (more) {
-        const extras = section.querySelectorAll('[data-work-extra]');
-        const label = more.querySelector('span');
-        const total = label.textContent;
-        more.addEventListener('click', () => {
-            const expand = more.getAttribute('aria-expanded') !== 'true';
-            extras.forEach(t => { t.hidden = !expand; });
-            more.setAttribute('aria-expanded', String(expand));
-            label.textContent = expand ? 'Show fewer posts' : total;
-            if (!expand) document.getElementById('workPosts').scrollIntoView({ block: 'start' });
-        });
+    function selectWork(fromShortcut = false) {
+        const hash = location.hash || '#work';
+        if (!tabs.some(tab => tab.hash === hash)) return;
+        active = hash.slice(1);
+        if (fromShortcut) { client.value = ''; query.value = ''; }
+        filterWork();
+        if (fromShortcut) {
+            section.focus({preventScroll:true});
+            section.scrollIntoView({block:'start'});
+        }
     }
+    query.addEventListener('input', filterWork);
+    client.addEventListener('change', filterWork);
+    reset.addEventListener('click', () => {
+        query.value = '';
+        client.value = '';
+        history.pushState(null,'','#work');
+        selectWork();
+        query.focus({preventScroll:true});
+    });
+    document.querySelectorAll('.hero-disciplines a, .hero-cta a[href="#work"], #navLinks a[href="#work"], .work-tabs a, .discipline-link[href^="#work-"]').forEach(link => {
+        link.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+            const within = link.closest('.work-tabs');
+            if (within) {
+                active = link.hash.slice(1);
+                filterWork();
+            } else selectWork(true);
+        });
+    });
+    window.addEventListener('hashchange', () => selectWork());
+    if (location.hash.startsWith('#work')) selectWork();
+    else filterWork();
+
+    // Load a single silent preview only when a visitor lingers over a video.
+    function stopPreview() {
+        clearTimeout(timer);
+        if (!preview) return;
+        preview.pause();
+        preview.removeAttribute('src');
+        preview.load();
+        preview.remove();
+        preview = null;
+    }
+    all.filter(tile => tile.dataset.workVideo).forEach(tile => {
+        tile.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'mouse' || reducedMotion || navigator.connection?.saveData ||
+                document.body.dataset.motion === 'false' || dialog.open) return;
+            stopPreview();
+            timer = setTimeout(() => {
+                const video = document.createElement('video');
+                preview = video;
+                video.muted = true;
+                video.playsInline = true;
+                video.setAttribute('aria-hidden','true');
+                video.className = 'work-preview';
+                video.src = tile.dataset.workVideo;
+                tile.querySelector('img').after(video);
+                video.addEventListener('playing', () => video.classList.add('ready'), {once:true});
+                video.addEventListener('timeupdate', () => {
+                    if (video.currentTime >= 5) video.pause();
+                });
+                video.play().catch(() => { if (preview === video) stopPreview(); });
+            }, 400);
+        });
+        tile.addEventListener('pointerleave', stopPreview);
+    });
+    section.addEventListener('click', stopPreview, true);
+    document.addEventListener('visibilitychange', stopPreview);
+    document.getElementById('toggleMotion').addEventListener('change', stopPreview);
+    let startPoint;
+    media.addEventListener('touchstart', e => {
+        startPoint = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive:true});
+    media.addEventListener('touchend', e => {
+        if (!startPoint || e.touches.length) return;
+        const dx = e.changedTouches[0].clientX - startPoint.clientX;
+        const dy = e.changedTouches[0].clientY - startPoint.clientY;
+        const bottom = media.firstElementChild?.getBoundingClientRect().bottom;
+        if (startPoint.clientY < bottom - 55 && Math.abs(dx) > Math.max(55, 2*Math.abs(dy))) step(dx < 0 ? 1 : -1);
+        startPoint = null;
+    }, {passive:true});
 })();
