@@ -5241,20 +5241,20 @@ body { background: var(--bg-primary); }
 .hero-cta .btn { padding: 14px 24px; font-size: .94rem; }
 .hero-portrait {
     position: absolute;
-    inset: 0 -4% 0 auto;
+    inset: 0 0 0 auto;
     z-index: -1;
     width: 57%;
     max-width: none;
     animation: none;
     will-change: auto;
-    mask-image: linear-gradient(to right, transparent, black 32%, black 84%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 28%, black 97%, transparent);
 }
 :root[data-theme] .hero-portrait::before { display: none; }
 :root[data-theme] .hero-portrait img {
     width: 100%; height: 100%;
     border: 0; border-radius: 0; box-shadow: none;
-    object-position: 50% 23%;
-    mask-image: linear-gradient(transparent, black 10%, black 75%, transparent);
+    object-position: 50% 0;
+    mask-image: linear-gradient(black 78%, transparent);
 }
 .hero-base, .hero-reel { display: flex; align-items: center; justify-content: space-between; }
 .hero-base { padding: 28px 0 36px; border-top: 1px solid var(--border); }
@@ -5426,11 +5426,11 @@ main { counter-reset: chapter; }
     .hero-portrait {
         width: 100%; height: clamp(310px,94vw,470px);
         inset: 0 0 auto;
-        mask-image: linear-gradient(to right, transparent,black 18%,black 82%,transparent);
+        mask-image: linear-gradient(to right, transparent,black 18%,black 97%,transparent);
     }
     :root[data-theme] .hero-portrait img {
-        object-position: 50% 25%;
-        mask-image: linear-gradient(transparent,black 10%,black 47%,transparent 73%);
+        object-position: 50% 0;
+        mask-image: linear-gradient(black 53%,transparent 74%);
     }
     :root[data-theme] .hero-badge { margin-bottom: 16px; font-size: .62rem; }
     .hero-title { font-size: clamp(3rem,15.3vw,5.8rem); margin-bottom: 18px; }
@@ -5549,33 +5549,55 @@ html.work-lb-open { overflow: hidden; }
     .work-rail { scroll-behavior: auto; }
 }
 
+/* Preserve the dark outline of the hair against the light page. */
+:root[data-theme="light"] .hero-content { background-color: var(--bg-primary); }
+:root[data-theme="light"] .hero-portrait {
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(to right, transparent, black 25%);
+}
+:root[data-theme="light"] .hero-portrait img { filter: contrast(1.12) brightness(1.04); }
+
 /* Hero links use frames from the corresponding client galleries. */
 .hero-content { padding-block: clamp(38px, 4vw, 64px); }
 .hero-copy .hero-title { font-size: clamp(3.3rem,8vw,6.9rem); margin-bottom: 20px; }
 .hero-copy .hero-description { margin-bottom: 20px; max-width: min(46ch,88%); }
 .hero-disciplines {
     display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    gap: clamp(8px,1vw,14px);
-    width: min(95%,550px);
-    margin: 0 0 26px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1vw, 16px);
+    width: min(94%, 590px);
+    margin: 24px 0 30px;
 }
-.hero-disciplines a { display: grid; gap: 8px; align-content: start; color: var(--text-secondary); font-weight: 600; font-size: .82rem; line-height: 1.35; }
+.hero-disciplines a {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: 600 .8125rem/1.35 var(--font-primary);
+    transition: transform .2s, border-color .2s;
+}
 .hero-disciplines img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1.65;
-    border-radius: 9px;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
-    border: 1px solid var(--border);
-    transition: transform .22s, border-color .22s;
 }
-.hero-disciplines a:is(:hover,:focus-visible) { color: var(--highlight); }
-.hero-disciplines a:is(:hover,:focus-visible) img { transform: translateY(-3px); border-color: var(--highlight); }
-.hero-disciplines a[href="#work-edits"] img { object-position: 50% 35%; }
-.hero-disciplines a span { text-wrap: balance; }
-.hero-disciplines a span::after { content: " ↗"; font-size: .86em; color: var(--highlight); }
+.hero-disciplines a[href="#work-edits"] img { object-position: 50% 42%; }
+.hero-disciplines a span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 11px;
+    gap: 4px;
+}
+.hero-disciplines a span::after { content: "↗"; font-size: 1rem; line-height: 1; color: var(--text-muted); }
+.hero-disciplines a:is(:hover,:focus-visible) { transform: translateY(-3px); border-color: var(--highlight); }
+.hero-disciplines a:is(:hover,:focus-visible) span::after { color: var(--highlight); }
 
 /* Client projects */
 #work { position: relative; }
@@ -5633,10 +5655,16 @@ html.work-lb-open { overflow: hidden; }
     .nav-logo-copy strong { font-size: .85rem; }
 }
 @media (min-width:961px) and (max-width:1050px) { .nav-logo-copy { display: none; } }
-@media (max-width:980px) {
-    .hero-disciplines a { font-size: .74rem; }
-    .hero-disciplines a span::after { content: none; }
+@media (min-width: 901px) and (max-width: 1060px) {
     .hero-disciplines { width: 100%; }
+    .hero-disciplines a { font-size: .75rem; }
+    .hero-disciplines a span { padding: 10px 7px; }
+    .hero-disciplines a span::after { content: none; }
+}
+@media (max-width: 900px) {
+    .hero-disciplines { grid-template-columns: repeat(2,minmax(0,1fr)); width: min(100%,440px); }
+    .hero-disciplines img { aspect-ratio: 2 / 1; }
+    .hero-disciplines a span { padding: 9px 10px; }
 }
 @media (max-width:768px) {
     .work-query { gap: 8px; }
@@ -5651,11 +5679,10 @@ html.work-lb-open { overflow: hidden; }
     .work-visual { max-width: 440px; }
 }
 @media (max-width:650px) {
-    .hero-content { padding: clamp(200px,61vw,315px) 0 28px; }
+    .hero-content { padding: clamp(228px,70vw,350px) 0 28px; }
     .hero-copy .hero-title { font-size: clamp(2.85rem,14.7vw,5.6rem); margin-bottom: 14px; }
     .hero-copy .hero-description { max-width: 100%; font-size: .92rem; line-height: 1.55; margin-bottom: 18px; }
-    .hero-disciplines { margin-bottom: 22px; }
-    .hero-disciplines img { aspect-ratio: 1.27; }
+    .hero-disciplines { width: 100%; margin: 18px 0 22px; }
     .hero-disciplines a { font-size: .75rem; }
     .work-search input, #workClient { font-size: 16px; }
 }
@@ -5663,7 +5690,6 @@ html.work-lb-open { overflow: hidden; }
     .work-film .work-tools { display: none; }
     .work-film .work-tile-text { padding: 24px 10px 10px; }
     .work-film .work-play { width: 30px; height: 30px; }
-    .hero-disciplines a { font-size: .7rem; }
 }
 
 .hero-disciplines a[href="#work-design"] img { object-position: 50% 18%; }
