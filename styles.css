@@ -5419,17 +5419,28 @@ main { counter-reset: chapter; }
     .footer-content { flex-direction: column; text-align: center; gap: 14px; }
 }
 @media (max-width: 650px) {
-    .hero-content { padding-top: clamp(215px,67vw,342px); }
+    .hero-content { flex-direction: column; gap: 0; }
     .hero-copy { width: 100%; }
-    .hero-portrait {
-        width: 100%; height: clamp(310px,94vw,470px);
-        inset: 0 0 auto;
-        mask-image: linear-gradient(to right, transparent,black 18%,black 97%,transparent);
+    :root[data-theme] .hero-content .hero-portrait {
+        position: relative;
+        inset: auto;
+        order: -1;
+        width: min(100%, 360px);
+        margin: 16px 0 24px;
+        mask-image: none;
+        mix-blend-mode: normal;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--border);
     }
-    :root[data-theme] .hero-portrait img {
-        object-position: 50% 0;
-        mask-image: linear-gradient(black 53%,transparent 74%);
+    :root[data-theme] .hero-content .hero-portrait img {
+        height: auto;
+        aspect-ratio: 1 / 1.12;
+        object-position: center top;
+        mask-image: none;
+        filter: brightness(1.15);
     }
+    :root[data-theme="light"] .hero-content .hero-portrait img { filter: none; }
     :root[data-theme] .hero-badge { margin-bottom: 16px; font-size: .62rem; }
     .hero-title { font-size: clamp(3rem,15.3vw,5.8rem); margin-bottom: 18px; }
     .hero-subtitle { font-size: 1.05rem; margin-bottom: 8px; }
@@ -5677,7 +5688,7 @@ html.work-lb-open { overflow: hidden; }
     .work-visual { max-width: 440px; }
 }
 @media (max-width:650px) {
-    .hero-content { padding: clamp(228px,70vw,350px) 0 28px; }
+    .hero-content { padding: 0 0 28px; }
     .hero-copy .hero-title { font-size: clamp(2.85rem,14.7vw,5.6rem); margin-bottom: 14px; }
     .hero-copy .hero-description { max-width: 100%; font-size: .92rem; line-height: 1.55; margin-bottom: 18px; }
     .hero-disciplines { width: 100%; margin: 18px 0 22px; }
