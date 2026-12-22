@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=hero-4">
+    <link rel="stylesheet" href="styles.css?v=story-2">
     <!-- Fonts and icons load without blocking the first paint -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
@@ -80,7 +80,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     </noscript>
-</head></head>
+</head>
 <body class="page-work">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- Ambient background layers -->
@@ -116,6 +116,7 @@
                 <li><a href="work.html" aria-current="page" class="nav-link">Work</a></li>
                 <li><a href="index.html#portfolio" class="nav-link">Projects</a></li>
                 <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
                 <li><a href="index.html#skills" class="nav-link">Skills</a></li>
                 <li><a href="index.html#ai" class="nav-link nav-link--ai">AI Lab<span class="nav-pulse" aria-hidden="true"></span></a></li>
                 <li><a href="index.html#experience" class="nav-link">Experience</a></li>
@@ -169,7 +170,7 @@
     </nav>
 
     <main id="main" tabindex="-1">
-    <!-- Client Work Section -->
+    <!-- Work Section -->
     <section class="section work" id="work" tabindex="-1" aria-labelledby="workTitle">
         <span class="work-anchor" id="work-ai" aria-hidden="true"></span>
         <span class="work-anchor" id="work-3d" aria-hidden="true"></span>
@@ -182,16 +183,6 @@
                 <h1 class="section-title" id="workTitle">All <span class="gradient-text">work</span></h1>
                 <p class="work-intro">148 pieces for brands in the UK, US and Pakistan: AI films, Blender 3D and VFX, manual edits and graphic design.</p>
             </div>
-            <ul class="work-logos" aria-label="Clients. Select a logo to show only that client's work.">
-                <li><button type="button" class="work-logo" data-client="24x7 Stansted" aria-pressed="false"><img src="assets/work/logos/24x7.webp" alt="24x7 Stansted" height="48" loading="lazy" decoding="async"></button></li>
-                <li><button type="button" class="work-logo" data-client="Supra BPO" aria-pressed="false"><img src="assets/work/logos/supra.webp" alt="Supra BPO" height="48" loading="lazy" decoding="async"></button></li>
-                <li><button type="button" class="work-logo" data-client="A2B Eurocars" aria-pressed="false"><img src="assets/work/logos/a2b.webp" alt="A2B Eurocars" height="48" loading="lazy" decoding="async"></button></li>
-                <li><button type="button" class="work-logo" data-client="American Tire &amp; Auto" aria-pressed="false"><img src="assets/work/logos/ats.webp" alt="American Tire & Auto" height="48" loading="lazy" decoding="async"></button></li>
-                <li><button type="button" class="work-logo" data-client="A&amp;A Tires" aria-pressed="false"><img src="assets/work/logos/aa.webp" alt="A&A Tires" height="48" loading="lazy" decoding="async"></button></li>
-                <li><button type="button" class="work-logo" data-client="3B's" aria-pressed="false"><img src="assets/work/logos/3bs.webp" alt="3B's" height="48" loading="lazy" decoding="async"></button></li>
-                <li><button type="button" class="work-logo" data-client="Dessert Island Cafe" aria-pressed="false"><img src="assets/work/logos/dessert-island.webp" alt="Dessert Island Cafe" height="48" loading="lazy" decoding="async"></button></li>
-                <li><button type="button" class="work-logo work-logo-text" data-client="Net Taxis" aria-pressed="false">Net Taxis</button></li>
-            </ul>
             <div class="work-browser">
                 <nav class="work-tabs" aria-label="Filter work">
                     <a href="#work" aria-current="true">All work</a>
@@ -202,22 +193,11 @@
                 </nav>
                 <div class="work-query">
                     <label class="work-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="workSearch" placeholder="Search projects or tools" aria-label="Search projects or tools"></label>
-                    <select id="workClient" aria-label="Filter by client">
-                        <option value="">All clients</option>
-                        <option>24x7 Stansted</option>
-                        <option>Supra BPO</option>
-                        <option>A2B Eurocars</option>
-                        <option>American Tire &amp; Auto</option>
-                        <option>A&amp;A Tires</option>
-                        <option>3B's</option>
-                        <option>Dessert Island Cafe</option>
-                        <option>Net Taxis</option>
-                    </select>
                     <output id="workCount" aria-live="polite">58 pieces</output>
                     <button id="clearWork" type="button" hidden>Reset</button>
                 </div>
             </div>
-            <p id="workEmpty" hidden>No matching work. Try a different client or search term.</p>
+            <p id="workEmpty" hidden>No matching work. Try a different search term.</p>
             <section class="work-group" data-work-group="ai" aria-labelledby="gallery-ai">
                 <h3 class="work-group-title" id="gallery-ai">AI films &amp; imagery</h3>
                 <p class="work-group-note">AI-generated ads, character animation and campaign imagery, with editing and compositing.</p>
@@ -226,23 +206,23 @@
                         <h4>Films</h4>
                     </div>
                     <div class="work-films">
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-xmas-ad.mp4" data-work-poster="assets/work/poster/247-xmas-ad.webp" data-work-caption="24x7 Stansted — Christmas taxi ad" data-work-tools="AI film · Edit · Sound">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-xmas-ad.mp4" data-work-poster="assets/work/poster/247-xmas-ad.webp" data-work-caption="Christmas taxi ad" data-work-tools="AI film · Edit · Sound">
                         <img src="assets/work/poster/247-xmas-ad.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">1:35</span>
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Christmas taxi ad</span><span class="work-tools">AI film · Edit · Sound</span></span>
+                        <span class="work-tile-text"><span class="work-title">Christmas taxi ad</span><span class="work-tools">AI film · Edit · Sound</span></span>
                     </button>
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-coming-home.mp4" data-work-poster="assets/work/poster/247-coming-home.webp" data-work-caption="24x7 Stansted — Christmas Is Coming Home" data-work-tools="AI film · Edit">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-coming-home.mp4" data-work-poster="assets/work/poster/247-coming-home.webp" data-work-caption="Christmas Is Coming Home" data-work-tools="AI film · Edit">
                         <img src="assets/work/poster/247-coming-home.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:58</span>
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Christmas Is Coming Home</span><span class="work-tools">AI film · Edit</span></span>
+                        <span class="work-tile-text"><span class="work-title">Christmas Is Coming Home</span><span class="work-tools">AI film · Edit</span></span>
                     </button>
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-airport-film.mp4" data-work-poster="assets/work/poster/247-airport-film.webp" data-work-caption="24x7 Stansted — Airport transfers film" data-work-tools="AI video · Edit">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-airport-film.mp4" data-work-poster="assets/work/poster/247-airport-film.webp" data-work-caption="Airport transfers film" data-work-tools="AI video · Edit">
                         <img src="assets/work/poster/247-airport-film.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:19</span>
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Airport transfers film</span><span class="work-tools">AI video · Edit</span></span>
+                        <span class="work-tile-text"><span class="work-title">Airport transfers film</span><span class="work-tools">AI video · Edit</span></span>
                     </button>
                     </div>
                 </div>
@@ -255,55 +235,55 @@
                         </div>
                     </div>
                     <div class="work-rail" tabindex="0" aria-label="Short videos">
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-bonfire.mp4" data-work-poster="assets/work/poster/247-bonfire.webp" data-work-caption="24x7 Stansted — Bonfire Night reel" data-work-tools="AI video · Compositing" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-bonfire.mp4" data-work-poster="assets/work/poster/247-bonfire.webp" data-work-caption="Bonfire Night reel" data-work-tools="AI video · Compositing" data-work-vertical>
                         <img src="assets/work/poster/247-bonfire.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Bonfire Night reel</span><span class="work-tools">AI video · Compositing</span></span>
+                        <span class="work-tile-text"><span class="work-title">Bonfire Night reel</span><span class="work-tools">AI video · Compositing</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-december.mp4" data-work-poster="assets/work/poster/247-december.webp" data-work-caption="24x7 Stansted — Airport pickup reel" data-work-tools="AI video · Edit" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-december.mp4" data-work-poster="assets/work/poster/247-december.webp" data-work-caption="Airport pickup reel" data-work-tools="AI video · Edit" data-work-vertical>
                         <img src="assets/work/poster/247-december.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Airport pickup reel</span><span class="work-tools">AI video · Edit</span></span>
+                        <span class="work-tile-text"><span class="work-title">Airport pickup reel</span><span class="work-tools">AI video · Edit</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/3bs-ai-character.mp4" data-work-poster="assets/work/poster/3bs-ai-character.webp" data-work-caption="3B's — AI character ad" data-work-tools="AI avatar · Edit" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/3bs-ai-character.mp4" data-work-poster="assets/work/poster/3bs-ai-character.webp" data-work-caption="AI character ad" data-work-tools="AI avatar · Edit" data-work-vertical>
                         <img src="assets/work/poster/3bs-ai-character.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">3B's</span><span class="work-title">AI character ad</span><span class="work-tools">AI avatar · Edit</span></span>
+                        <span class="work-tile-text"><span class="work-title">AI character ad</span><span class="work-tools">AI avatar · Edit</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/3bs-christmas.mp4" data-work-poster="assets/work/poster/3bs-christmas.webp" data-work-caption="3B's — Christmas reel" data-work-tools="AI video · Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/3bs-christmas.mp4" data-work-poster="assets/work/poster/3bs-christmas.webp" data-work-caption="Christmas reel" data-work-tools="AI video · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/3bs-christmas.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">3B's</span><span class="work-title">Christmas reel</span><span class="work-tools">AI video · Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Christmas reel</span><span class="work-tools">AI video · Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/a2b-christmas.mp4" data-work-poster="assets/work/poster/a2b-christmas.webp" data-work-caption="A2B Eurocars — Christmas story ad" data-work-tools="AI video · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/a2b-christmas.mp4" data-work-poster="assets/work/poster/a2b-christmas.webp" data-work-caption="Christmas story ad" data-work-tools="AI video · Captions" data-work-vertical>
                         <img src="assets/work/poster/a2b-christmas.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">A2B Eurocars</span><span class="work-title">Christmas story ad</span><span class="work-tools">AI video · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">Christmas story ad</span><span class="work-tools">AI video · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/aa-christmas-mg.mp4" data-work-poster="assets/work/poster/aa-christmas-mg.webp" data-work-caption="A&amp;A Tires — Christmas ad" data-work-tools="AI video · Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/aa-christmas-mg.mp4" data-work-poster="assets/work/poster/aa-christmas-mg.webp" data-work-caption="Christmas ad" data-work-tools="AI video · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/aa-christmas-mg.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">A&amp;A Tires</span><span class="work-title">Christmas ad</span><span class="work-tools">AI video · Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Christmas ad</span><span class="work-tools">AI video · Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/aa-thanksgiving.mp4" data-work-poster="assets/work/poster/aa-thanksgiving.webp" data-work-caption="A&amp;A Tires — Thanksgiving ad" data-work-tools="AI video · Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/aa-thanksgiving.mp4" data-work-poster="assets/work/poster/aa-thanksgiving.webp" data-work-caption="Thanksgiving ad" data-work-tools="AI video · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/aa-thanksgiving.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">A&amp;A Tires</span><span class="work-title">Thanksgiving ad</span><span class="work-tools">AI video · Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Thanksgiving ad</span><span class="work-tools">AI video · Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-christmas.mp4" data-work-poster="assets/work/poster/ats-christmas.webp" data-work-caption="American Tire &amp; Auto — Christmas ad" data-work-tools="AI video · Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-christmas.mp4" data-work-poster="assets/work/poster/ats-christmas.webp" data-work-caption="Christmas ad" data-work-tools="AI video · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/ats-christmas.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Christmas ad</span><span class="work-tools">AI video · Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Christmas ad</span><span class="work-tools">AI video · Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-merry-christmas.mp4" data-work-poster="assets/work/poster/ats-merry-christmas.webp" data-work-caption="American Tire &amp; Auto — Merry Christmas film" data-work-tools="AI video · Edit" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-merry-christmas.mp4" data-work-poster="assets/work/poster/ats-merry-christmas.webp" data-work-caption="Merry Christmas film" data-work-tools="AI video · Edit" data-work-vertical>
                         <img src="assets/work/poster/ats-merry-christmas.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Merry Christmas film</span><span class="work-tools">AI video · Edit</span></span>
+                        <span class="work-tile-text"><span class="work-title">Merry Christmas film</span><span class="work-tools">AI video · Edit</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-thanksgiving.mp4" data-work-poster="assets/work/poster/ats-thanksgiving.webp" data-work-caption="American Tire &amp; Auto — Thanksgiving ad" data-work-tools="AI video · Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-thanksgiving.mp4" data-work-poster="assets/work/poster/ats-thanksgiving.webp" data-work-caption="Thanksgiving ad" data-work-tools="AI video · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/ats-thanksgiving.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Thanksgiving ad</span><span class="work-tools">AI video · Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Thanksgiving ad</span><span class="work-tools">AI video · Motion graphics</span></span>
                     </button>
                     </div>
                 </div>
@@ -313,20 +293,20 @@
                         <h4>Still images</h4>
                     </div>
                     <div class="work-visuals">
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-airport-taxi.webp" data-work-caption="24x7 Stansted — Airport taxi, website image" data-work-tools="AI image · Photoshop">
-                        <img src="assets/work/visuals/247-airport-taxi-sm.webp" alt="24x7 Stansted — Airport taxi, website image" width="720" height="406" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-airport-taxi.webp" data-work-caption="Airport taxi, website image" data-work-tools="AI image · Photoshop">
+                        <img src="assets/work/visuals/247-airport-taxi-sm.webp" alt="Airport taxi, website image" width="720" height="406" loading="lazy" decoding="async">
                         <span class="work-tile-text"><span class="work-title">Airport taxi, website image</span><span class="work-tools">AI image · Photoshop</span></span>
                     </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-sunset.webp" data-work-caption="24x7 Stansted — Sunset arrival, website image" data-work-tools="AI image · Photoshop">
-                        <img src="assets/work/visuals/247-sunset-sm.webp" alt="24x7 Stansted — Sunset arrival, website image" width="720" height="406" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-sunset.webp" data-work-caption="Sunset arrival, website image" data-work-tools="AI image · Photoshop">
+                        <img src="assets/work/visuals/247-sunset-sm.webp" alt="Sunset arrival, website image" width="720" height="406" loading="lazy" decoding="async">
                         <span class="work-tile-text"><span class="work-title">Sunset arrival, website image</span><span class="work-tools">AI image · Photoshop</span></span>
                     </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-night-pickup.webp" data-work-caption="24x7 Stansted — Night pickup, website image" data-work-tools="AI image · Photoshop">
-                        <img src="assets/work/visuals/247-night-pickup-sm.webp" alt="24x7 Stansted — Night pickup, website image" width="720" height="406" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-night-pickup.webp" data-work-caption="Night pickup, website image" data-work-tools="AI image · Photoshop">
+                        <img src="assets/work/visuals/247-night-pickup-sm.webp" alt="Night pickup, website image" width="720" height="406" loading="lazy" decoding="async">
                         <span class="work-tile-text"><span class="work-title">Night pickup, website image</span><span class="work-tools">AI image · Photoshop</span></span>
                     </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-city-aerial.webp" data-work-caption="24x7 Stansted — City aerial, website image" data-work-tools="AI image · Photoshop">
-                        <img src="assets/work/visuals/247-city-aerial-sm.webp" alt="24x7 Stansted — City aerial, website image" width="720" height="518" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-city-aerial.webp" data-work-caption="City aerial, website image" data-work-tools="AI image · Photoshop">
+                        <img src="assets/work/visuals/247-city-aerial-sm.webp" alt="City aerial, website image" width="720" height="518" loading="lazy" decoding="async">
                         <span class="work-tile-text"><span class="work-title">City aerial, website image</span><span class="work-tools">AI image · Photoshop</span></span>
                     </button>
                     </div>
@@ -342,11 +322,11 @@
                         <h4>Films</h4>
                     </div>
                     <div class="work-films">
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-studio-3d.mp4" data-work-poster="assets/work/poster/supra-studio-3d.webp" data-work-caption="Supra BPO — Supra Studio — 3D set" data-work-tools="Blender">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-studio-3d.mp4" data-work-poster="assets/work/poster/supra-studio-3d.webp" data-work-caption="3D studio set" data-work-tools="Blender">
                         <img src="assets/work/poster/supra-studio-3d.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:07</span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Supra Studio — 3D set</span><span class="work-tools">Blender</span></span>
+                        <span class="work-tile-text"><span class="work-title">3D studio set</span><span class="work-tools">Blender</span></span>
                     </button>
                     </div>
                 </div>
@@ -359,20 +339,20 @@
                         </div>
                     </div>
                     <div class="work-rail" tabindex="0" aria-label="Short videos">
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-halloween-3d.mp4" data-work-poster="assets/work/poster/247-halloween-3d.webp" data-work-caption="24x7 Stansted — Halloween 3D spot" data-work-tools="Blender · After Effects" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-halloween-3d.mp4" data-work-poster="assets/work/poster/247-halloween-3d.webp" data-work-caption="Halloween 3D spot" data-work-tools="Blender · After Effects" data-work-vertical>
                         <img src="assets/work/poster/247-halloween-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Halloween 3D spot</span><span class="work-tools">Blender · After Effects</span></span>
+                        <span class="work-tile-text"><span class="work-title">Halloween 3D spot</span><span class="work-tools">Blender · After Effects</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-skoda-3d.mp4" data-work-poster="assets/work/poster/247-skoda-3d.webp" data-work-caption="24x7 Stansted — Branded Skoda garage reveal" data-work-tools="Blender · After Effects" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-skoda-3d.mp4" data-work-poster="assets/work/poster/247-skoda-3d.webp" data-work-caption="Branded Skoda garage reveal" data-work-tools="Blender · After Effects" data-work-vertical>
                         <img src="assets/work/poster/247-skoda-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Branded Skoda garage reveal</span><span class="work-tools">Blender · After Effects</span></span>
+                        <span class="work-tile-text"><span class="work-title">Branded Skoda garage reveal</span><span class="work-tools">Blender · After Effects</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-logo-3d.mp4" data-work-poster="assets/work/poster/supra-logo-3d.webp" data-work-caption="Supra BPO — 3D logo reveal" data-work-tools="Blender · After Effects" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-logo-3d.mp4" data-work-poster="assets/work/poster/supra-logo-3d.webp" data-work-caption="3D logo reveal" data-work-tools="Blender · After Effects" data-work-vertical>
                         <img src="assets/work/poster/supra-logo-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">3D logo reveal</span><span class="work-tools">Blender · After Effects</span></span>
+                        <span class="work-tile-text"><span class="work-title">3D logo reveal</span><span class="work-tools">Blender · After Effects</span></span>
                     </button>
                     </div>
                 </div>
@@ -382,28 +362,28 @@
                         <h4>Still images</h4>
                     </div>
                     <div class="work-visuals">
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-establishing.webp" data-work-caption="Supra BPO — Supra Studio, establishing shot" data-work-tools="Blender">
-                        <img src="assets/work/visuals/studio-establishing-sm.webp" alt="Supra BPO — Supra Studio, establishing shot" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Supra Studio, establishing shot</span><span class="work-tools">Blender</span></span>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-establishing.webp" data-work-caption="3D studio, establishing shot" data-work-tools="Blender">
+                        <img src="assets/work/visuals/studio-establishing-sm.webp" alt="3D studio, establishing shot" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">3D studio, establishing shot</span><span class="work-tools">Blender</span></span>
                     </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-desk.webp" data-work-caption="Supra BPO — Supra Studio, desk and brand wall" data-work-tools="Blender">
-                        <img src="assets/work/visuals/studio-desk-sm.webp" alt="Supra BPO — Supra Studio, desk and brand wall" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Supra Studio, desk and brand wall</span><span class="work-tools">Blender</span></span>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-desk.webp" data-work-caption="3D studio, desk and brand wall" data-work-tools="Blender">
+                        <img src="assets/work/visuals/studio-desk-sm.webp" alt="3D studio, desk and brand wall" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">3D studio, desk and brand wall</span><span class="work-tools">Blender</span></span>
                     </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-rgb-pc.webp" data-work-caption="Supra BPO — Supra Studio, workstation" data-work-tools="Blender">
-                        <img src="assets/work/visuals/studio-rgb-pc-sm.webp" alt="Supra BPO — Supra Studio, workstation" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Supra Studio, workstation</span><span class="work-tools">Blender</span></span>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-rgb-pc.webp" data-work-caption="3D studio, workstation" data-work-tools="Blender">
+                        <img src="assets/work/visuals/studio-rgb-pc-sm.webp" alt="3D studio, workstation" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">3D studio, workstation</span><span class="work-tools">Blender</span></span>
                     </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/supra-logo-render.webp" data-work-caption="Supra BPO — 3D logo still" data-work-tools="Blender">
-                        <img src="assets/work/visuals/supra-logo-render-sm.webp" alt="Supra BPO — 3D logo still" width="720" height="406" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/supra-logo-render.webp" data-work-caption="3D logo still" data-work-tools="Blender">
+                        <img src="assets/work/visuals/supra-logo-render-sm.webp" alt="3D logo still" width="720" height="406" loading="lazy" decoding="async">
                         <span class="work-tile-text"><span class="work-title">3D logo still</span><span class="work-tools">Blender</span></span>
                     </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-backdrop.webp" data-work-caption="Supra BPO — Supra Studio, backdrop and banner" data-work-tools="Blender">
-                        <img src="assets/work/visuals/studio-backdrop-sm.webp" alt="Supra BPO — Supra Studio, backdrop and banner" width="720" height="406" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-title">Supra Studio, backdrop and banner</span><span class="work-tools">Blender</span></span>
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/studio-backdrop.webp" data-work-caption="3D studio, backdrop and banner" data-work-tools="Blender">
+                        <img src="assets/work/visuals/studio-backdrop-sm.webp" alt="3D studio, backdrop and banner" width="720" height="406" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">3D studio, backdrop and banner</span><span class="work-tools">Blender</span></span>
                     </button>
-                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-skoda-top.webp" data-work-caption="24x7 Stansted — Branded Skoda, top view" data-work-tools="Blender">
-                        <img src="assets/work/visuals/247-skoda-top-sm.webp" alt="24x7 Stansted — Branded Skoda, top view" width="720" height="720" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-visual" data-work-image="assets/work/visuals/247-skoda-top.webp" data-work-caption="Branded Skoda, top view" data-work-tools="Blender">
+                        <img src="assets/work/visuals/247-skoda-top-sm.webp" alt="Branded Skoda, top view" width="720" height="720" loading="lazy" decoding="async">
                         <span class="work-tile-text"><span class="work-title">Branded Skoda, top view</span><span class="work-tools">Blender</span></span>
                     </button>
                     </div>
@@ -419,35 +399,35 @@
                         <h4>Films</h4>
                     </div>
                     <div class="work-films">
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-soft-tech.mp4" data-work-poster="assets/work/poster/supra-soft-tech.webp" data-work-caption="Supra BPO — Soft-tech brand film" data-work-tools="Motion graphics">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-soft-tech.mp4" data-work-poster="assets/work/poster/supra-soft-tech.webp" data-work-caption="Soft-tech brand film" data-work-tools="Motion graphics">
                         <img src="assets/work/poster/supra-soft-tech.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:30</span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Soft-tech brand film</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Soft-tech brand film</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-smooth-operation.mp4" data-work-poster="assets/work/poster/supra-smooth-operation.webp" data-work-caption="Supra BPO — Behind every smooth operation" data-work-tools="Motion graphics · Sound">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-smooth-operation.mp4" data-work-poster="assets/work/poster/supra-smooth-operation.webp" data-work-caption="Behind every smooth operation" data-work-tools="Motion graphics · Sound">
                         <img src="assets/work/poster/supra-smooth-operation.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:45</span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Behind every smooth operation</span><span class="work-tools">Motion graphics · Sound</span></span>
+                        <span class="work-tile-text"><span class="work-title">Behind every smooth operation</span><span class="work-tools">Motion graphics · Sound</span></span>
                     </button>
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-award-usama.mp4" data-work-poster="assets/work/poster/supra-award-usama.webp" data-work-caption="Supra BPO — Star of the Month, November" data-work-tools="Event edit · Titles">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-award-usama.mp4" data-work-poster="assets/work/poster/supra-award-usama.webp" data-work-caption="Star of the Month, November" data-work-tools="Event edit · Titles">
                         <img src="assets/work/poster/supra-award-usama.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:28</span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Star of the Month, November</span><span class="work-tools">Event edit · Titles</span></span>
+                        <span class="work-tile-text"><span class="work-title">Star of the Month, November</span><span class="work-tools">Event edit · Titles</span></span>
                     </button>
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-award-rehan.mp4" data-work-poster="assets/work/poster/supra-award-rehan.webp" data-work-caption="Supra BPO — Gem of the Month, November" data-work-tools="Event edit · Titles">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-award-rehan.mp4" data-work-poster="assets/work/poster/supra-award-rehan.webp" data-work-caption="Gem of the Month, November" data-work-tools="Event edit · Titles">
                         <img src="assets/work/poster/supra-award-rehan.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:22</span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Gem of the Month, November</span><span class="work-tools">Event edit · Titles</span></span>
+                        <span class="work-tile-text"><span class="work-title">Gem of the Month, November</span><span class="work-tools">Event edit · Titles</span></span>
                     </button>
-                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-logo-anim.mp4" data-work-poster="assets/work/poster/supra-logo-anim.webp" data-work-caption="Supra BPO — Logo animation" data-work-tools="Motion graphics">
+                    <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-logo-anim.mp4" data-work-poster="assets/work/poster/supra-logo-anim.webp" data-work-caption="Logo animation" data-work-tools="Motion graphics">
                         <img src="assets/work/poster/supra-logo-anim.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         <span class="work-duration">0:08</span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Logo animation</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Logo animation</span><span class="work-tools">Motion graphics</span></span>
                     </button>
                     </div>
                 </div>
@@ -460,155 +440,155 @@
                         </div>
                     </div>
                     <div class="work-rail" tabindex="0" aria-label="Short videos">
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-halloween.mp4" data-work-poster="assets/work/poster/ats-halloween.webp" data-work-caption="American Tire &amp; Auto — Halloween reel" data-work-tools="Edit · Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-halloween.mp4" data-work-poster="assets/work/poster/ats-halloween.webp" data-work-caption="Halloween reel" data-work-tools="Edit · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/ats-halloween.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Halloween reel</span><span class="work-tools">Edit · Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Halloween reel</span><span class="work-tools">Edit · Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-tire-reel.mp4" data-work-poster="assets/work/poster/ats-tire-reel.webp" data-work-caption="American Tire &amp; Auto — Tire shop reel" data-work-tools="Edit" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-tire-reel.mp4" data-work-poster="assets/work/poster/ats-tire-reel.webp" data-work-caption="Tire shop reel" data-work-tools="Edit" data-work-vertical>
                         <img src="assets/work/poster/ats-tire-reel.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Tire shop reel</span><span class="work-tools">Edit</span></span>
+                        <span class="work-tile-text"><span class="work-title">Tire shop reel</span><span class="work-tools">Edit</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-cta.mp4" data-work-poster="assets/work/poster/ats-cta.webp" data-work-caption="American Tire &amp; Auto — Logo call to action" data-work-tools="Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-cta.mp4" data-work-poster="assets/work/poster/ats-cta.webp" data-work-caption="Logo call to action" data-work-tools="Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/ats-cta.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Logo call to action</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Logo call to action</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-ui-ad.mp4" data-work-poster="assets/work/poster/supra-ui-ad.webp" data-work-caption="Supra BPO — “We reply” UI ad" data-work-tools="Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-ui-ad.mp4" data-work-poster="assets/work/poster/supra-ui-ad.webp" data-work-caption="“We reply” UI ad" data-work-tools="Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-ui-ad.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">“We reply” UI ad</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">“We reply” UI ad</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-likes-bookings.mp4" data-work-poster="assets/work/poster/supra-likes-bookings.webp" data-work-caption="Supra BPO — Likes vs bookings ad" data-work-tools="Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-likes-bookings.mp4" data-work-poster="assets/work/poster/supra-likes-bookings.webp" data-work-caption="Likes vs bookings ad" data-work-tools="Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-likes-bookings.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Likes vs bookings ad</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Likes vs bookings ad</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-omnichannel.mp4" data-work-poster="assets/work/poster/supra-omnichannel.webp" data-work-caption="Supra BPO — Omnichannel support explainer" data-work-tools="Talking head · Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-omnichannel.mp4" data-work-poster="assets/work/poster/supra-omnichannel.webp" data-work-caption="Omnichannel support explainer" data-work-tools="Talking head · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-omnichannel.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Omnichannel support explainer</span><span class="work-tools">Talking head · Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Omnichannel support explainer</span><span class="work-tools">Talking head · Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-office-tour.mp4" data-work-poster="assets/work/poster/supra-office-tour.webp" data-work-caption="Supra BPO — Client office tour" data-work-tools="After Effects · Edit" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-office-tour.mp4" data-work-poster="assets/work/poster/supra-office-tour.webp" data-work-caption="Client office tour" data-work-tools="After Effects · Edit" data-work-vertical>
                         <img src="assets/work/poster/supra-office-tour.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Client office tour</span><span class="work-tools">After Effects · Edit</span></span>
+                        <span class="work-tile-text"><span class="work-title">Client office tour</span><span class="work-tools">After Effects · Edit</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-star-month.mp4" data-work-poster="assets/work/poster/supra-star-month.webp" data-work-caption="Supra BPO — Star of the Month" data-work-tools="Event edit · Titles" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-star-month.mp4" data-work-poster="assets/work/poster/supra-star-month.webp" data-work-caption="Star of the Month" data-work-tools="Event edit · Titles" data-work-vertical>
                         <img src="assets/work/poster/supra-star-month.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Star of the Month</span><span class="work-tools">Event edit · Titles</span></span>
+                        <span class="work-tile-text"><span class="work-title">Star of the Month</span><span class="work-tools">Event edit · Titles</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-birmingham.mp4" data-work-poster="assets/work/poster/supra-birmingham.webp" data-work-caption="Supra BPO — Birmingham milestone" data-work-tools="Travel edit · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-birmingham.mp4" data-work-poster="assets/work/poster/supra-birmingham.webp" data-work-caption="Birmingham milestone" data-work-tools="Travel edit · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-birmingham.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Birmingham milestone</span><span class="work-tools">Travel edit · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">Birmingham milestone</span><span class="work-tools">Travel edit · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-return-stansted.mp4" data-work-poster="assets/work/poster/supra-return-stansted.webp" data-work-caption="Supra BPO — Return to Stansted" data-work-tools="Edit · Voice-over" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-return-stansted.mp4" data-work-poster="assets/work/poster/supra-return-stansted.webp" data-work-caption="Return to Stansted" data-work-tools="Edit · Voice-over" data-work-vertical>
                         <img src="assets/work/poster/supra-return-stansted.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Return to Stansted</span><span class="work-tools">Edit · Voice-over</span></span>
+                        <span class="work-tile-text"><span class="work-title">Return to Stansted</span><span class="work-tools">Edit · Voice-over</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-motivational.mp4" data-work-poster="assets/work/poster/supra-motivational.webp" data-work-caption="Supra BPO — CEO motivational reel" data-work-tools="Edit · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-motivational.mp4" data-work-poster="assets/work/poster/supra-motivational.webp" data-work-caption="CEO motivational reel" data-work-tools="Edit · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-motivational.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">CEO motivational reel</span><span class="work-tools">Edit · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">CEO motivational reel</span><span class="work-tools">Edit · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-reel-mg.mp4" data-work-poster="assets/work/poster/supra-reel-mg.webp" data-work-caption="Supra BPO — Services reel" data-work-tools="Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-reel-mg.mp4" data-work-poster="assets/work/poster/supra-reel-mg.webp" data-work-caption="Services reel" data-work-tools="Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-reel-mg.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Services reel</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Services reel</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-digital-services.mp4" data-work-poster="assets/work/poster/supra-digital-services.webp" data-work-caption="Supra BPO — Digital services explainer" data-work-tools="Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-digital-services.mp4" data-work-poster="assets/work/poster/supra-digital-services.webp" data-work-caption="Digital services explainer" data-work-tools="Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-digital-services.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Digital services explainer</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Digital services explainer</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-support-reel.mp4" data-work-poster="assets/work/poster/supra-support-reel.webp" data-work-caption="Supra BPO — “Try it first” support ad" data-work-tools="Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-support-reel.mp4" data-work-poster="assets/work/poster/supra-support-reel.webp" data-work-caption="“Try it first” support ad" data-work-tools="Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-support-reel.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">“Try it first” support ad</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">“Try it first” support ad</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-concept-01.mp4" data-work-poster="assets/work/poster/supra-concept-01.webp" data-work-caption="Supra BPO — Live call handling ad" data-work-tools="Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-concept-01.mp4" data-work-poster="assets/work/poster/supra-concept-01.webp" data-work-caption="Live call handling ad" data-work-tools="Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-concept-01.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Live call handling ad</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Live call handling ad</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-247-reel.mp4" data-work-poster="assets/work/poster/supra-247-reel.webp" data-work-caption="Supra BPO — 24/7 support reel" data-work-tools="Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-247-reel.mp4" data-work-poster="assets/work/poster/supra-247-reel.webp" data-work-caption="24/7 support reel" data-work-tools="Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-247-reel.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">24/7 support reel</span><span class="work-tools">Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">24/7 support reel</span><span class="work-tools">Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-first-call.mp4" data-work-poster="assets/work/poster/supra-first-call.webp" data-work-caption="Supra BPO — “The first call” ad" data-work-tools="Edit · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-first-call.mp4" data-work-poster="assets/work/poster/supra-first-call.webp" data-work-caption="“The first call” ad" data-work-tools="Edit · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-first-call.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">“The first call” ad</span><span class="work-tools">Edit · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">“The first call” ad</span><span class="work-tools">Edit · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-podcast.mp4" data-work-poster="assets/work/poster/supra-podcast.webp" data-work-caption="Supra BPO — Podcast cut-down" data-work-tools="After Effects · Motion graphics" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-podcast.mp4" data-work-poster="assets/work/poster/supra-podcast.webp" data-work-caption="Podcast cut-down" data-work-tools="After Effects · Motion graphics" data-work-vertical>
                         <img src="assets/work/poster/supra-podcast.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Podcast cut-down</span><span class="work-tools">After Effects · Motion graphics</span></span>
+                        <span class="work-tile-text"><span class="work-title">Podcast cut-down</span><span class="work-tools">After Effects · Motion graphics</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-meeting.mp4" data-work-poster="assets/work/poster/supra-meeting.webp" data-work-caption="Supra BPO — Business meeting recap" data-work-tools="Edit · Colour" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-meeting.mp4" data-work-poster="assets/work/poster/supra-meeting.webp" data-work-caption="Business meeting recap" data-work-tools="Edit · Colour" data-work-vertical>
                         <img src="assets/work/poster/supra-meeting.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Business meeting recap</span><span class="work-tools">Edit · Colour</span></span>
+                        <span class="work-tile-text"><span class="work-title">Business meeting recap</span><span class="work-tools">Edit · Colour</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-award-show.mp4" data-work-poster="assets/work/poster/supra-award-show.webp" data-work-caption="Supra BPO — Monthly award show" data-work-tools="Premiere Pro" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-award-show.mp4" data-work-poster="assets/work/poster/supra-award-show.webp" data-work-caption="Monthly award show" data-work-tools="Premiere Pro" data-work-vertical>
                         <img src="assets/work/poster/supra-award-show.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Monthly award show</span><span class="work-tools">Premiere Pro</span></span>
+                        <span class="work-tile-text"><span class="work-title">Monthly award show</span><span class="work-tools">Premiere Pro</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-gem-sufyan.mp4" data-work-poster="assets/work/poster/supra-gem-sufyan.webp" data-work-caption="Supra BPO — Gem of the Month, October" data-work-tools="Event edit · Titles" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-gem-sufyan.mp4" data-work-poster="assets/work/poster/supra-gem-sufyan.webp" data-work-caption="Gem of the Month, October" data-work-tools="Event edit · Titles" data-work-vertical>
                         <img src="assets/work/poster/supra-gem-sufyan.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Gem of the Month, October</span><span class="work-tools">Event edit · Titles</span></span>
+                        <span class="work-tile-text"><span class="work-title">Gem of the Month, October</span><span class="work-tools">Event edit · Titles</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-junaid.mp4" data-work-poster="assets/work/poster/supra-junaid.webp" data-work-caption="Supra BPO — Team story: Junaid Khan" data-work-tools="Talking head · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-junaid.mp4" data-work-poster="assets/work/poster/supra-junaid.webp" data-work-caption="Team story: Junaid Khan" data-work-tools="Talking head · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-junaid.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Team story: Junaid Khan</span><span class="work-tools">Talking head · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">Team story: Junaid Khan</span><span class="work-tools">Talking head · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-mirza-saif.mp4" data-work-poster="assets/work/poster/supra-mirza-saif.webp" data-work-caption="Supra BPO — Team story: Mirza Saif" data-work-tools="Talking head · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-mirza-saif.mp4" data-work-poster="assets/work/poster/supra-mirza-saif.webp" data-work-caption="Team story: Mirza Saif" data-work-tools="Talking head · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-mirza-saif.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Team story: Mirza Saif</span><span class="work-tools">Talking head · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">Team story: Mirza Saif</span><span class="work-tools">Talking head · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-abdul-aziz.mp4" data-work-poster="assets/work/poster/supra-abdul-aziz.webp" data-work-caption="Supra BPO — Team story: Abdul Aziz" data-work-tools="Talking head · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-abdul-aziz.mp4" data-work-poster="assets/work/poster/supra-abdul-aziz.webp" data-work-caption="Team story: Abdul Aziz" data-work-tools="Talking head · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-abdul-aziz.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Team story: Abdul Aziz</span><span class="work-tools">Talking head · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">Team story: Abdul Aziz</span><span class="work-tools">Talking head · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-video-editor.mp4" data-work-poster="assets/work/poster/supra-video-editor.webp" data-work-caption="Supra BPO — Team story: video editor" data-work-tools="Talking head · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-video-editor.mp4" data-work-poster="assets/work/poster/supra-video-editor.webp" data-work-caption="Team story: video editor" data-work-tools="Talking head · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-video-editor.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Team story: video editor</span><span class="work-tools">Talking head · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">Team story: video editor</span><span class="work-tools">Talking head · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-directors-uk.mp4" data-work-poster="assets/work/poster/supra-directors-uk.webp" data-work-caption="Supra BPO — Directors in the UK" data-work-tools="Travel edit · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-directors-uk.mp4" data-work-poster="assets/work/poster/supra-directors-uk.webp" data-work-caption="Directors in the UK" data-work-tools="Travel edit · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-directors-uk.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Directors in the UK</span><span class="work-tools">Travel edit · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">Directors in the UK</span><span class="work-tools">Travel edit · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-nations-invest.mp4" data-work-poster="assets/work/poster/supra-nations-invest.webp" data-work-caption="Supra BPO — How nations invest in people" data-work-tools="Travel edit · Captions" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-nations-invest.mp4" data-work-poster="assets/work/poster/supra-nations-invest.webp" data-work-caption="How nations invest in people" data-work-tools="Travel edit · Captions" data-work-vertical>
                         <img src="assets/work/poster/supra-nations-invest.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">How nations invest in people</span><span class="work-tools">Travel edit · Captions</span></span>
+                        <span class="work-tile-text"><span class="work-title">How nations invest in people</span><span class="work-tools">Travel edit · Captions</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/dessert-island-recs.mp4" data-work-poster="assets/work/poster/dessert-island-recs.webp" data-work-caption="Dessert Island Cafe — Menu recommendation reel" data-work-tools="Premiere Pro · Colour" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/dessert-island-recs.mp4" data-work-poster="assets/work/poster/dessert-island-recs.webp" data-work-caption="Menu recommendation reel" data-work-tools="Premiere Pro · Colour" data-work-vertical>
                         <img src="assets/work/poster/dessert-island-recs.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Dessert Island Cafe</span><span class="work-title">Menu recommendation reel</span><span class="work-tools">Premiere Pro · Colour</span></span>
+                        <span class="work-tile-text"><span class="work-title">Menu recommendation reel</span><span class="work-tools">Premiere Pro · Colour</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/dessert-island-reel.mp4" data-work-poster="assets/work/poster/dessert-island-reel.webp" data-work-caption="Dessert Island Cafe — Dessert reel" data-work-tools="Premiere Pro" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/dessert-island-reel.mp4" data-work-poster="assets/work/poster/dessert-island-reel.webp" data-work-caption="Dessert reel" data-work-tools="Premiere Pro" data-work-vertical>
                         <img src="assets/work/poster/dessert-island-reel.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Dessert Island Cafe</span><span class="work-title">Dessert reel</span><span class="work-tools">Premiere Pro</span></span>
+                        <span class="work-tile-text"><span class="work-title">Dessert reel</span><span class="work-tools">Premiere Pro</span></span>
                     </button>
-                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/net-taxis.mp4" data-work-poster="assets/work/poster/net-taxis.webp" data-work-caption="Net Taxis — Night ride reel" data-work-tools="Edit" data-work-vertical>
+                    <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/net-taxis.mp4" data-work-poster="assets/work/poster/net-taxis.webp" data-work-caption="Night ride reel" data-work-tools="Edit" data-work-vertical>
                         <img src="assets/work/poster/net-taxis.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
                         <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="work-tile-text"><span class="work-client">Net Taxis</span><span class="work-title">Night ride reel</span><span class="work-tools">Edit</span></span>
+                        <span class="work-tile-text"><span class="work-title">Night ride reel</span><span class="work-tools">Edit</span></span>
                     </button>
                     </div>
                 </div>
@@ -626,40 +606,40 @@
                 <div class="work-format work-bundle-format">
                     <div class="work-group-head">
                         <h4>Post bundle</h4>
-                        <p class="work-group-note">24x7 Stansted: a 9-post Instagram set, with the full profile grid first</p>
+                        <p class="work-group-note">A 9-post Instagram set, with the full profile grid first</p>
                     </div>
                     <div class="work-bundle">
-                    <button type="button" class="work-tile work-post work-bundle-main" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-grid.webp" data-work-caption="24x7 Stansted — Post bundle: full grid">
-                        <img src="assets/work/posts/247-grid-sm.webp" alt="24x7 Stansted — all nine posts as an Instagram grid" width="520" height="664" loading="lazy" decoding="async">
-                        <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Post bundle: full grid</span><span class="work-tools">9 posts · Photoshop</span></span>
+                    <button type="button" class="work-tile work-post work-bundle-main" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-grid.webp" data-work-caption="Post bundle: full grid">
+                        <img src="assets/work/posts/247-grid-sm.webp" alt="All nine posts as an Instagram grid" width="520" height="664" loading="lazy" decoding="async">
+                        <span class="work-tile-text"><span class="work-title">Post bundle: full grid</span><span class="work-tools">9 posts · Photoshop</span></span>
                     </button>
                     <div class="work-bundle-posts">
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-reliable-taxis.webp" data-work-caption="24x7 Stansted — Post 01: Reliable taxis">
-                            <img src="assets/work/posts/247-reliable-taxis-sm.webp" alt="24x7 Stansted — Reliable taxis" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-reliable-taxis.webp" data-work-caption="Post 01: Reliable taxis">
+                            <img src="assets/work/posts/247-reliable-taxis-sm.webp" alt="Reliable taxis" width="520" height="520" loading="lazy" decoding="async">
                         </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-long-distance.webp" data-work-caption="24x7 Stansted — Post 02: Long-distance rides">
-                            <img src="assets/work/posts/247-long-distance-sm.webp" alt="24x7 Stansted — Long-distance rides" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-long-distance.webp" data-work-caption="Post 02: Long-distance rides">
+                            <img src="assets/work/posts/247-long-distance-sm.webp" alt="Long-distance rides" width="520" height="520" loading="lazy" decoding="async">
                         </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-rides-anytime.webp" data-work-caption="24x7 Stansted — Post 03: Rides anytime, anywhere">
-                            <img src="assets/work/posts/247-rides-anytime-sm.webp" alt="24x7 Stansted — Rides anytime, anywhere" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-rides-anytime.webp" data-work-caption="Post 03: Rides anytime, anywhere">
+                            <img src="assets/work/posts/247-rides-anytime-sm.webp" alt="Rides anytime, anywhere" width="520" height="520" loading="lazy" decoding="async">
                         </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-day-night.webp" data-work-caption="24x7 Stansted — Post 04: Day or night">
-                            <img src="assets/work/posts/247-day-night-sm.webp" alt="24x7 Stansted — Day or night" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-day-night.webp" data-work-caption="Post 04: Day or night">
+                            <img src="assets/work/posts/247-day-night-sm.webp" alt="Day or night" width="520" height="520" loading="lazy" decoding="async">
                         </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-corporate.webp" data-work-caption="24x7 Stansted — Post 05: Corporate transfers">
-                            <img src="assets/work/posts/247-corporate-sm.webp" alt="24x7 Stansted — Corporate transfers" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-corporate.webp" data-work-caption="Post 05: Corporate transfers">
+                            <img src="assets/work/posts/247-corporate-sm.webp" alt="Corporate transfers" width="520" height="520" loading="lazy" decoding="async">
                         </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-always-on-road.webp" data-work-caption="24x7 Stansted — Post 06: Always on the road">
-                            <img src="assets/work/posts/247-always-on-road-sm.webp" alt="24x7 Stansted — Always on the road" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-always-on-road.webp" data-work-caption="Post 06: Always on the road">
+                            <img src="assets/work/posts/247-always-on-road-sm.webp" alt="Always on the road" width="520" height="520" loading="lazy" decoding="async">
                         </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-hotel-transfers.webp" data-work-caption="24x7 Stansted — Post 07: Hotel transfers">
-                            <img src="assets/work/posts/247-hotel-transfers-sm.webp" alt="24x7 Stansted — Hotel transfers" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-hotel-transfers.webp" data-work-caption="Post 07: Hotel transfers">
+                            <img src="assets/work/posts/247-hotel-transfers-sm.webp" alt="Hotel transfers" width="520" height="520" loading="lazy" decoding="async">
                         </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-minibus.webp" data-work-caption="24x7 Stansted — Post 08: Minibus hire">
-                            <img src="assets/work/posts/247-minibus-sm.webp" alt="24x7 Stansted — Minibus hire" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-minibus.webp" data-work-caption="Post 08: Minibus hire">
+                            <img src="assets/work/posts/247-minibus-sm.webp" alt="Minibus hire" width="520" height="520" loading="lazy" decoding="async">
                         </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-business-travel.webp" data-work-caption="24x7 Stansted — Post 09: Business travel">
-                            <img src="assets/work/posts/247-business-travel-sm.webp" alt="24x7 Stansted — Business travel" width="520" height="520" loading="lazy" decoding="async">
+                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-business-travel.webp" data-work-caption="Post 09: Business travel">
+                            <img src="assets/work/posts/247-business-travel-sm.webp" alt="Business travel" width="520" height="520" loading="lazy" decoding="async">
                         </button>
                     </div>
                     </div>
@@ -669,119 +649,119 @@
                         <h4>Campaign artwork</h4>
                     </div>
                     <div class="work-posts">
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-15-off.webp" data-work-caption="3B's — 15% off online orders">
-                        <img src="assets/work/posts/3bs-15-off-sm.webp" alt="3B's — 15% off online orders" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-15-off.webp" data-work-caption="15% off online orders">
+                        <img src="assets/work/posts/3bs-15-off-sm.webp" alt="15% off online orders" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-new-look.webp" data-work-caption="American Tire &amp; Auto — Christmas wheel offer">
-                        <img src="assets/work/posts/ats-new-look-sm.webp" alt="American Tire &amp; Auto — Christmas wheel offer" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-new-look.webp" data-work-caption="Christmas wheel offer">
+                        <img src="assets/work/posts/ats-new-look-sm.webp" alt="Christmas wheel offer" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-missed-calls.webp" data-work-caption="Supra BPO — Missed-calls ad">
-                        <img src="assets/work/posts/supra-missed-calls-sm.webp" alt="Supra BPO — Missed-calls ad" width="520" height="694" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-missed-calls.webp" data-work-caption="Missed-calls ad">
+                        <img src="assets/work/posts/supra-missed-calls-sm.webp" alt="Missed-calls ad" width="520" height="694" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-big-burger.webp" data-work-caption="3B's — Big burger, bigger cravings">
-                        <img src="assets/work/posts/3bs-big-burger-sm.webp" alt="3B's — Big burger, bigger cravings" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-big-burger.webp" data-work-caption="Big burger, bigger cravings">
+                        <img src="assets/work/posts/3bs-big-burger-sm.webp" alt="Big burger, bigger cravings" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-review.webp" data-work-caption="A&amp;A Tires — Customer review post">
-                        <img src="assets/work/posts/aa-review-sm.webp" alt="A&amp;A Tires — Customer review post" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-review.webp" data-work-caption="Customer review post">
+                        <img src="assets/work/posts/aa-review-sm.webp" alt="Customer review post" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-ad-spend.webp" data-work-caption="Supra BPO — Is your ad spend working?">
-                        <img src="assets/work/posts/supra-ad-spend-sm.webp" alt="Supra BPO — Is your ad spend working?" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-ad-spend.webp" data-work-caption="Is your ad spend working?">
+                        <img src="assets/work/posts/supra-ad-spend-sm.webp" alt="Is your ad spend working?" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-free-services.webp" data-work-caption="American Tire &amp; Auto — Free services offer">
-                        <img src="assets/work/posts/ats-free-services-sm.webp" alt="American Tire &amp; Auto — Free services offer" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-free-services.webp" data-work-caption="Free services offer">
+                        <img src="assets/work/posts/ats-free-services-sm.webp" alt="Free services offer" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-munch-box.webp" data-work-caption="3B's — Munch box">
-                        <img src="assets/work/posts/3bs-munch-box-sm.webp" alt="3B's — Munch box" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-munch-box.webp" data-work-caption="Munch box">
+                        <img src="assets/work/posts/3bs-munch-box-sm.webp" alt="Munch box" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-support-services.webp" data-work-caption="Supra BPO — Support services">
-                        <img src="assets/work/posts/supra-support-services-sm.webp" alt="Supra BPO — Support services" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-support-services.webp" data-work-caption="Support services">
+                        <img src="assets/work/posts/supra-support-services-sm.webp" alt="Support services" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-thanksgiving.webp" data-work-caption="A&amp;A Tires — Thanksgiving ad">
-                        <img src="assets/work/posts/aa-thanksgiving-sm.webp" alt="A&amp;A Tires — Thanksgiving ad" width="520" height="926" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-thanksgiving.webp" data-work-caption="Thanksgiving ad">
+                        <img src="assets/work/posts/aa-thanksgiving-sm.webp" alt="Thanksgiving ad" width="520" height="926" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-free-services.webp" data-work-caption="A&amp;A Tires — Free services offer">
-                        <img src="assets/work/posts/aa-free-services-sm.webp" alt="A&A Tires — Free services offer" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-free-services.webp" data-work-caption="Free services offer">
+                        <img src="assets/work/posts/aa-free-services-sm.webp" alt="Free services offer" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-get-new-tires.webp" data-work-caption="A&amp;A Tires — Get new tires today">
-                        <img src="assets/work/posts/aa-get-new-tires-sm.webp" alt="A&A Tires — Get new tires today" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-get-new-tires.webp" data-work-caption="Get new tires today">
+                        <img src="assets/work/posts/aa-get-new-tires-sm.webp" alt="Get new tires today" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-we-can-help.webp" data-work-caption="A&amp;A Tires — We can help">
-                        <img src="assets/work/posts/aa-we-can-help-sm.webp" alt="A&A Tires — We can help" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-we-can-help.webp" data-work-caption="We can help">
+                        <img src="assets/work/posts/aa-we-can-help-sm.webp" alt="We can help" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-doner.webp" data-work-caption="3B's — Turn up the flavour">
-                        <img src="assets/work/posts/3bs-doner-sm.webp" alt="3B's — Turn up the flavour" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-doner.webp" data-work-caption="Turn up the flavour">
+                        <img src="assets/work/posts/3bs-doner-sm.webp" alt="Turn up the flavour" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-hiring.webp" data-work-caption="Supra BPO — Hiring post">
-                        <img src="assets/work/posts/supra-hiring-sm.webp" alt="Supra BPO — Hiring post" width="520" height="646" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-hiring.webp" data-work-caption="Hiring post">
+                        <img src="assets/work/posts/supra-hiring-sm.webp" alt="Hiring post" width="520" height="646" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-shop.webp" data-work-caption="American Tire &amp; Auto — Shop ad">
-                        <img src="assets/work/posts/ats-shop-sm.webp" alt="American Tire &amp; Auto — Shop ad" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-shop.webp" data-work-caption="Shop ad">
+                        <img src="assets/work/posts/ats-shop-sm.webp" alt="Shop ad" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-grand-opening.webp" data-work-caption="3B's — Grand opening offer">
-                        <img src="assets/work/posts/3bs-grand-opening-sm.webp" alt="3B's — Grand opening offer" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-grand-opening.webp" data-work-caption="Grand opening offer">
+                        <img src="assets/work/posts/3bs-grand-opening-sm.webp" alt="Grand opening offer" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-wing-it.webp" data-work-caption="3B's — Wing it. Love it.">
-                        <img src="assets/work/posts/3bs-wing-it-sm.webp" alt="3B's — Wing it. Love it." width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-wing-it.webp" data-work-caption="Wing it. Love it.">
+                        <img src="assets/work/posts/3bs-wing-it-sm.webp" alt="Wing it. Love it." width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-less-scrolling.webp" data-work-caption="3B's — Less scrolling, more biting">
-                        <img src="assets/work/posts/3bs-less-scrolling-sm.webp" alt="3B's — Less scrolling, more biting" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-less-scrolling.webp" data-work-caption="Less scrolling, more biting">
+                        <img src="assets/work/posts/3bs-less-scrolling-sm.webp" alt="Less scrolling, more biting" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-support.webp" data-work-caption="Supra BPO — Reliable customer support">
-                        <img src="assets/work/posts/supra-support-sm.webp" alt="Supra BPO — Reliable customer support" width="520" height="694" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-support.webp" data-work-caption="Reliable customer support">
+                        <img src="assets/work/posts/supra-support-sm.webp" alt="Reliable customer support" width="520" height="694" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-app-booking.webp" data-work-caption="24x7 Stansted — Book in the app">
-                        <img src="assets/work/posts/247-app-booking-sm.webp" alt="24x7 Stansted — Book in the app" width="520" height="694" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-app-booking.webp" data-work-caption="Book in the app">
+                        <img src="assets/work/posts/247-app-booking-sm.webp" alt="Book in the app" width="520" height="694" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-all-tires.webp" data-work-caption="American Tire &amp; Auto — All tires available">
-                        <img src="assets/work/posts/ats-all-tires-sm.webp" alt="American Tire &amp; Auto — All tires available" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-all-tires.webp" data-work-caption="All tires available">
+                        <img src="assets/work/posts/ats-all-tires-sm.webp" alt="All tires available" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-new-tires.webp" data-work-caption="American Tire &amp; Auto — New tires ad">
-                        <img src="assets/work/posts/ats-new-tires-sm.webp" alt="American Tire & Auto — New tires ad" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-new-tires.webp" data-work-caption="New tires ad">
+                        <img src="assets/work/posts/ats-new-tires-sm.webp" alt="New tires ad" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-used-tires.webp" data-work-caption="American Tire &amp; Auto — Quality used tires">
-                        <img src="assets/work/posts/ats-used-tires-sm.webp" alt="American Tire & Auto — Quality used tires" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-used-tires.webp" data-work-caption="Quality used tires">
+                        <img src="assets/work/posts/ats-used-tires-sm.webp" alt="Quality used tires" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-santa-sleigh.webp" data-work-caption="American Tire &amp; Auto — Santa’s got a sleigh">
-                        <img src="assets/work/posts/ats-santa-sleigh-sm.webp" alt="American Tire & Auto — Santa’s got a sleigh" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-santa-sleigh.webp" data-work-caption="Santa’s got a sleigh">
+                        <img src="assets/work/posts/ats-santa-sleigh-sm.webp" alt="Santa’s got a sleigh" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-buy-tires-free.webp" data-work-caption="American Tire &amp; Auto — Buy tires, services free">
-                        <img src="assets/work/posts/ats-buy-tires-free-sm.webp" alt="American Tire & Auto — Buy tires, services free" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-buy-tires-free.webp" data-work-caption="Buy tires, services free">
+                        <img src="assets/work/posts/ats-buy-tires-free-sm.webp" alt="Buy tires, services free" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-need-tires-today.webp" data-work-caption="American Tire &amp; Auto — Need tires today?">
-                        <img src="assets/work/posts/ats-need-tires-today-sm.webp" alt="American Tire & Auto — Need tires today?" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-need-tires-today.webp" data-work-caption="Need tires today?">
+                        <img src="assets/work/posts/ats-need-tires-today-sm.webp" alt="Need tires today?" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-jummah.webp" data-work-caption="Supra BPO — Jummah Mubarak">
-                        <img src="assets/work/posts/supra-jummah-sm.webp" alt="Supra BPO — Jummah Mubarak" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-jummah.webp" data-work-caption="Jummah Mubarak">
+                        <img src="assets/work/posts/supra-jummah-sm.webp" alt="Jummah Mubarak" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-monday.webp" data-work-caption="Supra BPO — Monday motivation">
-                        <img src="assets/work/posts/supra-monday-sm.webp" alt="Supra BPO — Monday motivation" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-monday.webp" data-work-caption="Monday motivation">
+                        <img src="assets/work/posts/supra-monday-sm.webp" alt="Monday motivation" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-missed-calls-portrait.webp" data-work-caption="Supra BPO — Missed calls, portrait">
-                        <img src="assets/work/posts/supra-missed-calls-portrait-sm.webp" alt="Supra BPO — Missed calls, portrait" width="520" height="694" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-missed-calls-portrait.webp" data-work-caption="Missed calls, portrait">
+                        <img src="assets/work/posts/supra-missed-calls-portrait-sm.webp" alt="Missed calls, portrait" width="520" height="694" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-weekend.webp" data-work-caption="Supra BPO — Enjoy the weekend">
-                        <img src="assets/work/posts/supra-weekend-sm.webp" alt="Supra BPO — Enjoy the weekend" width="520" height="520" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-weekend.webp" data-work-caption="Enjoy the weekend">
+                        <img src="assets/work/posts/supra-weekend-sm.webp" alt="Enjoy the weekend" width="520" height="520" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-hiring-csr.webp" data-work-caption="Supra BPO — Hiring: customer support representative">
-                        <img src="assets/work/posts/supra-hiring-csr-sm.webp" alt="Supra BPO — Hiring: customer support representative" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-hiring-csr.webp" data-work-caption="Hiring: customer support representative">
+                        <img src="assets/work/posts/supra-hiring-csr-sm.webp" alt="Hiring: customer support representative" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-home-alone.webp" data-work-caption="Dessert Island Cafe — Home Alone deal">
-                        <img src="assets/work/posts/dessert-home-alone-sm.webp" alt="Dessert Island Cafe — Home Alone deal" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-home-alone.webp" data-work-caption="Home Alone deal">
+                        <img src="assets/work/posts/dessert-home-alone-sm.webp" alt="Home Alone deal" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-combo-box.webp" data-work-caption="Dessert Island Cafe — Island combo box">
-                        <img src="assets/work/posts/dessert-combo-box-sm.webp" alt="Dessert Island Cafe — Island combo box" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-combo-box.webp" data-work-caption="Island combo box">
+                        <img src="assets/work/posts/dessert-combo-box-sm.webp" alt="Island combo box" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-build-your-own.webp" data-work-caption="Dessert Island Cafe — Build your own">
-                        <img src="assets/work/posts/dessert-build-your-own-sm.webp" alt="Dessert Island Cafe — Build your own" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-build-your-own.webp" data-work-caption="Build your own">
+                        <img src="assets/work/posts/dessert-build-your-own-sm.webp" alt="Build your own" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-doughnuts.webp" data-work-caption="Dessert Island Cafe — 15% off doughnuts">
-                        <img src="assets/work/posts/dessert-doughnuts-sm.webp" alt="Dessert Island Cafe — 15% off doughnuts" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-doughnuts.webp" data-work-caption="15% off doughnuts">
+                        <img src="assets/work/posts/dessert-doughnuts-sm.webp" alt="15% off doughnuts" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-order-direct.webp" data-work-caption="Dessert Island Cafe — Order direct, 15% off">
-                        <img src="assets/work/posts/dessert-order-direct-sm.webp" alt="Dessert Island Cafe — Order direct, 15% off" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-order-direct.webp" data-work-caption="Order direct, 15% off">
+                        <img src="assets/work/posts/dessert-order-direct-sm.webp" alt="Order direct, 15% off" width="520" height="650" loading="lazy" decoding="async">
                     </button>
-                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-coupon.webp" data-work-caption="Dessert Island Cafe — Website coupon">
-                        <img src="assets/work/posts/dessert-coupon-sm.webp" alt="Dessert Island Cafe — Website coupon" width="520" height="650" loading="lazy" decoding="async">
+                    <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-coupon.webp" data-work-caption="Website coupon">
+                        <img src="assets/work/posts/dessert-coupon-sm.webp" alt="Website coupon" width="520" height="650" loading="lazy" decoding="async">
                     </button>
                     </div>
                 </div>
@@ -789,7 +769,7 @@
         </div>
     </section>
 
-    <dialog class="work-lightbox" id="workLightbox" aria-label="Client work viewer">
+    <dialog class="work-lightbox" id="workLightbox" aria-label="Work viewer">
         <div class="work-lightbox-inner">
             <button type="button" class="work-lb-btn work-lb-close" data-lb="close" aria-label="Close"><i class="fas fa-times"></i></button>
             <button type="button" class="work-lb-btn work-lb-prev" data-lb="prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
@@ -811,6 +791,6 @@
     </footer>
 
     <script src="showreel.js?v=gallery-3" defer></script>
-    <script src="script.js?v=reel-2" defer></script>
+    <script src="script.js?v=story-2" defer></script>
 </body>
 </html>
