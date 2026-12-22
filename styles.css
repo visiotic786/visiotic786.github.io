@@ -5839,3 +5839,7 @@ html.work-lb-open { overflow: hidden; }
 .intro-ai figcaption strong { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.8rem); letter-spacing: -.4px; }
 .intro-ai figcaption span:last-child { color: var(--text-secondary); line-height: 1.6; }
 @media (max-width: 700px) { .intro-ai { grid-template-columns: minmax(0, 1fr); } }
+
+/* Experience: the hover line sits in the page margin, never on the text */
+:root[data-theme] .timeline-content { overflow: visible; }
+.timeline-content::before { left: -13px; top: 24px; bottom: 24px; }
