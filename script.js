@@ -317,7 +317,7 @@ contactForm.addEventListener('submit', async (e) => {
 });
 
 // Native fragment navigation preserves deep links, keyboard focus and history.
-const navTargets = Array.from(navLinks.querySelectorAll('a'), link => {
+const navTargets = Array.from(navLinks.querySelectorAll('a[href^="#"]'), link => {
     const section = document.querySelector(link.hash);
     section.tabIndex = -1;
     return {link, section};
@@ -1320,7 +1320,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     });
 })();
 
-// ===== Client Work: viewer, category routes, search and previews =====
+// ===== Work: viewer, category routes, search and previews =====
 (function initClientWork() {
     const section = document.getElementById('work');
     const dialog = document.getElementById('workLightbox');
@@ -1420,21 +1420,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         if (tile) open(tile);
     });
 
-    // Client logos filter the gallery (click the same logo again to show all)
-    const clientSelect = document.getElementById('workClient');
-    const logoBtns = [...section.querySelectorAll('.work-logo')];
-    if (clientSelect && logoBtns.length) {
-        const syncLogos = () => logoBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.client === clientSelect.value)));
-        logoBtns.forEach(b => b.addEventListener('click', e => {
-            e.stopPropagation();
-            clientSelect.value = clientSelect.value === b.dataset.client ? '' : b.dataset.client;
-            clientSelect.dispatchEvent(new Event('change', { bubbles: true }));
-        }));
-        clientSelect.addEventListener('change', syncLogos);
-        const reset = document.getElementById('clearWork');
-        if (reset) reset.addEventListener('click', () => setTimeout(syncLogos));
-    }
-
     // Search, tabs and filters exist only on work.html; the landing teaser just uses the viewer.
     const query = document.getElementById('workSearch');
     const all = [...section.querySelectorAll('.work-tile')];
@@ -1443,7 +1428,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     function initFilters() {
     const groups = [...section.querySelectorAll('[data-work-group]')];
     const tabs = [...section.querySelectorAll('.work-tabs a')];
-    const client = document.getElementById('workClient');
     const reset = document.getElementById('clearWork');
     const count = document.getElementById('workCount');
     const rails = [...section.querySelectorAll('.work-rail')];
@@ -1452,7 +1436,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         const category = tile.closest('[data-work-group]').dataset.workGroup;
         const label = tile.closest('[data-work-group]').querySelector('h3').textContent;
         const text = [workCaption, workTools, label, tile.dataset.keywords, tile.closest(".work-format").querySelector("h4").textContent, workVideo ? 'video' : 'image'].join(' ').toLowerCase();
-        return {tile, category, text, brand: workCaption.split(' — ')[0]};
+        return {tile, category, text};
     });
     let active = 'work';
 
@@ -1479,10 +1463,9 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         stopPreview();
         const words = query.value.trim().toLowerCase().split(/\s+/);
         let total = 0;
-        document.getElementById('showreel').hidden = !!(client.value || query.value.trim());
-        records.forEach(({tile,category,text,brand}) => {
+        document.getElementById('showreel').hidden = !!query.value.trim();
+        records.forEach(({tile,category,text}) => {
             const matches = (active === 'work' || active === 'work-' + category)
-                && (!client.value || brand === client.value)
                 && words.every(word => text.includes(word));
             tile.hidden = !matches;
             if (matches) total++;
@@ -1497,7 +1480,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
             if (tab.hash === '#' + active) tab.setAttribute('aria-current','true');
             else tab.removeAttribute('aria-current');
         });
-        reset.hidden = !query.value && !client.value && active === 'work';
+        reset.hidden = !query.value && active === 'work';
         count.textContent = total + (total === 1 ? ' piece' : ' pieces');
         document.getElementById('workEmpty').hidden = total > 0;
         rails.forEach(rail => { rail.scrollLeft = 0; updateRail(rail); });
@@ -1512,7 +1495,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         const hash = location.hash || '#work';
         if (!tabs.some(tab => tab.hash === hash)) return;
         active = hash.slice(1);
-        if (fromShortcut) { client.value = ''; query.value = ''; }
+        if (fromShortcut) query.value = '';
         filterWork();
         if (fromShortcut) {
             section.focus({preventScroll:true});
@@ -1520,10 +1503,8 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         }
     }
     query.addEventListener('input', filterWork);
-    client.addEventListener('change', filterWork);
     reset.addEventListener('click', () => {
         query.value = '';
-        client.value = '';
         history.pushState(null,'','#work');
         selectWork();
         query.focus({preventScroll:true});
