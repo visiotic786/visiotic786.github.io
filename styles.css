@@ -5839,3 +5839,16 @@ html.work-lb-open { overflow: hidden; }
 .intro-ai figcaption strong { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.8rem); letter-spacing: -.4px; }
 .intro-ai figcaption span:last-child { color: var(--text-secondary); line-height: 1.6; }
 @media (max-width: 700px) { .intro-ai { grid-template-columns: minmax(0, 1fr); } }
+
+/* Smooth change between pages where the browser supports it */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+    .nav { view-transition-name: site-nav; }
+}
+
+/* about.html: nothing smaller than 13px; first section clears the fixed nav */
+:root[data-theme] .page-about main > #about.section { padding-top: 128px; }
+.page-about .about-avatar { margin-top: 0; }
+@media (max-width: 960px) { :root[data-theme] .page-about main > #about.section { padding-top: 96px; } }
+:root[data-theme] .page-about :is(.section-tag, .detail-label, .ai-platform-sub, .ai-level-badge, .ai-platform-count, .ai-platform-models span, .ai-filter, .ai-model-cat, .ai-model-vendor, .ai-model-platforms span, .ai-disclaimer, .ai-step-num, .tag small) { font-size: .8125rem; }

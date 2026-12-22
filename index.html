@@ -42,6 +42,10 @@
             }
         })();
     </script>
+    <script>
+        /* Sections that moved to about.html: old links still land in the right place. */
+        if (/^#(skills|ai|testimonials|education|extras|cv-download)$/.test(location.hash)) location.replace('about.html' + location.hash);
+    </script>
     <!-- JSON-LD Schema Markup -->
     <script type="application/ld+json">
     {
@@ -113,7 +117,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=intro-1">
+    <link rel="stylesheet" href="styles.css?v=home-2">
+    <link rel="stylesheet" href="home.css?v=home-4">
     <!-- Fonts and icons load without blocking the first paint -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
@@ -122,7 +127,7 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     </noscript>
 </head>
-<body>
+<body class="page-home">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- Ambient background layers -->
     <div class="ambient-bg" aria-hidden="true">
@@ -155,12 +160,8 @@
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#work" class="nav-link">Work</a></li>
-                <li><a href="#portfolio" class="nav-link">Projects</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#ai" class="nav-link nav-link--ai">AI Lab<span class="nav-pulse" aria-hidden="true"></span></a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -210,17 +211,14 @@
     </nav>
 
     <main id="main" tabindex="-1">
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="hero" tabindex="-1">
         <div class="hero-content">
           <div class="hero-copy">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                Available for Freelance
-            </div>
+            <p class="hero-badge"><span class="badge-dot" aria-hidden="true"></span>Available for freelance</p>
             <h1 class="hero-title">
                 <span class="line">Muhammad</span>
-                <span class="line gradient-text">Anas<span aria-hidden="true">.</span></span>
+                <span class="line">Anas<span aria-hidden="true">.</span></span>
             </h1>
             <p class="hero-description">VFX artist and filmmaker based in Kashmir. I make films, ads and visual identities for brands worldwide.</p>
             <nav class="hero-disciplines" aria-label="Explore work by technique">
@@ -230,13 +228,8 @@
                 <a href="work.html#work-design"><img src="assets/hero/design.webp" width="96" height="72" alt="" decoding="async"><span>Design</span></a>
             </nav>
             <div class="hero-cta">
-                <a href="#work" class="btn btn-primary">
-                    <span>View my work</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-                <a href="#contact" class="btn btn-outline">
-                    <span>Get in touch</span>
-                </a>
+                <a href="#work" class="btn btn-primary"><span>View my work</span></a>
+                <a href="#contact" class="btn btn-outline"><span>Get in touch</span></a>
             </div>
           </div>
           <div class="hero-portrait">
@@ -246,41 +239,170 @@
             </picture>
           </div>
         </div>
-        <div class="hero-base">
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number">6+</span>
-                    <span class="stat-label">Years Experience</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">50+</span>
-                    <span class="stat-label">Projects</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">30+</span>
-                    <span class="stat-label">Happy Clients</span>
+    </section>
+
+    <!-- Selected work (the full archive is on work.html) -->
+    <section class="section work home-work" id="work" tabindex="-1" aria-labelledby="workTitle">
+        <div class="container">
+            <div class="home-head">
+                <h2 class="home-title" id="workTitle">Selected work</h2>
+                <a class="text-link" href="work.html">See all 148 pieces</a>
+            </div>
+            <div class="mosaic" data-work-group="featured">
+                <button type="button" class="work-tile m-wide work-film" data-work-video="assets/work/video/247-xmas-ad.mp4" data-work-poster="assets/work/poster/247-xmas-ad.webp" data-work-caption="24x7 Stansted — Christmas taxi ad" data-work-tools="AI film · Edit · Sound">
+                    <img src="assets/work/poster/247-xmas-ad.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-duration">1:35</span>
+                    <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Christmas taxi ad</span><span class="work-tools">AI film · Edit · Sound</span></span>
+                </button>
+                <button type="button" class="work-tile m-tall work-reel" data-work-video="assets/work/video/247-skoda-3d.mp4" data-work-poster="assets/work/poster/247-skoda-3d.webp" data-work-caption="24x7 Stansted — Branded Skoda garage reveal" data-work-tools="Blender · After Effects" data-work-vertical>
+                    <img src="assets/work/poster/247-skoda-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Branded Skoda garage reveal</span><span class="work-tools">Blender · After Effects</span></span>
+                </button>
+                <button type="button" class="work-tile m-side work-reel" data-work-video="assets/work/video/supra-logo-3d.mp4" data-work-poster="assets/work/poster/supra-logo-3d.webp" data-work-caption="Supra BPO — 3D logo reveal" data-work-tools="Blender · After Effects" data-work-vertical>
+                    <img src="assets/work/poster/supra-logo-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">3D logo reveal</span><span class="work-tools">Blender · After Effects</span></span>
+                </button>
+                <button type="button" class="work-tile m-half work-film" data-work-video="assets/work/video/supra-studio-3d.mp4" data-work-poster="assets/work/poster/supra-studio-3d.webp" data-work-caption="Supra BPO — Supra Studio — 3D set" data-work-tools="Blender">
+                    <img src="assets/work/poster/supra-studio-3d.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-duration">0:07</span>
+                    <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Supra Studio — 3D set</span><span class="work-tools">Blender</span></span>
+                </button>
+                <button type="button" class="work-tile m-side work-reel" data-work-video="assets/work/video/3bs-ai-character.mp4" data-work-poster="assets/work/poster/3bs-ai-character.webp" data-work-caption="3B's — AI character ad" data-work-tools="AI avatar · Edit" data-work-vertical>
+                    <img src="assets/work/poster/3bs-ai-character.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-tile-text"><span class="work-client">3B's</span><span class="work-title">AI character ad</span><span class="work-tools">AI avatar · Edit</span></span>
+                </button>
+                <button type="button" class="work-tile m-half work-film" data-work-video="assets/work/video/supra-soft-tech.mp4" data-work-poster="assets/work/poster/supra-soft-tech.webp" data-work-caption="Supra BPO — Soft-tech brand film" data-work-tools="Motion graphics">
+                    <img src="assets/work/poster/supra-soft-tech.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-duration">0:30</span>
+                    <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Soft-tech brand film</span><span class="work-tools">Motion graphics</span></span>
+                </button>
+                <button type="button" class="work-tile m-slim work-reel" data-work-video="assets/work/video/a2b-christmas.mp4" data-work-poster="assets/work/poster/a2b-christmas.webp" data-work-caption="A2B Eurocars — Christmas story ad" data-work-tools="AI video · Captions" data-work-vertical>
+                    <img src="assets/work/poster/a2b-christmas.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-tile-text"><span class="work-client">A2B Eurocars</span><span class="work-title">Christmas story ad</span><span class="work-tools">AI video · Captions</span></span>
+                </button>
+                <button type="button" class="work-tile m-slim work-reel" data-work-video="assets/work/video/ats-halloween.mp4" data-work-poster="assets/work/poster/ats-halloween.webp" data-work-caption="American Tire &amp; Auto — Halloween reel" data-work-tools="Edit · Motion graphics" data-work-vertical>
+                    <img src="assets/work/poster/ats-halloween.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Halloween reel</span><span class="work-tools">Edit · Motion graphics</span></span>
+                </button>
+                <button type="button" class="work-tile m-slim work-reel" data-work-video="assets/work/video/dessert-island-reel.mp4" data-work-poster="assets/work/poster/dessert-island-reel.webp" data-work-caption="Dessert Island Cafe — Dessert reel" data-work-tools="Premiere Pro" data-work-vertical>
+                    <img src="assets/work/poster/dessert-island-reel.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
+                    <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="work-tile-text"><span class="work-client">Dessert Island Cafe</span><span class="work-title">Dessert reel</span><span class="work-tools">Premiere Pro</span></span>
+                </button>
+                <button type="button" class="work-tile m-post work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-doughnuts.webp" data-work-caption="Dessert Island Cafe — 15% off doughnuts">
+                    <img src="assets/work/posts/dessert-doughnuts-sm.webp" alt="Dessert Island Cafe — 15% off doughnuts" width="520" height="650" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="work-tile m-post work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-santa-sleigh.webp" data-work-caption="American Tire &amp; Auto — Santa’s got a sleigh">
+                    <img src="assets/work/posts/ats-santa-sleigh-sm.webp" alt="American Tire & Auto — Santa’s got a sleigh" width="520" height="650" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="work-tile m-post work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-ad-spend.webp" data-work-caption="Supra BPO — Is your ad spend working?">
+                    <img src="assets/work/posts/supra-ad-spend-sm.webp" alt="Supra BPO — Is your ad spend working?" width="520" height="650" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="work-tile m-post work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-combo-box.webp" data-work-caption="Dessert Island Cafe — Island combo box">
+                    <img src="assets/work/posts/dessert-combo-box-sm.webp" alt="Dessert Island Cafe — Island combo box" width="520" height="650" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="work-tile m-post work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-get-new-tires.webp" data-work-caption="A&amp;A Tires — Get new tires today">
+                    <img src="assets/work/posts/aa-get-new-tires-sm.webp" alt="A&A Tires — Get new tires today" width="520" height="650" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="work-tile m-post work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-app-booking.webp" data-work-caption="24x7 Stansted — Book in the app">
+                    <img src="assets/work/posts/247-app-booking-sm.webp" alt="24x7 Stansted — Book in the app" width="520" height="694" loading="lazy" decoding="async">
+                </button>
+            </div>
+            <div class="home-clients">
+                <h3>Clients</h3>
+                <ul class="work-logos work-logos-static" aria-label="Clients">
+                <li class="work-logo"><img src="assets/work/logos/24x7.webp" alt="24x7 Stansted" height="48" loading="lazy" decoding="async"></li>
+                <li class="work-logo"><img src="assets/work/logos/supra.webp" alt="Supra BPO" height="48" loading="lazy" decoding="async"></li>
+                <li class="work-logo"><img src="assets/work/logos/a2b.webp" alt="A2B Eurocars" height="48" loading="lazy" decoding="async"></li>
+                <li class="work-logo"><img src="assets/work/logos/ats.webp" alt="American Tire & Auto" height="48" loading="lazy" decoding="async"></li>
+                <li class="work-logo"><img src="assets/work/logos/aa.webp" alt="A&A Tires" height="48" loading="lazy" decoding="async"></li>
+                <li class="work-logo"><img src="assets/work/logos/3bs.webp" alt="3B's" height="48" loading="lazy" decoding="async"></li>
+                <li class="work-logo"><img src="assets/work/logos/dessert-island.webp" alt="Dessert Island Cafe" height="48" loading="lazy" decoding="async"></li>
+                <li class="work-logo work-logo-text">Net Taxis</li>
+            </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fantasy film -->
+    <section class="section film" id="portfolio" tabindex="-1" aria-labelledby="filmTitle">
+        <div class="film-feature" data-category="3d">
+            <div class="film-frame">
+                <img src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Frame from Kashmir's first fantasy film" width="1280" height="720" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
+            </div>
+            <div class="container film-copy">
+                <h2 class="home-title" id="filmTitle">Kashmir's first fantasy film</h2>
+                <p>Five years of 3D CGI, compositing, motion graphics and colour grading. Built in Blender, EmberGen, After Effects and DaVinci Resolve.</p>
+                <div class="film-actions">
+                    <button type="button" class="btn btn-primary video-trigger" data-video="zpDXjtl4hls"><i class="fas fa-play" aria-hidden="true"></i><span>Watch the VFX</span></button>
+                    <button type="button" class="btn btn-outline project-open"><span>How it was made</span></button>
                 </div>
             </div>
-            <a class="hero-reel" href="#intro-video" aria-label="Watch intro reel, 20 seconds">
-                <span class="reel-symbol"><i class="fas fa-play" aria-hidden="true"></i></span>
-                <span>Watch intro reel<small>00:20</small></span>
-            </a>
+        </div>
+        <div class="container">
+            <div class="channel" id="madiotic" data-category="youtube">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s240-c-k-c0x00ffffff-no-rj" alt="" width="72" height="72" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
+                <div class="channel-copy">
+                    <h3>Madiotic, my YouTube channel</h3>
+                    <p>Travel vlogs and adventure documentaries, filmed and edited by me.</p>
+                </div>
+                <div class="channel-stats">
+                    <span class="portfolio-stat"><i class="fas fa-play-circle"></i> 57 Videos</span>
+                    <span class="portfolio-stat"><i class="fas fa-eye"></i> 92.2K Views</span>
+                    <span class="portfolio-stat"><i class="fas fa-users"></i> 3.37K Subscribers</span>
+                </div>
+                <button type="button" class="btn btn-outline project-open"><span>Watch the videos</span></button>
+            </div>
         </div>
     </section>
 
-    <section class="intro-post" aria-label="Introduction">
+    <!-- Services -->
+    <section class="section home-services" id="services" tabindex="-1" aria-labelledby="servicesTitle">
         <div class="container">
-            <a class="intro-post-link" href="#contact" aria-label="I am Muhammad Anas, a VFX artist open to freelance and full-time work. Contact me today.">
-                <img src="assets/intro-post-1000.webp" srcset="assets/intro-post-1000.webp 1000w, assets/intro-post.webp 2000w" sizes="(max-width: 1240px) 94vw, 1180px" width="2000" height="1122" alt="Muhammad Anas in a brown suit beside the words: I am Muhammad Anas and I am a VFX artist, seeking opportunity. Contact me today. VFX, visual effects, film and motion. Open to opportunities, freelance and full-time." loading="lazy" decoding="async">
-            </a>
+            <h2 class="home-title" id="servicesTitle">Services</h2>
+            <ul class="rows">
+                <li><a href="work.html#work-3d"><span class="row-name">3D CGI and VFX</span><span class="row-desc">Modelling, animation, visual effects and compositing for films and commercials.</span><span class="row-meta">10 pieces</span></a></li>
+                <li><a href="work.html#work-ai"><span class="row-name">AI films</span><span class="row-desc">Cinematic AI video and images, finished by hand in Blender, After Effects and Resolve.</span><span class="row-meta">17 pieces</span></a></li>
+                <li><a href="work.html#work-edits"><span class="row-name">Editing and motion graphics</span><span class="row-desc">Editing, colour grading, sound, title sequences and explainer videos.</span><span class="row-meta">35 pieces</span></a></li>
+                <li><a href="work.html#work-design"><span class="row-name">Branding and social design</span><span class="row-desc">Logos, brand guidelines, social posts, banners, ads and YouTube thumbnails.</span><span class="row-meta">86 pieces</span></a></li>
+                <li><a href="#contact"><span class="row-name">UI/UX and web design</span><span class="row-desc">Websites, landing pages and interface prototypes.</span><span class="row-meta">Ask me</span></a></li>
+            </ul>
         </div>
     </section>
 
-    <section class="intro-video-section" id="intro-video" aria-labelledby="introTitle">
+    <!-- About -->
+    <section class="section home-about" id="about" tabindex="-1" aria-labelledby="aboutTitle">
         <div class="container">
-            <h2 class="section-title" id="introTitle">Intro Reel</h2>
-            <p id="introSummary">A quick introduction to my work in visual effects, filmmaking and brand design.</p>
-            <div class="intro-video-frame">
+            <div class="about-lead">
+                <figure class="about-avatar-clip">
+                    <video data-src="assets/about/avatar-clip.mp4" poster="assets/about/avatar-clip.webp" muted loop playsinline preload="none" width="512" height="768" aria-label="My AI avatar, animated"></video>
+                </figure>
+                <div class="about-body">
+                    <h2 class="home-title" id="aboutTitle">About me</h2>
+                    <p class="about-text">I'm a VFX and 3D CGI artist with 6+ years of professional experience, including 3 years at the Softofix creative agency. I now blend that craft with Higgsfield and Artlist AI workflows. The clip beside this is my AI avatar, built from my own photos.</p>
+                    <ul class="rows rows-compact" id="experience" aria-label="Work experience">
+                        <li><span class="row-meta">2020 to present</span><span class="row-name">Graphic Designer</span><span class="row-desc">Freelance</span></li>
+                        <li><span class="row-meta">2022 to 2025</span><span class="row-name">Web Designer and VFX Artist</span><span class="row-desc">Softofix</span></li>
+                        <li><span class="row-meta">2022 to 2025</span><span class="row-name">Client Dealer</span><span class="row-desc">Softofix</span></li>
+                    </ul>
+                    <p class="about-tools"><strong>Tools</strong> Blender, EmberGen, After Effects, Premiere Pro, DaVinci Resolve, Photoshop, Illustrator, Figma, Higgsfield, Artlist AI</p>
+                    <div class="about-actions">
+                        <a class="btn btn-outline" href="about.html"><span>More about me</span></a>
+                        <a class="text-link" href="assets/resume.pdf" download="M. Anas CV.pdf">Download CV (PDF)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="intros" id="intro-video">
+                <div class="intro-main">
+                    <div class="intro-video-frame">
                 <video id="introVideo" controls playsinline preload="none" width="1920" height="1080"
                        data-poster-avif="assets/reel-poster.avif" data-poster="assets/reel-poster.webp" aria-label="Muhammad Anas — Intro Reel" aria-describedby="introSummary">
                     <source src="assets/muhammad_anas_intro_1080p.mp4" type="video/mp4">
@@ -297,920 +419,29 @@
                 </button>
             </div>
             <p id="introError" role="status" hidden>Playback unavailable. <a href="assets/muhammad_anas_intro_1080p.mp4">Open the video directly</a></p>
-            <figure class="intro-ai">
-                <video controls playsinline preload="none" poster="assets/ai-intro.webp" width="848" height="480" aria-label="My AI intro, 11 seconds">
-                    <source src="assets/ai-intro.mp4" type="video/mp4">
-                </video>
-                <figcaption>
-                    <span class="detail-label">AI intro</span>
-                    <strong>Me, made with AI</strong>
-                    <span>An 11-second intro starring my AI avatar, built from my own photos. Turn the sound on.</span>
-                </figcaption>
-            </figure>
-        </div>
-    </section>
-
-    <!-- Selected work (the full archive is on work.html) -->
-    <section class="section work work-teaser" id="work" tabindex="-1" aria-labelledby="workTitle">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Portfolio</span>
-                <h2 class="section-title" id="workTitle">Selected <span class="gradient-text">work</span></h2>
-                <p class="work-intro">A few highlights in film, 3D and design for brands in the UK, US and Pakistan. The full archive has 148 pieces.</p>
-            </div>
-            <ul class="work-logos work-logos-static" aria-label="Clients">
-                <li class="work-logo"><img src="assets/work/logos/24x7.webp" alt="24x7 Stansted" height="48" loading="lazy" decoding="async"></li>
-                <li class="work-logo"><img src="assets/work/logos/supra.webp" alt="Supra BPO" height="48" loading="lazy" decoding="async"></li>
-                <li class="work-logo"><img src="assets/work/logos/a2b.webp" alt="A2B Eurocars" height="48" loading="lazy" decoding="async"></li>
-                <li class="work-logo"><img src="assets/work/logos/ats.webp" alt="American Tire & Auto" height="48" loading="lazy" decoding="async"></li>
-                <li class="work-logo"><img src="assets/work/logos/aa.webp" alt="A&A Tires" height="48" loading="lazy" decoding="async"></li>
-                <li class="work-logo"><img src="assets/work/logos/3bs.webp" alt="3B's" height="48" loading="lazy" decoding="async"></li>
-                <li class="work-logo"><img src="assets/work/logos/dessert-island.webp" alt="Dessert Island Cafe" height="48" loading="lazy" decoding="async"></li>
-                <li class="work-logo work-logo-text">Net Taxis</li>
-            </ul>
-            <div class="work-group" data-work-group="featured">
-                <div class="work-format">
-                    <div class="work-group-head"><h3>Films</h3></div>
-                    <div class="work-films work-featured-films">
-                        <button type="button" class="work-tile work-film" data-work-video="assets/work/video/247-xmas-ad.mp4" data-work-poster="assets/work/poster/247-xmas-ad.webp" data-work-caption="24x7 Stansted — Christmas taxi ad" data-work-tools="AI film · Edit · Sound">
-                            <img src="assets/work/poster/247-xmas-ad.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-duration">1:35</span>
-                            <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Christmas taxi ad</span><span class="work-tools">AI film · Edit · Sound</span></span>
-                        </button>
-                        <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-studio-3d.mp4" data-work-poster="assets/work/poster/supra-studio-3d.webp" data-work-caption="Supra BPO — Supra Studio — 3D set" data-work-tools="Blender">
-                            <img src="assets/work/poster/supra-studio-3d.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-duration">0:07</span>
-                            <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Supra Studio — 3D set</span><span class="work-tools">Blender</span></span>
-                        </button>
-                        <button type="button" class="work-tile work-film" data-work-video="assets/work/video/supra-soft-tech.mp4" data-work-poster="assets/work/poster/supra-soft-tech.webp" data-work-caption="Supra BPO — Soft-tech brand film" data-work-tools="Motion graphics">
-                            <img src="assets/work/poster/supra-soft-tech.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-duration">0:30</span>
-                            <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">Soft-tech brand film</span><span class="work-tools">Motion graphics</span></span>
-                        </button>
-                    </div>
+                    <h3>Intro reel</h3>
+                    <p id="introSummary">A quick introduction to my work, in 20 seconds.</p>
                 </div>
-                <div class="work-format">
-                    <div class="work-group-head"><h3>Short videos</h3></div>
-                    <div class="work-rail work-featured-reels" tabindex="0" aria-label="Short videos">
-                        <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/3bs-ai-character.mp4" data-work-poster="assets/work/poster/3bs-ai-character.webp" data-work-caption="3B's — AI character ad" data-work-tools="AI avatar · Edit" data-work-vertical>
-                            <img src="assets/work/poster/3bs-ai-character.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-tile-text"><span class="work-client">3B's</span><span class="work-title">AI character ad</span><span class="work-tools">AI avatar · Edit</span></span>
-                        </button>
-                        <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/a2b-christmas.mp4" data-work-poster="assets/work/poster/a2b-christmas.webp" data-work-caption="A2B Eurocars — Christmas story ad" data-work-tools="AI video · Captions" data-work-vertical>
-                            <img src="assets/work/poster/a2b-christmas.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-tile-text"><span class="work-client">A2B Eurocars</span><span class="work-title">Christmas story ad</span><span class="work-tools">AI video · Captions</span></span>
-                        </button>
-                        <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/247-skoda-3d.mp4" data-work-poster="assets/work/poster/247-skoda-3d.webp" data-work-caption="24x7 Stansted — Branded Skoda garage reveal" data-work-tools="Blender · After Effects" data-work-vertical>
-                            <img src="assets/work/poster/247-skoda-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-tile-text"><span class="work-client">24x7 Stansted</span><span class="work-title">Branded Skoda garage reveal</span><span class="work-tools">Blender · After Effects</span></span>
-                        </button>
-                        <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/supra-logo-3d.mp4" data-work-poster="assets/work/poster/supra-logo-3d.webp" data-work-caption="Supra BPO — 3D logo reveal" data-work-tools="Blender · After Effects" data-work-vertical>
-                            <img src="assets/work/poster/supra-logo-3d.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-tile-text"><span class="work-client">Supra BPO</span><span class="work-title">3D logo reveal</span><span class="work-tools">Blender · After Effects</span></span>
-                        </button>
-                        <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/ats-halloween.mp4" data-work-poster="assets/work/poster/ats-halloween.webp" data-work-caption="American Tire &amp; Auto — Halloween reel" data-work-tools="Edit · Motion graphics" data-work-vertical>
-                            <img src="assets/work/poster/ats-halloween.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-tile-text"><span class="work-client">American Tire &amp; Auto</span><span class="work-title">Halloween reel</span><span class="work-tools">Edit · Motion graphics</span></span>
-                        </button>
-                        <button type="button" class="work-tile work-reel" data-work-video="assets/work/video/dessert-island-reel.mp4" data-work-poster="assets/work/poster/dessert-island-reel.webp" data-work-caption="Dessert Island Cafe — Dessert reel" data-work-tools="Premiere Pro" data-work-vertical>
-                            <img src="assets/work/poster/dessert-island-reel.webp" alt="" width="480" height="853" loading="lazy" decoding="async">
-                            <span class="work-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                            <span class="work-tile-text"><span class="work-client">Dessert Island Cafe</span><span class="work-title">Dessert reel</span><span class="work-tools">Premiere Pro</span></span>
-                        </button>
-                    </div>
-                </div>
-                <div class="work-format">
-                    <div class="work-group-head"><h3>Design</h3></div>
-                    <div class="work-featured-design">
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/3bs-big-burger.webp" data-work-caption="3B's — Big burger, bigger cravings">
-                            <img src="assets/work/posts/3bs-big-burger-sm.webp" alt="3B's — Big burger, bigger cravings" width="520" height="520" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/ats-santa-sleigh.webp" data-work-caption="American Tire &amp; Auto — Santa’s got a sleigh">
-                            <img src="assets/work/posts/ats-santa-sleigh-sm.webp" alt="American Tire & Auto — Santa’s got a sleigh" width="520" height="650" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/supra-ad-spend.webp" data-work-caption="Supra BPO — Is your ad spend working?">
-                            <img src="assets/work/posts/supra-ad-spend-sm.webp" alt="Supra BPO — Is your ad spend working?" width="520" height="650" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/dessert-combo-box.webp" data-work-caption="Dessert Island Cafe — Island combo box">
-                            <img src="assets/work/posts/dessert-combo-box-sm.webp" alt="Dessert Island Cafe — Island combo box" width="520" height="650" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/aa-get-new-tires.webp" data-work-caption="A&amp;A Tires — Get new tires today">
-                            <img src="assets/work/posts/aa-get-new-tires-sm.webp" alt="A&A Tires — Get new tires today" width="520" height="650" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="work-tile work-post" data-work-tools="Photoshop" data-work-image="assets/work/posts/247-day-night.webp" data-work-caption="24x7 Stansted — Post 04: Day or night">
-                            <img src="assets/work/posts/247-day-night-sm.webp" alt="24x7 Stansted — Day or night" width="520" height="520" loading="lazy" decoding="async">
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="work-teaser-cta">
-                <a class="btn btn-primary" href="work.html"><span>See all 148 pieces</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                <nav class="work-teaser-links" aria-label="Browse work by technique">
-                    <a href="work.html#work-ai">AI films <span>17</span></a>
-                    <a href="work.html#work-3d">3D &amp; VFX <span>10</span></a>
-                    <a href="work.html#work-edits">Manual edits <span>35</span></a>
-                    <a href="work.html#work-design">Design <span>86</span></a>
-                </nav>
-            </div>
-        </div>
-    </section>
-
-    <dialog class="work-lightbox" id="workLightbox" aria-label="Client work viewer">
-        <div class="work-lightbox-inner">
-            <button type="button" class="work-lb-btn work-lb-close" data-lb="close" aria-label="Close"><i class="fas fa-times"></i></button>
-            <button type="button" class="work-lb-btn work-lb-prev" data-lb="prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-            <div class="work-lb-media" id="workLbMedia"></div>
-            <button type="button" class="work-lb-btn work-lb-next" data-lb="next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
-            <p class="work-lb-caption"><span aria-live="polite" id="workLbCaption"></span><span class="work-lb-tools" id="workLbTools"></span></p>
-        </div>
-    </dialog>
-
-    <!-- Portfolio Section -->
-    <section class="section portfolio" id="portfolio">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">My Work</span>
-                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-            </div>
-            <div class="portfolio-grid">
-                <div class="portfolio-item portfolio-card" data-category="3d">
-                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Kashmir fantasy film details">
-                        <img loading="lazy" decoding="async" src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" alt="Kashmir's First Fantasy Film" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zpDXjtl4hls/hqdefault.jpg';">
-                        <div class="portfolio-play-btn">
-                            <i class="fas fa-play"></i>
-                        </div>
-                    </div>
-                    <div class="portfolio-card-info">
-                        <div class="portfolio-card-header">
-                            <h3>Kashmir's First Fantasy Film — VFX & CGI Glimpses</h3>
-                            <a href="https://www.youtube.com/watch?v=zpDXjtl4hls" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
-                                <i class="fab fa-youtube"></i> YouTube
-                            </a>
-                        </div>
-                        <p class="portfolio-card-desc">A 5-year journey of creating Kashmir's first fantasy film using professional 3D CGI, VFX compositing, motion graphics, and cinematic color grading.</p>
-                        <div class="portfolio-card-tags">
-                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
-                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
-                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
-                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
-                            <span class="portfolio-tag"><i class="fas fa-fire"></i> EmberGen</span>
-                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
-                            <span class="portfolio-tag"><i class="fas fa-pen-nib"></i> Illustrator</span>
-                        </div>
-                        <button class="portfolio-card-btn">
-                            <span>View Full Details</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="portfolio-item portfolio-card" data-category="youtube" id="madiotic">
-                    <div class="portfolio-image" role="button" tabindex="0" aria-label="Open Madiotic channel details">
-                        <img loading="lazy" decoding="async" src="https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s240-c-k-c0x00ffffff-no-rj" alt="Madiotic YouTube Channel" class="portfolio-thumbnail" onerror="this.onerror=null;this.src='https://i1.ytimg.com/vi/heXCfJPTP-k/hqdefault.jpg';">
-                        <div class="portfolio-yt-badge">
-                            <i class="fab fa-youtube"></i> Madiotic
-                        </div>
-                    </div>
-                    <div class="portfolio-card-info">
-                        <div class="portfolio-card-header">
-                            <h3>Madiotic — YouTube Channel</h3>
-                            <a href="https://www.youtube.com/channel/UCmCXdyQ-zh-mJEQcpq3d4Xg?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="portfolio-card-yt">
-                                <i class="fab fa-youtube"></i> Subscribe
-                            </a>
-                        </div>
-                        <p class="portfolio-card-desc">Cinematic travel vlogs, adventure documentaries, and highlight reels from Azad Kashmir, Pakistan, and around the world. Filmed, edited, and produced entirely by me.</p>
-                        <div class="portfolio-card-stats">
-                            <span class="portfolio-stat"><i class="fas fa-play-circle"></i> 57 Videos</span>
-                            <span class="portfolio-stat"><i class="fas fa-eye"></i> 92.2K Views</span>
-                            <span class="portfolio-stat"><i class="fas fa-users"></i> 3.37K Subscribers</span>
-                        </div>
-                        <div class="portfolio-card-tags">
-                            <span class="portfolio-tag"><i class="fas fa-video"></i> Premiere Pro</span>
-                            <span class="portfolio-tag"><i class="fas fa-sun"></i> DaVinci Resolve</span>
-                            <span class="portfolio-tag"><i class="fas fa-magic"></i> After Effects</span>
-                            <span class="portfolio-tag"><i class="fas fa-image"></i> Photoshop</span>
-                            <span class="portfolio-tag"><i class="fas fa-cube"></i> Blender 3D</span>
-                        </div>
-                        <button class="portfolio-card-btn">
-                            <span>Watch All Videos</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
+                <div class="intro-second">
+                    <video controls playsinline preload="none" poster="assets/ai-intro.webp" width="848" height="480" aria-label="My AI intro, 11 seconds">
+                        <source src="assets/ai-intro.mp4" type="video/mp4">
+                    </video>
+                    <h3>Me, made with AI</h3>
+                    <p>An 11-second intro starring my AI avatar.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section about" id="about">
+    <!-- Contact -->
+    <section class="section contact" id="contact" tabindex="-1" aria-label="Contact">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">About Me</span>
-                <h2 class="section-title">Who I <span class="gradient-text">Am</span></h2>
-            </div>
-            <div class="about-avatar" data-work-group="about" aria-labelledby="aboutAvatarTitle">
-                <div class="about-avatar-intro">
-                    <figure class="about-avatar-clip">
-                        <video data-src="assets/about/avatar-clip.mp4" poster="assets/about/avatar-clip.webp" muted loop playsinline preload="none" width="512" height="768" aria-label="My AI avatar, animated"></video>
-                    </figure>
-                    <div class="about-avatar-text">
-                        <span class="detail-label">Me &amp; my AI avatar</span>
-                        <h3 id="aboutAvatarTitle">VFX artist, 3D CGI artist and AI filmmaker</h3>
-                        <p>VFX Artist and 3D CGI specialist with 6+ years of professional experience, including 3 years at the Softofix creative agency and freelance work for international clients since 2020.</p>
-                        <p>Expert in Blender, Photoshop and Illustrator — now blending traditional VFX craft with Higgsfield and Artlist AI workflows for faster, cinematic delivery.</p>
-                        <p>I built an AI avatar of myself from a photo turnaround of my face, profile and full body. The clip on the left is that avatar, animated. Below are the avatar stills and some real photos of me.</p>
-                    </div>
-                </div>
-                <div class="about-gallery">
-                    <button type="button" class="work-tile about-photo about-photo-avatar" data-work-image="assets/about/avatar-8k.webp" data-work-caption="Muhammad Anas — AI avatar, 8K still">
-                        <img src="assets/about/avatar-8k-sm.webp" alt="Muhammad Anas — AI avatar, 8K still" width="480" height="270" loading="lazy" decoding="async">
-                    </button>
-                    <button type="button" class="work-tile about-photo about-photo-avatar" data-work-image="assets/about/avatar-sheet.webp" data-work-caption="Muhammad Anas — AI avatar character sheet">
-                        <img src="assets/about/avatar-sheet-sm.webp" alt="Muhammad Anas — AI avatar character sheet" width="480" height="412" loading="lazy" decoding="async">
-                    </button>
-                    <button type="button" class="work-tile about-photo" data-work-image="assets/about/photo-hills.webp" data-work-caption="Muhammad Anas — Photo: in the hills">
-                        <img src="assets/about/photo-hills-sm.webp" alt="Muhammad Anas — Photo: in the hills" width="480" height="852" loading="lazy" decoding="async">
-                    </button>
-                    <button type="button" class="work-tile about-photo" data-work-image="assets/about/photo-suit.webp" data-work-caption="Muhammad Anas — Photo: suit portrait">
-                        <img src="assets/about/photo-suit-sm.webp" alt="Muhammad Anas — Photo: suit portrait" width="480" height="720" loading="lazy" decoding="async">
-                    </button>
-                    <button type="button" class="work-tile about-photo" data-work-image="assets/about/photo-window.webp" data-work-caption="Muhammad Anas — Photo: by the window">
-                        <img src="assets/about/photo-window-sm.webp" alt="Muhammad Anas — Photo: by the window" width="480" height="640" loading="lazy" decoding="async">
-                    </button>
-                    <button type="button" class="work-tile about-photo" data-work-image="assets/about/photo-hoodie.webp" data-work-caption="Muhammad Anas — Photo: black hoodie">
-                        <img src="assets/about/photo-hoodie-sm.webp" alt="Muhammad Anas — Photo: black hoodie" width="480" height="480" loading="lazy" decoding="async">
-                    </button>
-                    <button type="button" class="work-tile about-photo" data-work-image="assets/about/photo-mono.webp" data-work-caption="Muhammad Anas — Photo: black and white">
-                        <img src="assets/about/photo-mono-sm.webp" alt="Muhammad Anas — Photo: black and white" width="480" height="642" loading="lazy" decoding="async">
-                    </button>
-                    <button type="button" class="work-tile about-photo" data-work-image="assets/about/photo-doorway.webp" data-work-caption="Muhammad Anas — Photo: doorway">
-                        <img src="assets/about/photo-doorway-sm.webp" alt="Muhammad Anas — Photo: doorway" width="480" height="854" loading="lazy" decoding="async">
-                    </button>
-                    <button type="button" class="work-tile about-photo" data-work-image="assets/about/photo-desk.webp" data-work-caption="Muhammad Anas — Photo: at the desk">
-                        <img src="assets/about/photo-desk-sm.webp" alt="Muhammad Anas — Photo: at the desk" width="480" height="270" loading="lazy" decoding="async">
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="section skills" id="skills">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">My Skills</span>
-                <h2 class="section-title">Tools I <span class="gradient-text">Master</span></h2>
-            </div>
-            <div class="skill-heading">
-                <h3>3D &amp; VFX</h3>
-                <a href="work.html#work-3d" class="discipline-link">View work ↗</a>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-card" data-level="Expert" data-percent="95">
-                    <div class="skill-icon">
-                        <i class="fas fa-cube"></i>
-                    </div>
-                    <h3>Blender 3D</h3>
-                    <p>3D modeling, animation & rendering</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">95%</span>
-                </div>
-                <div class="skill-card" data-level="Intermediate" data-percent="70">
-                    <div class="skill-icon">
-                        <i class="fas fa-fire"></i>
-                    </div>
-                    <h3>EmberGen</h3>
-                    <p>Real-time fluid simulation</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">70%</span>
-                </div>
-            </div>
-            <div class="skill-heading">
-                <h3>Manual editing &amp; motion</h3>
-                <a href="work.html#work-edits" class="discipline-link">View work ↗</a>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-card" data-level="Advanced" data-percent="85">
-                    <div class="skill-icon">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <h3>Premiere Pro</h3>
-                    <p>Video editing & production</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">85%</span>
-                </div>
-                <div class="skill-card" data-level="Advanced" data-percent="88">
-                    <div class="skill-icon">
-                        <i class="fas fa-film"></i>
-                    </div>
-                    <h3>After Effects</h3>
-                    <p>Motion graphics & VFX</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">88%</span>
-                </div>
-                <div class="skill-card" data-level="Advanced" data-percent="82">
-                    <div class="skill-icon">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <h3>DaVinci Resolve</h3>
-                    <p>Color grading & editing</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">82%</span>
-                </div>
-            </div>
-            <div class="skill-heading">
-                <h3>Graphic &amp; UI design</h3>
-                <a href="work.html#work-design" class="discipline-link">View work ↗</a>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-card" data-level="Expert" data-percent="95">
-                    <div class="skill-icon">
-                        <i class="fas fa-pen-nib"></i>
-                    </div>
-                    <h3>Adobe Photoshop</h3>
-                    <p>Photo editing & compositing</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">95%</span>
-                </div>
-                <div class="skill-card" data-level="Expert" data-percent="92">
-                    <div class="skill-icon">
-                        <i class="fas fa-bezier-curve"></i>
-                    </div>
-                    <h3>Adobe Illustrator</h3>
-                    <p>Vector graphics & branding</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">92%</span>
-                </div>
-                <div class="skill-card" data-level="Advanced" data-percent="85">
-                    <div class="skill-icon">
-                        <i class="fas fa-layer-group"></i>
-                    </div>
-                    <h3>Figma</h3>
-                    <p>UI/UX design & prototyping</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress"></div>
-                    </div>
-                    <span class="skill-percent">85%</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Creative Lab -->
-    <section class="section ai-section" id="ai">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">AI Creative Lab</span>
-                <h2 class="section-title">AI <span class="gradient-text">workflow</span></h2>
-                <p class="ai-intro">
-                    I use generative AI as a production tool, not a shortcut. Concepts, previs and variant
-                    exploration happen inside <strong>Higgsfield</strong> and <strong>Artlist AI</strong> —
-                    then every frame is finished by hand in Blender, After Effects and DaVinci Resolve.
-                </p>
-                <a class="discipline-link" href="work.html#work-ai">View AI films &amp; images ↗</a>
-            </div>
-
-            <div class="ai-platforms">
-                <article class="ai-platform-card ai-platform-card--higgsfield">
-                    <div class="ai-platform-head">
-                        <span class="ai-platform-mark" aria-hidden="true">H</span>
-                        <div class="ai-platform-title">
-                            <h3>Higgsfield AI</h3>
-                            <span class="ai-platform-sub">AI video &amp; image generation</span>
-                        </div>
-                        <span class="ai-level-badge">Advanced</span>
-                    </div>
-                    <p class="ai-platform-desc">
-                        My main generative studio for cinematic AI video. I use it to previsualise shots,
-                        keep characters consistent across scenes, and recast real motion onto new
-                        characters, locations and products.
-                    </p>
-                    <ul class="ai-platform-list">
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Text-to-video &amp; image-to-video shot exploration</li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Genjutsu motion transfer for character-consistent sequences</li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Nano Banana Pro keyframes, stills &amp; character sheets</li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Content Factory presets for social-first campaign variants</li>
-                    </ul>
-                    <div class="ai-platform-models">
-                        <span class="ai-platform-count"><i class="fas fa-microchip" aria-hidden="true"></i> 30+ models</span>
-                        <span>Sora 2</span><span>Veo 3.1</span><span>Kling 4.0</span>
-                        <span>Seedance 2.5</span><span>Genjutsu</span><span>Nano Banana Pro</span>
-                    </div>
-                    <a class="ai-platform-link" href="https://higgsfield.ai" target="_blank" rel="noopener noreferrer">
-                        Explore Higgsfield <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                </article>
-
-                <article class="ai-platform-card ai-platform-card--artlist">
-                    <div class="ai-platform-head">
-                        <span class="ai-platform-mark" aria-hidden="true">A</span>
-                        <div class="ai-platform-title">
-                            <h3>Artlist AI</h3>
-                            <span class="ai-platform-sub">Creative assets &amp; AI toolkit</span>
-                        </div>
-                        <span class="ai-level-badge">Advanced</span>
-                    </div>
-                    <p class="ai-platform-desc">
-                        My licensed backbone for music, SFX and stock footage — now combined with the
-                        Artlist AI toolkit for video, image, voice and dubbing. Ideal for client work
-                        where commercial-safe licensing actually matters.
-                    </p>
-                    <ul class="ai-platform-list">
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Licensed music, SFX &amp; stock footage for client films</li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i> ElevenLabs &amp; MiniMax voiceover with AI dubbing</li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Veo, Kling, Sora &amp; Seedance for previs and B-roll</li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Lyria 3 Pro scoring and avatar / lip-sync content</li>
-                    </ul>
-                    <div class="ai-platform-models">
-                        <span class="ai-platform-count"><i class="fas fa-microchip" aria-hidden="true"></i> Multi-model</span>
-                        <span>Veo 3.1</span><span>Kling 3.0</span><span>Sora 2</span>
-                        <span>Seedance 2.0</span><span>ElevenLabs</span><span>Lyria 3 Pro</span>
-                    </div>
-                    <a class="ai-platform-link" href="https://artlist.io/ai" target="_blank" rel="noopener noreferrer">
-                        Explore Artlist AI <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                </article>
-            </div>
-
-            <div class="ai-lab">
-                <div class="ai-lab-head">
-                    <h3><i class="fas fa-layer-group" aria-hidden="true"></i> Model Shelf</h3>
-                    <p>Tap any model to see how I put it to work in production.</p>
-                </div>
-                <div class="ai-filters" role="group" aria-label="Filter AI models">
-                    <button type="button" class="ai-filter is-active" role="button" aria-pressed="true" data-filter="all">All models</button>
-                    <button type="button" class="ai-filter" role="button" aria-pressed="false" data-filter="video">Video</button>
-                    <button type="button" class="ai-filter" role="button" aria-pressed="false" data-filter="image">Image</button>
-                    <button type="button" class="ai-filter" role="button" aria-pressed="false" data-filter="voice">Voice &amp; music</button>
-                    <button type="button" class="ai-filter" role="button" aria-pressed="false" data-filter="avatar">Avatars</button>
-                </div>
-
-                <div class="ai-model-grid" id="aiModelGrid">
-                    <button type="button" class="ai-model-card" data-cat="video" data-model="Sora 2 Pro">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-clapperboard" aria-hidden="true"></i></span><span class="ai-model-cat">Video</span></span>
-                        <span class="ai-model-name">Sora 2 Pro</span>
-                        <span class="ai-model-vendor">OpenAI</span>
-                        <span class="ai-model-desc">Cinematic shots with native audio, believable physics and strong atmosphere.</span>
-                        <span class="ai-model-platforms"><span>Higgsfield</span><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Previs · hero shots · social cutdowns</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="video" data-model="Veo 3.1">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-video" aria-hidden="true"></i></span><span class="ai-model-cat">Video</span></span>
-                        <span class="ai-model-name">Veo 3.1</span>
-                        <span class="ai-model-vendor">Google DeepMind</span>
-                        <span class="ai-model-desc">Precise camera direction with synced sound for film-grade motion.</span>
-                        <span class="ai-model-platforms"><span>Higgsfield</span><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Product films · dialogue beats</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="video" data-model="Kling 4.0">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span><span class="ai-model-cat">Video</span></span>
-                        <span class="ai-model-name">Kling 4.0</span>
-                        <span class="ai-model-vendor">Kuaishou</span>
-                        <span class="ai-model-desc">Character-consistent motion plus text, image and reference editing.</span>
-                        <span class="ai-model-platforms"><span>Higgsfield</span><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Character scenes · motion control</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="video" data-model="Seedance 2.5">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-film" aria-hidden="true"></i></span><span class="ai-model-cat">Video</span></span>
-                        <span class="ai-model-name">Seedance 2.5</span>
-                        <span class="ai-model-vendor">ByteDance</span>
-                        <span class="ai-model-desc">Fast, detailed multi-reference generation for rapid iteration.</span>
-                        <span class="ai-model-platforms"><span>Higgsfield</span><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Rapid variants · B-roll</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="video" data-model="Wan 2.7">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-wind" aria-hidden="true"></i></span><span class="ai-model-cat">Video</span></span>
-                        <span class="ai-model-name">Wan 2.7</span>
-                        <span class="ai-model-vendor">Alibaba</span>
-                        <span class="ai-model-desc">Stylised image-to-video with expressive, controllable motion.</span>
-                        <span class="ai-model-platforms"><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Stylised transitions · montage</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="video" data-model="Hailuo 2.3 Pro">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-person-running" aria-hidden="true"></i></span><span class="ai-model-cat">Video</span></span>
-                        <span class="ai-model-name">Hailuo 2.3 Pro</span>
-                        <span class="ai-model-vendor">MiniMax</span>
-                        <span class="ai-model-desc">Expressive characters and fluid action with natural body language.</span>
-                        <span class="ai-model-platforms"><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Action inserts · performance beats</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="video" data-model="Higgsfield Genjutsu">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-hat-wizard" aria-hidden="true"></i></span><span class="ai-model-cat">Video</span></span>
-                        <span class="ai-model-name">Higgsfield Genjutsu</span>
-                        <span class="ai-model-vendor">Higgsfield</span>
-                        <span class="ai-model-desc">Recast motion from a reference clip onto my own characters and sets.</span>
-                        <span class="ai-model-platforms"><span>Higgsfield</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Consistent characters across shots</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="image" data-model="Nano Banana Pro">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-image" aria-hidden="true"></i></span><span class="ai-model-cat">Image</span></span>
-                        <span class="ai-model-name">Nano Banana Pro</span>
-                        <span class="ai-model-vendor">Google</span>
-                        <span class="ai-model-desc">Production-grade stills and text-accurate keyframes from references.</span>
-                        <span class="ai-model-platforms"><span>Higgsfield</span><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Keyframes · character sheets</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="image" data-model="GPT Image 2">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-pen-ruler" aria-hidden="true"></i></span><span class="ai-model-cat">Image</span></span>
-                        <span class="ai-model-name">GPT Image 2</span>
-                        <span class="ai-model-vendor">OpenAI</span>
-                        <span class="ai-model-desc">Layout-accurate concept art, boards and graphic compositions.</span>
-                        <span class="ai-model-platforms"><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Boards · thumbnails · mockups</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="image" data-model="Seedream 5.0">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-camera-retro" aria-hidden="true"></i></span><span class="ai-model-cat">Image</span></span>
-                        <span class="ai-model-name">Seedream 5.0</span>
-                        <span class="ai-model-vendor">ByteDance</span>
-                        <span class="ai-model-desc">Photoreal product, character and environment stills.</span>
-                        <span class="ai-model-platforms"><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Product visuals · matte ideas</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="image" data-model="Flux.2 Pro">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-wand-sparkles" aria-hidden="true"></i></span><span class="ai-model-cat">Image</span></span>
-                        <span class="ai-model-name">Flux.2 Pro</span>
-                        <span class="ai-model-vendor">Black Forest Labs</span>
-                        <span class="ai-model-desc">Precise edits, inpainting and style control on existing plates.</span>
-                        <span class="ai-model-platforms"><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Clean-up · set extensions</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="voice" data-model="ElevenLabs Eleven v3">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-microphone-lines" aria-hidden="true"></i></span><span class="ai-model-cat">Voice</span></span>
-                        <span class="ai-model-name">ElevenLabs v3</span>
-                        <span class="ai-model-vendor">ElevenLabs</span>
-                        <span class="ai-model-desc">Multilingual voiceover, voice cloning and clean dubbing.</span>
-                        <span class="ai-model-platforms"><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Narration · localisation</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="voice" data-model="Lyria 3 Pro">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-music" aria-hidden="true"></i></span><span class="ai-model-cat">Music</span></span>
-                        <span class="ai-model-name">Lyria 3 Pro</span>
-                        <span class="ai-model-vendor">Google</span>
-                        <span class="ai-model-desc">Full-length original score with control over style and structure.</span>
-                        <span class="ai-model-platforms"><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Custom score · soundtrack beds</span>
-                    </button>
-                    <button type="button" class="ai-model-card" data-cat="avatar" data-model="HeyGen + Lipsync v2 Pro">
-                        <span class="ai-model-top"><span class="ai-model-icon"><i class="fas fa-user-astronaut" aria-hidden="true"></i></span><span class="ai-model-cat">Avatar</span></span>
-                        <span class="ai-model-name">HeyGen + Lipsync</span>
-                        <span class="ai-model-vendor">HeyGen · Artlist</span>
-                        <span class="ai-model-desc">Talking avatars with frame-accurate lip sync for presenter content.</span>
-                        <span class="ai-model-platforms"><span>Artlist</span></span>
-                        <span class="ai-model-use"><i class="fas fa-bolt" aria-hidden="true"></i> Presenter cuts · dubbing</span>
-                    </button>
-                </div>
-
-                <p class="ai-disclaimer">
-                    <i class="fas fa-circle-info" aria-hidden="true"></i>
-                    Final look, edit and grade are always finished by hand in Blender, After Effects and
-                    DaVinci Resolve. AI is the accelerator — never the author.
-                </p>
-            </div>
-
-            <div class="ai-workflow" aria-label="How AI fits into my workflow">
-                <div class="ai-step">
-                    <span class="ai-step-num">01</span>
-                    <h4>Story &amp; boards</h4>
-                    <p>Script, shot list and look direction grounded in the client's actual story.</p>
-                </div>
-                <div class="ai-step">
-                    <span class="ai-step-num">02</span>
-                    <h4>AI exploration</h4>
-                    <p>Higgsfield and Artlist generate possibilities — angles, variants, moods, prevision.</p>
-                </div>
-                <div class="ai-step">
-                    <span class="ai-step-num">03</span>
-                    <h4>Craft &amp; finish</h4>
-                    <p>Modelling, compositing, edit and grade by hand in Blender, AE and Resolve.</p>
-                </div>
-                <div class="ai-step">
-                    <span class="ai-step-num">04</span>
-                    <h4>Delivery</h4>
-                    <p>Platform-ready masters, cutdowns and thumbnails — licensed and client-safe.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="section experience" id="experience">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Career Path</span>
-                <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2022 — 2025</span>
-                        <h3>Web Designer & VFX Artist</h3>
-                        <span class="timeline-company">Softofix, Creative Agency</span>
-                        <ul class="timeline-list">
-                            <li>Produced visual effects, 3D CGI and motion graphics for international clients over a 3-year engagement.</li>
-                            <li>Designed web interfaces in Adobe XD and Photoshop, delivering work across multiple projects and platforms.</li>
-                            <li>Worked from creative brief to final delivery, meeting client requirements and project deadlines.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2020 — Present</span>
-                        <h3>Graphic Designer</h3>
-                        <span class="timeline-company">Freelance, Independent</span>
-                        <ul class="timeline-list">
-                            <li>Delivered branding, visual identity, digital design and VFX projects for international clients over 6 years of freelance work.</li>
-                            <li>Handled the full workflow independently, from client communication and concept to final delivery.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2022 — 2025</span>
-                        <h3>Client Dealer</h3>
-                        <span class="timeline-company">Softofix, Creative Agency</span>
-                        <ul class="timeline-list">
-                            <li>Managed relationships with national and international clients throughout a 3-year period.</li>
-                            <li>Acted as the main point of contact between clients and the creative team, keeping projects on schedule and clients satisfied.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="section services" id="services">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">What I Offer</span>
-                <h2 class="section-title">My <span class="gradient-text">Services</span></h2>
-            </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <h3>Branding & Identity</h3>
-                    <p>Logo design, visual identity systems, brand guidelines and complete branding solutions for businesses of all sizes.</p>
-                    <ul class="service-list">
-                        <li><i class="fas fa-check"></i> Logo Design</li>
-                        <li><i class="fas fa-check"></i> Brand Guidelines</li>
-                        <li><i class="fas fa-check"></i> Business Cards</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-cube"></i>
-                    </div>
-                    <h3>3D CGI & VFX</h3>
-                    <p>Photorealistic 3D modeling, animation, visual effects, compositing and cinematic CGI for films and commercials.</p>
-                    <ul class="service-list">
-                        <li><i class="fas fa-check"></i> 3D Modeling & Animation</li>
-                        <li><i class="fas fa-check"></i> Visual Effects</li>
-                        <li><i class="fas fa-check"></i> Compositing</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-film"></i>
-                    </div>
-                    <h3>Motion Graphics</h3>
-                    <p>Engaging motion graphics, animated explainer videos, title sequences and dynamic content for digital platforms.</p>
-                    <ul class="service-list">
-                        <li><i class="fas fa-check"></i> Animated Videos</li>
-                        <li><i class="fas fa-check"></i> Title Sequences</li>
-                        <li><i class="fas fa-check"></i> Social Media Content</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <h3>UI/UX & Web Design</h3>
-                    <p>Modern, user-centric website designs, landing pages and UI interfaces that look great and convert visitors.</p>
-                    <ul class="service-list">
-                        <li><i class="fas fa-check"></i> Website Design</li>
-                        <li><i class="fas fa-check"></i> Landing Pages</li>
-                        <li><i class="fas fa-check"></i> UI Prototypes</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <h3>Video Editing</h3>
-                    <p>Professional video editing, color grading, sound design and post-production for commercials, vlogs and films.</p>
-                    <ul class="service-list">
-                        <li><i class="fas fa-check"></i> Cinematic Editing</li>
-                        <li><i class="fas fa-check"></i> Color Grading</li>
-                        <li><i class="fas fa-check"></i> Post Production</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-bullhorn"></i>
-                    </div>
-                    <h3>Digital Marketing Assets</h3>
-                    <p>Eye-catching social media posts, banners, ads and promotional graphics designed to boost your brand online.</p>
-                    <ul class="service-list">
-                        <li><i class="fas fa-check"></i> Social Media Graphics</li>
-                        <li><i class="fas fa-check"></i> Ad Creatives</li>
-                        <li><i class="fas fa-check"></i> YouTube Thumbnails</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="section testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Testimonials</span>
-                <h2 class="section-title">Client <span class="gradient-text">Feedback</span></h2>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-quote">"Anas delivered exceptional VFX work for our project. His attention to detail and creative vision exceeded our expectations. Highly professional and reliable."</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div>
-                            <h4>International Client</h4>
-                            <span>Softofix Agency Project</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-quote">"Outstanding branding and logo design. Anas understood our vision perfectly and brought it to life with creative flair. Great communication throughout."</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div>
-                            <h4>Business Client</h4>
-                            <span>Brand Identity Project</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-quote">"Amazing cinematic editing and color grading for my travel videos. The quality is top-notch and he always delivers on time. Highly recommended!"</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div>
-                            <h4>Content Creator</h4>
-                            <span>Video Editing Project</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section class="section education" id="education">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Education</span>
-                <h2 class="section-title">Academic <span class="gradient-text">Background</span></h2>
-            </div>
-            <div class="education-grid">
-                <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <span class="education-date">2022 — 2026</span>
-                    <h3>Bachelor's Degree</h3>
-                    <span class="education-school">University of AJK, Azad Kashmir, Pakistan</span>
-                </div>
-                <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-book-open"></i>
-                    </div>
-                    <span class="education-date">2019 — 2021</span>
-                    <h3>Pre-Engineering (2-Year Program)</h3>
-                    <span class="education-school">Model Science College</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Languages & Hobbies -->
-    <section class="section extras" id="extras">
-        <div class="container">
-            <div class="extras-grid">
-                <div class="extras-card">
-                    <h3><i class="fas fa-language"></i> Languages</h3>
-                    <div class="tag-list">
-                        <span class="tag">English <small>Fluent</small></span>
-                        <span class="tag">Urdu <small>Native</small></span>
-                        <span class="tag">Hindko <small>Native</small></span>
-                    </div>
-                </div>
-                <div class="extras-card">
-                    <h3><i class="fas fa-heart"></i> Hobbies</h3>
-                    <div class="tag-list">
-                        <span class="tag">Reading Books</span>
-                        <span class="tag">Designing</span>
-                        <span class="tag">Video Games</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CV Download Section -->
-    <section class="section cv-download" id="cv-download">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Download CV</span>
-                <h2 class="section-title">Get My <span class="gradient-text">Resume</span></h2>
-            </div>
-            <div class="cv-cards">
-                <div class="cv-card">
-                    <div class="cv-card-icon">
-                        <i class="fas fa-file-pdf"></i>
-                    </div>
-                    <h3>PDF Resume</h3>
-                    <p>Download my CV in PDF format — perfect for printing and sharing.</p>
-                    <a href="assets/resume.pdf" download="M. Anas CV.pdf" class="btn btn-primary">
-                        <span>Download PDF</span>
-                        <i class="fas fa-download"></i>
-                    </a>
-                </div>
-                <div class="cv-card">
-                    <div class="cv-card-icon">
-                        <i class="fas fa-file-code"></i>
-                    </div>
-                    <h3>HTML Resume</h3>
-                    <p>Download my CV in HTML format — view in any browser, fully editable.</p>
-                    <a href="assets/resume.html" download="M. Anas CV.html" class="btn btn-outline">
-                        <span>Download HTML</span>
-                        <i class="fas fa-download"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Get In Touch</span>
-                <h2 class="section-title">Let's Work <span class="gradient-text">Together</span></h2>
-            </div>
+            <a class="intro-post-link" href="#contact" aria-label="I am Muhammad Anas, a VFX artist open to freelance and full-time work. Contact me today.">
+                <img src="assets/intro-post-1000.webp" srcset="assets/intro-post-1000.webp 1000w, assets/intro-post.webp 2000w" sizes="(max-width: 1240px) 94vw, 1180px" width="2000" height="1122" alt="Muhammad Anas in a brown suit beside the words: I am Muhammad Anas and I am a VFX artist, seeking opportunity. Contact me today. VFX, visual effects, film and motion. Open to opportunities, freelance and full-time." loading="lazy" decoding="async">
+            </a>
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h3>Have a project in mind?</h3>
+                    <h2 class="home-title">Have a project in mind?</h2>
                     <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
                     <div class="contact-details">
                         <a href="mailto:visiospectra786@gmail.com" class="contact-item">
@@ -1248,6 +479,8 @@
                     </div>
                 </div>
                 <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="433bc392-239a-4c3d-bd81-01cb31ee3b65">
+                    <input type="hidden" name="subject" value="New Portfolio Inquiry">
                     <div class="form-group">
                         <input type="text" id="name" name="name" pattern=".*\S.*" title="Enter your name" autocomplete="name" maxlength="120" placeholder=" " required>
                         <label for="name">Your Name</label>
@@ -1259,8 +492,6 @@
                         <div class="input-line"></div>
                     </div>
                     <div class="form-group">
-                        <input type="hidden" name="access_key" value="433bc392-239a-4c3d-bd81-01cb31ee3b65">
-                    <input type="hidden" name="subject" value="New Portfolio Inquiry">
                     <input type="text" id="subject" name="subject_display" maxlength="180" placeholder=" ">
                         <label for="subject">Subject</label>
                         <div class="input-line"></div>
@@ -1280,6 +511,16 @@
             </div>
         </div>
     </section>
+
+    <dialog class="work-lightbox" id="workLightbox" aria-label="Client work viewer">
+        <div class="work-lightbox-inner">
+            <button type="button" class="work-lb-btn work-lb-close" data-lb="close" aria-label="Close"><i class="fas fa-times"></i></button>
+            <button type="button" class="work-lb-btn work-lb-prev" data-lb="prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+            <div class="work-lb-media" id="workLbMedia"></div>
+            <button type="button" class="work-lb-btn work-lb-next" data-lb="next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            <p class="work-lb-caption"><span aria-live="polite" id="workLbCaption"></span><span class="work-lb-tools" id="workLbTools"></span></p>
+        </div>
+    </dialog>
 
     </main>
     <!-- Footer -->
@@ -1314,6 +555,6 @@
             </div>
         </div>
     </dialog>
-    <script src="script.js?v=split-2" defer></script>
+    <script src="script.js?v=home-1" defer></script>
 </body>
 </html>

@@ -989,23 +989,10 @@ projectModal.addEventListener('cancel', e => {
 });
 
 // Open project detail when clicking portfolio card button
-document.querySelectorAll('.portfolio-card-btn').forEach(btn => {
+document.querySelectorAll('.project-open').forEach(btn => {
     btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const card = btn.closest('.portfolio-item');
-        const category = card.getAttribute('data-category');
-        if (category === '3d') {
-            openProjectDetail('3d-cgi');
-        } else if (category === 'youtube') {
-            openProjectDetail('madiotic');
-        }
-    });
-});
-
-// Open project detail when clicking portfolio image
-document.querySelectorAll('.portfolio-image').forEach(img => {
-    img.addEventListener('click', () => {
-        const card = img.closest('.portfolio-item');
+        const card = btn.closest('[data-category]');
         const category = card.getAttribute('data-category');
         if (category === '3d') {
             openProjectDetail('3d-cgi');
@@ -1034,12 +1021,6 @@ function openYtVideo(videoId, el) {
     if (el) el.classList.add('yt-video-active');
 }
 
-// Keyboard support for the project image buttons.
-document.querySelectorAll('.portfolio-image').forEach(image => {
-    image.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); image.click(); }
-    });
-});
 window.openYtVideo = openYtVideo;
 } // end landing page only
 
@@ -1082,23 +1063,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     }
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    // Tools marquee under the hero
-    var hero = $('.hero');
-    if (hero) {
-        var tools = [
-            ['fa-cube', 'Blender 3D'], ['fa-pen-nib', 'Photoshop'], ['fa-bezier-curve', 'Illustrator'],
-            ['fa-film', 'After Effects'], ['fa-video', 'Premiere Pro'], ['fa-layer-group', 'Figma'],
-            ['fa-palette', 'DaVinci Resolve'], ['fa-fire', 'EmberGen']
-        ];
-        var items = tools.map(function (t) { return '<span><i class="fas ' + t[0] + '"></i>' + t[1] + '</span>'; }).join('');
-        var strip = document.createElement('div');
-        strip.className = 'tool-marquee';
-        strip.setAttribute('aria-label', 'Tools I use');
-        strip.innerHTML = '<div class="tool-marquee-track">' + items + '<span style="display:contents" aria-hidden="true">' + items + '</span></div>';
-        hero.insertAdjacentElement('afterend', strip);
-    }
-
 })();
 /* ============================================================
    v3 interactions — ambient spotlight, appearance customizer,
@@ -1331,7 +1295,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
 // ===== Client Work: viewer, category routes, search and previews =====
 (function initClientWork() {
-    const section = document.getElementById('work');
+    const section = document.getElementById('work') || document.querySelector('.about-avatar');
     const dialog = document.getElementById('workLightbox');
     if (!section || !dialog) return;
 
@@ -1424,7 +1388,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
     // About: avatar stills and photos open in the same viewer
     const aboutGallery = document.querySelector('.about-avatar');
-    if (aboutGallery) aboutGallery.addEventListener('click', e => {
+    if (aboutGallery && aboutGallery !== section) aboutGallery.addEventListener('click', e => {
         const tile = e.target.closest('.work-tile');
         if (tile) open(tile);
     });
