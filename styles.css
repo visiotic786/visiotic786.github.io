@@ -5840,3 +5840,11 @@ html.work-lb-open { overflow: hidden; }
 /* Experience: the hover line sits in the page margin, never on the text */
 :root[data-theme] .timeline-content { overflow: visible; }
 .timeline-content::before { left: -13px; top: 24px; bottom: 24px; }
+
+/* Hero photo: the right fifth of the image is empty backdrop, so let it run past the
+   page edge and line the hair up with the right margin instead. */
+@media (min-width: 651px) {
+    .hero-portrait { width: 60%; right: -13%; }
+}
+/* Light photo is multiplied onto this background, so extend it under the overhang too. */
+:root[data-theme="light"] .hero-content { box-shadow: 200px 0 0 var(--bg-primary); }
