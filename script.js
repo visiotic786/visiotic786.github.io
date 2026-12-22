@@ -356,20 +356,11 @@ function showIntroError() {
 showIntroPoster();
 
 // Load the poster only as the reel nears the viewport, so it never competes with the hero photo.
-// AVIF (4:4:4, visually lossless) where supported; otherwise the original PNG, so quality never drops.
 (function lazyIntroPoster() {
-    const avifSrc = introVideo.dataset.posterAvif;
-    const fallbackSrc = introVideo.dataset.poster;
-    if (!fallbackSrc) return;
-    const probe = new Image();
-    const supportsAvif = new Promise(resolve => {
-        probe.onload = () => resolve(probe.width > 0);
-        probe.onerror = () => resolve(false);
-        probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAD5bWV0YQAAAAAAAAAvaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAFBpY3R1cmVIYW5kbGVyAAAAAA5waXRtAAAAAAABAAAAHmlsb2MAAAAARAAAAQABAAAAAQAAASEAAAAUAAAAKGlpbmYAAAAAAAEAAAAaaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAAGppcHJwAAAAS2lwY28AAAAUaXNwZQAAAAAAAAACAAAAAgAAABBwaXhpAAAAAAMICAgAAAAMYXYxQ4EADAAAAAATY29scm5jbHgAAgACAAIAAAAAF2lwbWEAAAAAAAAAAQABBAECgwQAAAAcbWRhdAoFGAA2wCAyCx/wAABYAAAAAK8w';
-    });
-    const setPoster = () => supportsAvif.then(ok => {
-        introVideo.poster = ok && avifSrc ? avifSrc : fallbackSrc;
-    });
+    const setPoster = () => {
+        const { poster, posterSmall } = introVideo.dataset;
+        introVideo.poster = introVideo.clientWidth * devicePixelRatio > 1000 ? poster : posterSmall;
+    };
     if (!('IntersectionObserver' in window)) { setPoster(); return; }
     const io = new IntersectionObserver(entries => {
         if (entries.some(e => e.isIntersecting)) { io.disconnect(); setPoster(); }

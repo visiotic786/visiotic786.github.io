@@ -113,7 +113,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=line-1">
+    <link rel="stylesheet" href="styles.css?v=reel-2">
     <!-- Fonts and icons load without blocking the first paint -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
@@ -268,21 +268,13 @@
         </div>
     </section>
 
-    <section class="intro-post" aria-label="Introduction">
-        <div class="container">
-            <a class="intro-post-link" href="#contact" aria-label="I am Muhammad Anas, a VFX artist open to freelance and full-time work. Contact me today.">
-                <img src="assets/intro-post-1000.webp" srcset="assets/intro-post-1000.webp 1000w, assets/intro-post.webp 2000w" sizes="(max-width: 1240px) 94vw, 1180px" width="2000" height="1122" alt="Muhammad Anas in a brown suit beside the words: I am Muhammad Anas and I am a VFX artist, seeking opportunity. Contact me today. VFX, visual effects, film and motion. Open to opportunities, freelance and full-time." loading="lazy" decoding="async">
-            </a>
-        </div>
-    </section>
-
     <section class="intro-video-section" id="intro-video" aria-labelledby="introTitle">
         <div class="container">
             <h2 class="section-title" id="introTitle">Intro Reel</h2>
             <p id="introSummary">A quick introduction to my work in visual effects, filmmaking and brand design.</p>
             <div class="intro-video-frame">
                 <video id="introVideo" controls playsinline preload="none" width="1920" height="1080"
-                       data-poster-avif="assets/reel-poster.avif" data-poster="assets/reel-poster.webp" aria-label="Muhammad Anas — Intro Reel" aria-describedby="introSummary">
+                       data-poster="assets/intro-post.webp" data-poster-small="assets/intro-post-1000.webp" aria-label="Muhammad Anas — Intro Reel" aria-describedby="introSummary">
                     <source src="assets/m-anas-intro-reel.mp4" type="video/mp4">
                     <a href="assets/m-anas-intro-reel.mp4">Open the intro reel</a>
                 </video>
@@ -295,6 +287,8 @@
                     </span>
                     <span class="intro-time">0:20</span>
                 </button>
+                <!-- Makes the "Contact me today" button in the thumbnail work -->
+                <div class="intro-poster-contact"><a href="#contact" aria-label="Contact me today"></a></div>
             </div>
             <p id="introError" role="status" hidden>Playback unavailable. <a href="assets/m-anas-intro-reel.mp4">Open the video directly</a></p>
             <figure class="intro-ai">
@@ -1314,6 +1308,6 @@
             </div>
         </div>
     </dialog>
-    <script src="script.js?v=split-2" defer></script>
+    <script src="script.js?v=reel-2" defer></script>
 </body>
 </html>
