@@ -5853,3 +5853,8 @@ html.work-lb-open { overflow: hidden; }
     .story-chapter { grid-template-columns: minmax(0, 1fr); }
     .story-year { position: static; padding: 0; }
 }
+
+/* ===== Campaign stills: one row height, each picture keeps its own shape ===== */
+.work-format .work-rail--stills { grid-auto-columns: max-content; }
+.work-rail--stills .work-visual { width: auto; max-width: none; height: clamp(360px, 32vw, 430px); aspect-ratio: auto; scroll-snap-align: start; }
+.work-rail--stills .work-visual img { width: auto; height: 100%; }
