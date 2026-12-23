@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' blob: data: https:; media-src 'self' blob: https://raw.githubusercontent.com; connect-src 'self' blob: https://api.github.com https://raw.githubusercontent.com; frame-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#141418"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Portfolio Dashboard</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside id="side">
+  <h1>Dashboard</h1>
+  <nav id="nav" aria-label="Dashboard"></nav>
+</aside>
+<div id="shell">
+  <header id="top">
+    <p id="status" role="status"></p>
+    <div class="row">
+      <button id="undo" type="button"><i class="fas fa-rotate-left" aria-hidden="true"></i>Undo</button>
+      <button id="redo" type="button"><i class="fas fa-rotate-right" aria-hidden="true"></i>Redo</button>
+      <a id="open" class="btn" target="_blank" rel="noopener"><i class="fas fa-eye" aria-hidden="true"></i>Preview</a>
+      <button id="publish" class="main" type="button">Publish</button>
+    </div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
