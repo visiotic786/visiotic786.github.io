@@ -68,7 +68,7 @@ if (rows) {
         tile.dataset.workTools = category.name;
         tile.dataset.keywords = d.s;
         tile.style.setProperty('--art-bg', d.bg);
-        tile.innerHTML = '<img loading="lazy" decoding="async" alt="" src="'+esc(d.f)+'"><span>'+esc(d.t)+'</span>';
+        tile.innerHTML = '<img loading="lazy" decoding="async" alt="'+esc(d.t)+'" src="'+esc(d.f)+'"><span>'+esc(d.t)+'</span>';
         track.append(tile);
       }
     }
@@ -94,7 +94,7 @@ show.innerHTML=CATS.filter(c=>!rows || c.id==="madiotech").map(c=>{
     const st=c.items;
     body='<div class="build"><div><div class="bstage" id="bstage">'+st.map((d,i)=>'<img src="'+d.f+'" alt="'+esc(d.t)+'" data-l="'+i+'" loading="lazy">').join('')+'<button class="open" id="bopen" type="button">View full size</button></div>'
       +'<div class="bcontrol"><label for="brange">Drag to build</label><input type="range" id="brange" min="0" max="3" step="0.01" value="0"></div></div>'
-      +'<div class="steps">'+st.map((d,i)=>'<button class="step" type="button" data-s="'+i+'"><img src="'+d.f+'" alt="" loading="lazy"><div><span>'+esc(d.s)+'</span><b>'+esc(d.t.split(': ')[1])+'</b></div></button>').join('')+'</div></div>';
+      +'<div class="steps">'+st.map((d,i)=>'<button class="step" type="button" data-s="'+i+'"><img src="'+d.f+'" alt="'+esc(d.t)+'" loading="lazy"><div><span>'+esc(d.s)+'</span><b>'+esc(d.t.split(': ')[1])+'</b></div></button>').join('')+'</div></div>';
   }else{
     body='<div class="mason'+(c.cols===2||c.items.length<=2?' two':'')+'">'+c.items.map(cardHTML).join('')+'</div>';
   }
@@ -190,11 +190,11 @@ function render(i){
     el.innerHTML=blobsHTML+'<p class="kick">Muhammad Anas &middot; Muzaffarabad, Pakistan</p><h2 class="kin" role="presentation">'+words('Graphic Design Showreel',.15)+'</h2><p class="sub">Lettering <b>/</b> Logos <b>/</b> Neon <b>/</b> Branding <b>/</b> Print <b>/</b> Web</p>';
   }else if(s.type==='title'){
     const c=CATS[s.ci];
-    el.innerHTML=blobsHTML+'<p class="kick">Chapter '+(s.ci+1)+' of '+CATS.length+'</p><h2 class="big">'+words(c.name,.1)+'</h2><p class="count">'+pad(c.items.length)+' works</p><div class="tthumbs">'+c.items.map((d,k)=>'<img style="--i:'+k+'" src="'+d.f+'" alt="">').join('')+'</div>';
+    el.innerHTML=blobsHTML+'<p class="kick">Chapter '+(s.ci+1)+' of '+CATS.length+'</p><h2 class="big">'+words(c.name,.1)+'</h2><p class="count">'+pad(c.items.length)+' works</p><div class="tthumbs">'+c.items.map((d,k)=>'<img style="--i:'+k+'" src="'+d.f+'" alt="'+esc(d.t)+'">').join('')+'</div>';
   }else if(s.type==='img'){
     const d=s.d,c=CATS[s.ci];
     el.style.setProperty('--bg',d.bg);el.style.setProperty('--cc',lum(d.bg)>.55?'#15101f':'#ffffff');
-    el.innerHTML='<div class="pic"><img class="'+(i%2?'k1':'k2')+'" src="'+d.f+'" alt=""></div><div class="cap"><div><small>'+esc(c.name)+(d.s&&c.id==='madiotech'?' &middot; '+esc(d.s):'')+'</small><strong>'+esc(d.t)+'</strong></div><span>'+pad(IDX[d.k]+1)+' / '+pad(DATA.length)+'</span></div>';
+    el.innerHTML='<div class="pic"><img class="'+(i%2?'k1':'k2')+'" src="'+d.f+'" alt="'+esc(d.t)+'"></div><div class="cap"><div><small>'+esc(c.name)+(d.s&&c.id==='madiotech'?' &middot; '+esc(d.s):'')+'</small><strong>'+esc(d.t)+'</strong></div><span>'+pad(IDX[d.k]+1)+' / '+pad(DATA.length)+'</span></div>';
   }else{
     el.innerHTML=blobsHTML+'<p class="kick">Thanks for watching</p><h2 class="big">'+words("Let's work together",.1)+'</h2><p class="contact-lines">visiospectra786@gmail.com<br><b>WhatsApp</b> +92 317 5251823</p>';
   }
