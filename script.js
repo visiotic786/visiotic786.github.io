@@ -338,6 +338,7 @@ window.addEventListener('resize', updateActiveLink);
 updateActiveLink();
 
 // Leave native controls available without JavaScript and throughout playback.
+if (document.getElementById('introVideo')) {
 const introVideo = document.getElementById('introVideo');
 const introPlayBtn = document.getElementById('introPlayBtn');
 const introError = document.getElementById('introError');
@@ -386,6 +387,7 @@ introVideo.addEventListener('ended', () => {
     showIntroPoster();
     if (focused) introPlayBtn.focus({preventScroll:true});
 });
+}
 
 // ===== Video Modal =====
 const videoModal = document.getElementById('videoModal');

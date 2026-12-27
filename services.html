@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Muhammad Anas</title>
+    <meta name="author" content="Muhammad Anas">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="canonical" href="https://visiotic786.github.io/services.html">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://visiotic786.github.io/services.html">
+    <meta property="og:title" content="Services — Muhammad Anas">
+    <meta property="og:description" content="Services from Muhammad Anas: VFX, 3D CGI in Blender, AI ads, video editing, motion graphics and brand design for clients in the UK, US and Pakistan.">
+    <meta property="og:image" content="https://visiotic786.github.io/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Muhammad Anas — VFX Artist, 3D CGI and AI Filmmaker">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Muhammad Anas Portfolio">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://visiotic786.github.io/services.html">
+    <meta name="twitter:title" content="Services — Muhammad Anas">
+    <meta name="twitter:description" content="Services from Muhammad Anas: VFX, 3D CGI in Blender, AI ads, video editing, motion graphics and brand design for clients in the UK, US and Pakistan.">
+    <meta name="twitter:image" content="https://visiotic786.github.io/assets/og-image.jpg">
+    <script>
+        /* Apply the saved theme before first paint so there is no flash of the wrong theme. */
+        (function () {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                if (saved !== 'light' && saved !== 'dark') {
+                    saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <!-- JSON-LD Schema Markup -->
+    <meta name="description" content="Services from Muhammad Anas: VFX, 3D CGI in Blender, AI ads, video editing, motion graphics and brand design for clients in the UK, US and Pakistan.">
+    <!-- Open third-party connections before anything else is requested -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=pages-1">
+    <!-- Fonts and icons load without blocking the first paint -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    </noscript>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebPage","@id":"https://visiotic786.github.io/services.html#page","url":"https://visiotic786.github.io/services.html","name":"Services — Muhammad Anas","description":"Services from Muhammad Anas: VFX, 3D CGI in Blender, AI ads, video editing, motion graphics and brand design for clients in the UK, US and Pakistan.","isPartOf":{"@id":"https://visiotic786.github.io/#website"},"about":{"@id":"https://visiotic786.github.io/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://visiotic786.github.io/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://visiotic786.github.io/services.html"}]}}
+    </script>
+</head>
+<body class="page-sub page-services">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Ambient background layers -->
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="ambient-orb ambient-orb--1"></span>
+        <span class="ambient-orb ambient-orb--2"></span>
+        <span class="ambient-orb ambient-orb--3"></span>
+        <span class="ambient-grid"></span>
+        <span class="ambient-noise"></span>
+        <span class="ambient-spotlight"></span>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="index.html#hero" class="nav-logo" aria-label="Muhammad Anas — back to top">
+                <!-- Logo icon — easily changeable. Swap the <i> class for any Font Awesome icon you want. -->
+                <span class="nav-logo-mark" aria-hidden="true" data-logo-icon="film">
+                    <i class="fas fa-film active-icon"></i>
+                </span>
+                <span class="nav-logo-copy">
+                    <strong>Muhammad Anas</strong>
+                    <small>VFX · CGI · AI</small>
+                </span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="work.html" class="nav-link">Work</a></li>
+                <li><a href="index.html#portfolio" class="nav-link">Projects</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="blender.html" class="nav-link">Blender</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+                <li><a href="ai.html" class="nav-link nav-link--ai">AI Lab<span class="nav-pulse" aria-hidden="true"></span></a></li>
+                <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+                <li><a href="services.html" aria-current="page" class="nav-link">Services</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+                    <i class="fas fa-sun" data-icon="light" aria-hidden="true"></i>
+                    <i class="fas fa-moon" data-icon="dark" aria-hidden="true"></i>
+                </button>
+                <button class="theme-toggle theme-palette" id="themePalette" aria-controls="palettePopup" aria-expanded="false" type="button" aria-label="Customize appearance" title="Customize colors & icons">
+                    <i class="fas fa-palette" aria-hidden="true"></i>
+                </button>
+                <div class="palette-popup" id="palettePopup" role="group" aria-label="Appearance customizer">
+                    <div class="palette-section">
+                        <span class="palette-section-title">Accent Color</span>
+                        <button type="button" class="palette-item" data-theme-color="purple" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#7c3aed,#a855f7,#6366f1)"></span>
+                            <span class="palette-name">Purple</span>
+                        </button>
+                        <button type="button" class="palette-item" data-theme-color="blue" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#2563eb,#3b82f6,#0ea5e9)"></span>
+                            <span class="palette-name">Blue</span>
+                        </button>
+                        <button type="button" class="palette-item" data-theme-color="emerald" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#10b981,#34d399,#059669)"></span>
+                            <span class="palette-name">Emerald</span>
+                        </button>
+                        <button type="button" class="palette-item" data-theme-color="amber" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#d97706,#f59e0b,#fbbf24)"></span>
+                            <span class="palette-name">Amber</span>
+                        </button>
+                        <button type="button" class="palette-item" data-theme-color="rose" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#f43f5e,#fb7185,#ec4899)"></span>
+                            <span class="palette-name">Rose</span>
+                        </button>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="nav-cta">
+                    <span>Hire Me</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+    <section class="section services" id="services">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Services</span></nav>
+            <div class="section-header">
+                <span class="section-tag">What I Offer</span>
+                <h1 class="section-title">My <span class="gradient-text">Services</span></h1>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Branding & Identity</h3>
+                    <p>Logo design, visual identity systems, brand guidelines and complete branding solutions for businesses of all sizes.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Logo Design</li>
+                        <li><i class="fas fa-check"></i> Brand Guidelines</li>
+                        <li><i class="fas fa-check"></i> Business Cards</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>3D CGI & VFX</h3>
+                    <p>Photorealistic 3D modeling, animation, visual effects, compositing and cinematic CGI for films and commercials.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> 3D Modeling & Animation</li>
+                        <li><i class="fas fa-check"></i> Visual Effects</li>
+                        <li><i class="fas fa-check"></i> Compositing</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Motion Graphics</h3>
+                    <p>Engaging motion graphics, animated explainer videos, title sequences and dynamic content for digital platforms.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Animated Videos</li>
+                        <li><i class="fas fa-check"></i> Title Sequences</li>
+                        <li><i class="fas fa-check"></i> Social Media Content</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>UI/UX & Web Design</h3>
+                    <p>Modern, user-centric website designs, landing pages and UI interfaces that look great and convert visitors.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Website Design</li>
+                        <li><i class="fas fa-check"></i> Landing Pages</li>
+                        <li><i class="fas fa-check"></i> UI Prototypes</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Editing</h3>
+                    <p>Professional video editing, color grading, sound design and post-production for commercials, vlogs and films.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Cinematic Editing</li>
+                        <li><i class="fas fa-check"></i> Color Grading</li>
+                        <li><i class="fas fa-check"></i> Post Production</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Digital Marketing Assets</h3>
+                    <p>Eye-catching social media posts, banners, ads and promotional graphics designed to boost your brand online.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Social Media Graphics</li>
+                        <li><i class="fas fa-check"></i> Ad Creatives</li>
+                        <li><i class="fas fa-check"></i> YouTube Thumbnails</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section subpage-cta" aria-label="Get in touch">
+        <div class="container">
+            <p>Have a project in mind? I’d love to hear about it.</p>
+            <div class="subpage-cta-actions"><a href="index.html#contact" class="btn btn-primary"><span>Get in touch</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="work.html" class="btn btn-outline"><span>See my work</span></a></div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <a href="index.html" class="footer-logo">Muhammad Anas<span class="accent">.</span></a>
+                <p>&copy; <span id="copyrightYear">2026</span> Muhammad Anas. All rights reserved.</p>
+                <a class="footer-tagline" href="index.html">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <dialog class="video-modal" id="videoModal" aria-label="Video player">
+        <div class="video-modal-content">
+            <button class="video-modal-close" id="videoModalClose" autofocus aria-label="Close video">
+                <i class="fas fa-times"></i>
+            </button>
+            <iframe id="videoFrame" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </dialog>
+
+    <!-- Project Detail Modal -->
+    <dialog class="project-modal" id="projectModal" aria-labelledby="projectModalTitle">
+        <div class="project-modal-content" id="projectModalContent" tabindex="-1">
+            <button class="project-modal-close" id="projectModalClose" autofocus aria-label="Close project details">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="project-detail" id="projectDetailContent">
+                <!-- Content injected via JavaScript -->
+            </div>
+        </div>
+    </dialog>
+    <script src="script.js?v=pages-1" defer></script>
+</body>
+</html>
