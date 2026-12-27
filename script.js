@@ -610,14 +610,14 @@ const projectDetails = {
         channelAvatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s240-c-k-c0x00ffffff-no-rj',
         channelName: 'Madiotic',
         channelSubs: '3.37K Subscribers',
-        channelDesc: 'Hamad Zaheer’s channel of cinematic travel vlogs, adventure documentaries & highlight reels from Azad Kashmir, Pakistan & around the world. I worked on its videos as part of his team.',
+        channelDesc: 'Hamad Zaheer’s channel of cinematic travel vlogs, adventure documentaries & highlight reels from Azad Kashmir, Pakistan & around the world. I worked in Team Madiotic as a VFX artist and video editor on its videos.',
         channelUrl: 'https://www.youtube.com/channel/UCmCXdyQ-zh-mJEQcpq3d4Xg?sub_confirmation=1',
         sections: [
             {
                 icon: 'fas fa-youtube',
                 heading: 'Channel Overview',
                 content: `
-                    <p><strong>Madiotic</strong> is Hamad Zaheer’s YouTube channel of cinematic travel vlogs, adventure documentaries and highlight reels from Azad Kashmir, Pakistan and around the world. It is not my channel; I worked on its videos as part of his team.</p>
+                    <p><strong>Madiotic</strong> is Hamad Zaheer’s YouTube channel of cinematic travel vlogs, adventure documentaries and highlight reels from Azad Kashmir, Pakistan and around the world. It is not my channel; I worked in Team Madiotic as a VFX artist and video editor on its videos.</p>
                     <p>From drone shots of Leepa Valley to paragliding adventures in Muzaffarabad — each video showcases professional-level editing, color grading, sound design, and storytelling using <strong>Premiere Pro, DaVinci Resolve, After Effects, and Blender 3D</strong>.</p>
                     <div class="project-detail-stats">
                         <div class="project-detail-stat">
