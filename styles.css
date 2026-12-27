@@ -5975,3 +5975,4 @@ html.work-lb-open { overflow: hidden; }
 .page-intro a { color: var(--accent-light, #a855f7); }
 @media (max-width: 860px) { .jug-grid { grid-template-columns: 1fr; } }
 .more-pages-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.jug-facts dd a, .portfolio-card-desc a { color: var(--accent-light, #a855f7); }
