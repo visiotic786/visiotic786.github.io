@@ -5441,6 +5441,17 @@ main { counter-reset: chapter; }
         filter: brightness(1.15);
     }
     :root[data-theme="light"] .hero-content .hero-portrait img { filter: none; }
+    /* The hero photos have extra background added on the right, which shows a hard
+       edge beside the shoulder when the whole photo is visible. On phones, show the
+       photo a little larger and keep that right-hand strip outside the frame. */
+    :root[data-theme] .hero-content .hero-portrait { aspect-ratio: 1 / 1.12; }
+    :root[data-theme] .hero-content .hero-portrait img {
+        width: 145%;
+        max-width: none;
+        height: auto;
+        aspect-ratio: auto;
+        margin-left: -9%;
+    }
     :root[data-theme] .hero-badge { margin-bottom: 16px; font-size: .62rem; }
     .hero-title { font-size: clamp(3rem,15.3vw,5.8rem); margin-bottom: 18px; }
     .hero-subtitle { font-size: 1.05rem; margin-bottom: 8px; }
