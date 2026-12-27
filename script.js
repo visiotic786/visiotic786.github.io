@@ -437,14 +437,14 @@ const projectDetails = {
     '3d-cgi': {
         videoId: 'zpDXjtl4hls',
         category: '3D & VFX',
-        title: "Kashmir's First Fantasy Film — VFX & CGI Glimpses",
-        subtitle: 'A comprehensive 5-year journey through professional 3D animation, visual effects, and cinematic production',
+        title: "Jugaarhi: The Adventure Continues — VFX & CGI Glimpses",
+        subtitle: 'My work as a VFX artist, CGI artist, colour grader and editor on Hamad Zaheer’s fantasy feature film',
         sections: [
             {
                 icon: 'fas fa-film',
                 heading: 'Project Overview',
                 content: `
-                    <p>This project represents <strong>5 years of dedicated work</strong> in the field of 3D CGI (Computer-Generated Imagery) and visual effects production. What began as a personal learning journey in 2020 evolved into a comprehensive showcase of professional-level 3D animation, compositing, color grading, and cinematic storytelling.</p>
+                    <p>This project represents <strong>5 years of dedicated work</strong> in the field of 3D CGI (Computer-Generated Imagery) and visual effects production. It is my work on Hamad Zaheer’s fantasy feature film <em>Jugaarhi: The Adventure Continues</em>, where I made the CGI in Blender, the VFX in After Effects, and worked on colour grading and editing. <a href="jugaarhi.html">Read more about my work on Jugaarhi</a>.</p>
                     <p>The project was developed and refined over half a decade, with each year adding new techniques, higher complexity, and more polished results. It serves as a complete portfolio piece demonstrating end-to-end production pipeline mastery — from initial concept and 3D modeling to final color grading and delivery.</p>
                     <div class="project-detail-stats">
                         <div class="project-detail-stat">
@@ -466,7 +466,7 @@ const projectDetails = {
                 icon: 'fas fa-cube',
                 heading: 'Blender 3D — Modeling, Texturing, Lighting & Rendering',
                 content: `
-                    <p><strong>Blender 3D</strong> served as the foundation of the entire production. As a free and open-source 3D creation suite, Blender provided all the tools necessary to bring imagination to life in three-dimensional space.</p>
+                    <p>I used <strong>Blender 3D</strong> for the film’s CGI. As a free and open-source 3D creation suite, Blender provided all the tools necessary to bring imagination to life in three-dimensional space.</p>
                     <p>The modeling phase involved creating detailed 3D assets from scratch using polygonal modeling techniques. Every object, character, and environment was built vertex by vertex, edge by edge. The process included:</p>
                     <ul>
                         <li><strong>Hard-surface modeling</strong> — Creating precise mechanical objects, architectural elements, and product visualizations with clean topology and proper edge flow</li>

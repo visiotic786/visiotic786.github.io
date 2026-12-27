@@ -5959,3 +5959,19 @@ html.work-lb-open { overflow: hidden; }
 .avatar-feature p { color: var(--text-secondary); line-height: 1.7; font-size: 1.02rem; }
 @media (max-width: 1024px) { .step-list { grid-template-columns: repeat(3, 1fr); } .info-grid--4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .info-grid--3, .info-grid--4, .split-cols, .avatar-feature, .step-list { grid-template-columns: 1fr; } .time-line li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ===== Jugaarhi page ===== */
+.jug-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
+.jug-film { position: relative; display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); }
+.jug-film img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; transition: transform .4s ease; }
+.jug-film:hover img { transform: scale(1.03); }
+.jug-film-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 18px 14px; background: linear-gradient(transparent, rgba(0,0,0,.82)); color: #fff; font-weight: 600; font-size: .95rem; }
+.jug-film-cap i { margin-right: 6px; }
+.jug-facts { margin: 0; display: grid; gap: 0; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-card); overflow: hidden; }
+.jug-facts > div { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.jug-facts > div:last-child { border-bottom: 0; }
+.jug-facts dt { color: var(--text-secondary); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.jug-facts dd { margin: 0; color: var(--text-primary); line-height: 1.5; }
+.page-intro a { color: var(--accent-light, #a855f7); }
+@media (max-width: 860px) { .jug-grid { grid-template-columns: 1fr; } }
+.more-pages-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
