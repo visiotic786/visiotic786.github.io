@@ -608,14 +608,14 @@ const projectDetails = {
         channelAvatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mSYwn7SoRGrjr2NAUoVu17xOhA4g_9XmU1xywDzG5fbm0=s240-c-k-c0x00ffffff-no-rj',
         channelName: 'Madiotic',
         channelSubs: '3.37K Subscribers',
-        channelDesc: 'Cinematic travel vlogs, adventure documentaries & highlight reels from Azad Kashmir, Pakistan & around the world. Every video filmed, edited & produced entirely by me.',
+        channelDesc: 'Hamad Zaheer’s channel of cinematic travel vlogs, adventure documentaries & highlight reels from Azad Kashmir, Pakistan & around the world. I worked on its videos as part of his team.',
         channelUrl: 'https://www.youtube.com/channel/UCmCXdyQ-zh-mJEQcpq3d4Xg?sub_confirmation=1',
         sections: [
             {
                 icon: 'fas fa-youtube',
                 heading: 'Channel Overview',
                 content: `
-                    <p><strong>Madiotic</strong> is my personal YouTube channel where I create cinematic travel vlogs, adventure documentaries, and highlight reels from Azad Kashmir, Pakistan, and around the world. Every video is <strong>filmed, edited, color graded, and produced</strong> entirely by me.</p>
+                    <p><strong>Madiotic</strong> is Hamad Zaheer’s YouTube channel of cinematic travel vlogs, adventure documentaries and highlight reels from Azad Kashmir, Pakistan and around the world. It is not my channel; I worked on its videos as part of his team.</p>
                     <p>From drone shots of Leepa Valley to paragliding adventures in Muzaffarabad — each video showcases professional-level editing, color grading, sound design, and storytelling using <strong>Premiere Pro, DaVinci Resolve, After Effects, and Blender 3D</strong>.</p>
                     <div class="project-detail-stats">
                         <div class="project-detail-stat">
@@ -753,7 +753,7 @@ const projectDetails = {
                 icon: 'fas fa-tools',
                 heading: 'Software Used & My Role',
                 content: `
-                    <p>Every video on the <strong>Madiotic</strong> channel is created entirely by me — from filming and editing to thumbnails and branding. Here's exactly which software I used and how:</p>
+                    <p>Here's the software I used while working on <strong>Madiotic</strong> videos, and how:</p>
 
                     <h3 style="margin:20px 0 10px; font-size:1rem;"><i class="fas fa-video" style="color:var(--accent-light); margin-right:6px;"></i> Video Editing — Premiere Pro</h3>
                     <p>These videos were edited in <strong>Adobe Premiere Pro</strong>. This includes:</p>
