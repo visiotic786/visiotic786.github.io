@@ -58,6 +58,18 @@ section{break-inside:avoid-page}
 .ref h3{grid-column:1/-1;font-size:13px;font-weight:600}
 .ref div{display:flex;gap:8px;align-items:flex-start;color:var(--muted);overflow-wrap:anywhere}
 .ref .i{color:var(--red);font-size:13px;margin-top:3px}
+/* A4 print and PDF: always the light sheet, full width */
+@page{size:A4;margin:38px 0 26px}
+@page:first{margin-top:0}
+@media print{
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--ground:#fff;--sheet:#fff;--soft:#f6f7fa;--ink:#141a2c;--muted:#4f5870;--line:#e3e6ee;--red:#c81e2f;--red-soft:#fdeaec;--navy:#0e1527;--navy-2:#1a2340;--track:#e6e9f0;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{padding:0;background:#fff;font-size:12.4px;line-height:1.55}
+.sheet{max-width:none;border-radius:0;box-shadow:none;overflow:visible}
+.body{padding:24px 40px 0;gap:20px}
+section{break-inside:auto}
+.job,.skills,.sw-row,.chips{break-inside:avoid}
+}
 @media (max-width:640px){.banner{padding:28px 20px 22px}.body{padding:22px 20px 28px}.banner h1{font-size:30px}.skills,.sw,.ref{grid-template-columns:minmax(0,1fr)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
