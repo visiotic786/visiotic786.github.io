@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found — Muhammad Anas</title>
+    <meta name="author" content="Muhammad Anas">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script>
+        /* Apply the saved theme before first paint so there is no flash of the wrong theme. */
+        (function () {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                if (saved !== 'light' && saved !== 'dark') {
+                    saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <!-- Open third-party connections before anything else is requested -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="/styles.css?v=pf-2">
+    <!-- Fonts and icons load without blocking the first paint -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    </noscript>
+</head>
+<body class="page-sub page-404">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Ambient background layers -->
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="ambient-orb ambient-orb--1"></span>
+        <span class="ambient-orb ambient-orb--2"></span>
+        <span class="ambient-orb ambient-orb--3"></span>
+        <span class="ambient-grid"></span>
+        <span class="ambient-noise"></span>
+        <span class="ambient-spotlight"></span>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="/#hero" class="nav-logo" aria-label="Muhammad Anas — back to top">
+                <!-- Logo icon — easily changeable. Swap the <i> class for any Font Awesome icon you want. -->
+                <span class="nav-logo-mark" aria-hidden="true" data-logo-icon="film">
+                    <i class="fas fa-film active-icon"></i>
+                </span>
+                <span class="nav-logo-copy">
+                    <strong>Muhammad Anas</strong>
+                    <small>VFX · CGI · AI</small>
+                </span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/work.html" class="nav-link">Work</a></li>
+                <li><a href="/jugaarhi.html" class="nav-link">Jugaarhi</a></li>
+                <li><a href="/services.html" class="nav-link">Services</a></li>
+                <li><a href="/ai.html" class="nav-link">AI Lab</a></li>
+                <li><a href="/blender.html" class="nav-link">Blender</a></li>
+                <li><a href="/blog.html" class="nav-link">My story</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+                    <i class="fas fa-sun" data-icon="light" aria-hidden="true"></i>
+                    <i class="fas fa-moon" data-icon="dark" aria-hidden="true"></i>
+                </button>
+                <button class="theme-toggle theme-palette" id="themePalette" aria-controls="palettePopup" aria-expanded="false" type="button" aria-label="Customize appearance" title="Customize colors & icons">
+                    <i class="fas fa-palette" aria-hidden="true"></i>
+                </button>
+                <div class="palette-popup" id="palettePopup" role="group" aria-label="Appearance customizer">
+                    <div class="palette-section">
+                        <span class="palette-section-title">Accent Color</span>
+                        <button type="button" class="palette-item" data-theme-color="purple" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#7c3aed,#a855f7,#6366f1)"></span>
+                            <span class="palette-name">Purple</span>
+                        </button>
+                        <button type="button" class="palette-item" data-theme-color="blue" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#2563eb,#3b82f6,#0ea5e9)"></span>
+                            <span class="palette-name">Blue</span>
+                        </button>
+                        <button type="button" class="palette-item" data-theme-color="emerald" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#10b981,#34d399,#059669)"></span>
+                            <span class="palette-name">Emerald</span>
+                        </button>
+                        <button type="button" class="palette-item" data-theme-color="amber" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#d97706,#f59e0b,#fbbf24)"></span>
+                            <span class="palette-name">Amber</span>
+                        </button>
+                        <button type="button" class="palette-item" data-theme-color="rose" aria-pressed="false">
+                            <span class="palette-swatch" style="background: linear-gradient(135deg,#f43f5e,#fb7185,#ec4899)"></span>
+                            <span class="palette-name">Rose</span>
+                        </button>
+                    </div>
+                </div>
+                <a href="/#contact" class="nav-cta">
+                    <span>Hire Me</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+    <section class="section not-found" aria-labelledby="nfTitle">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">404</span>
+                <h1 class="section-title" id="nfTitle">This page <span class="gradient-text">isn’t here</span></h1>
+                <p class="page-intro">The link may be old or mistyped. My work and contact details are one click away.</p>
+                <div class="subpage-cta-actions"><a href="/" class="btn btn-primary"><span>Go to the home page</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/work.html" class="btn btn-outline"><span>See my work</span></a></div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <nav class="footer-links" aria-label="All pages">
+                <a href="/">Home</a>
+                <a href="/work.html">Work</a>
+                <a href="/jugaarhi.html">Jugaarhi</a>
+                <a href="/services.html">Services</a>
+                <a href="/ai.html">AI Lab</a>
+                <a href="/blender.html">Blender</a>
+                <a href="/blog.html">My story</a>
+                <a href="/assets/resume.pdf">CV (PDF)</a>
+            </nav>
+            <div class="footer-content">
+                <a href="/" class="footer-logo">Muhammad Anas<span class="accent">.</span></a>
+                <p>&copy; <span id="copyrightYear">2026</span> Muhammad Anas. All rights reserved.</p>
+                <a class="footer-tagline" href="/">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <dialog class="video-modal" id="videoModal" aria-label="Video player">
+        <div class="video-modal-content">
+            <button class="video-modal-close" id="videoModalClose" autofocus aria-label="Close video">
+                <i class="fas fa-times"></i>
+            </button>
+            <iframe id="videoFrame" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </dialog>
+
+    <!-- Project Detail Modal -->
+    <dialog class="project-modal" id="projectModal" aria-labelledby="projectModalTitle">
+        <div class="project-modal-content" id="projectModalContent" tabindex="-1">
+            <button class="project-modal-close" id="projectModalClose" autofocus aria-label="Close project details">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="project-detail" id="projectDetailContent">
+                <!-- Content injected via JavaScript -->
+            </div>
+        </div>
+    </dialog>
+    <script src="/script.js?v=pf-1" defer></script>
+</body>
+</html>

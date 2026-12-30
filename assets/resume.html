@@ -58,6 +58,18 @@ section{break-inside:avoid-page}
 .ref h3{grid-column:1/-1;font-size:13px;font-weight:600}
 .ref div{display:flex;gap:8px;align-items:flex-start;color:var(--muted);overflow-wrap:anywhere}
 .ref .i{color:var(--red);font-size:13px;margin-top:3px}
+/* A4 print and PDF: always the light sheet, full width */
+@page{size:A4;margin:38px 0 26px}
+@page:first{margin-top:0}
+@media print{
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--ground:#fff;--sheet:#fff;--soft:#f6f7fa;--ink:#141a2c;--muted:#4f5870;--line:#e3e6ee;--red:#c81e2f;--red-soft:#fdeaec;--navy:#0e1527;--navy-2:#1a2340;--track:#e6e9f0;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{padding:0;background:#fff;font-size:12.4px;line-height:1.55}
+.sheet{max-width:none;border-radius:0;box-shadow:none;overflow:visible}
+.body{padding:24px 40px 0;gap:20px}
+section{break-inside:auto}
+.job,.skills,.sw-row,.chips{break-inside:avoid}
+}
 @media (max-width:640px){.banner{padding:28px 20px 22px}.body{padding:22px 20px 28px}.banner h1{font-size:30px}.skills,.sw,.ref{grid-template-columns:minmax(0,1fr)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -100,7 +112,7 @@ section{break-inside:avoid-page}
 <div class="body">
 
 <section><h2 class="sec-h"><svg class="i" aria-hidden="true"><use href="#user"/></svg>Professional Summary</h2>
-<p class="summary">VFX Artist and 3D CGI specialist with 6+ years of professional experience, including 3 years at the Softofix creative agency and freelance work for international clients since 2020. Currently Senior Video Editor and Graphic Designer at Supra BPO. Experienced in 3D modeling, visual effects, compositing, motion graphics, filmmaking and branding, with expert-level skills in Blender, Adobe Photoshop and Adobe Illustrator. Seeking VFX, 3D CGI and film production roles where I can turn creative briefs into polished visual stories.</p></section>
+<p class="summary">VFX Artist and 3D CGI specialist with 6+ years of professional experience, including 3 years at the Softofix creative agency and freelance work for international clients since 2020. VFX artist on <i>Jugaarhi: The Adventure Continues</i>, Kashmir’s first fantasy feature film. Currently Senior Video Editor and Graphic Designer at Supra BPO. Experienced in 3D modeling, visual effects, compositing, motion graphics, filmmaking and branding, with expert-level skills in Blender, Adobe Photoshop and Adobe Illustrator. Seeking VFX, 3D CGI and film production roles where I can turn creative briefs into polished visual stories.</p></section>
 
 <section><h2 class="sec-h"><svg class="i" aria-hidden="true"><use href="#sparkle"/></svg>Core Skills</h2>
 <div class="skills">
@@ -118,6 +130,13 @@ section{break-inside:avoid-page}
 <ul>
 <li>Create ads and posts for brands, using both AI tools and manual editing and design.</li>
 </ul></div>
+<div class="job"><div class="job-head"><h3>VFX &amp; CGI Artist, Colour Grader, Video Editor</h3><span class="date">Feature film</span></div>
+<div class="org"><svg class="i" aria-hidden="true"><use href="#film"/></svg>Jugaarhi: The Adventure Continues, by Hamad Zaheer (Madiotic Films)</div>
+<ul>
+<li>Made the film’s CGI in Blender and worked on its visual effects in After Effects.</li>
+<li>Worked on the film’s colour grading and editing, with DaVinci Resolve, Premiere Pro, EmberGen, Photoshop and Illustrator.</li>
+<li>The film is in its final stage (December 2026).</li>
+</ul></div>
 <div class="job"><div class="job-head"><h3>Web Designer &amp; VFX Artist</h3><span class="date">2022 – 2025</span></div>
 <div class="org"><svg class="i" aria-hidden="true"><use href="#building"/></svg>Softofix, Creative Agency</div>
 <ul>
@@ -125,7 +144,7 @@ section{break-inside:avoid-page}
 <li>Designed web interfaces in Adobe XD and Photoshop, delivering work across multiple projects and platforms.</li>
 <li>Worked from creative brief to final delivery, meeting client requirements and project deadlines.</li>
 </ul></div>
-<div class="job"><div class="job-head"><h3>Client Dealer</h3><span class="date">2022 – 2025</span></div>
+<div class="job"><div class="job-head"><h3>Client Relations</h3><span class="date">2022 – 2025</span></div>
 <div class="org"><svg class="i" aria-hidden="true"><use href="#building"/></svg>Softofix, Creative Agency</div>
 <ul>
 <li>Managed relationships with national and international clients throughout a 3-year period.</li>
@@ -139,8 +158,13 @@ section{break-inside:avoid-page}
 </ul></div>
 </section>
 
+<section><h2 class="sec-h"><svg class="i" aria-hidden="true"><use href="#star"/></svg>Award</h2>
+<div class="job"><div class="job-head"><h3>Top 5, CG Boost 3D cake challenge</h3><span class="date">2025</span></div>
+<div class="org"><svg class="i" aria-hidden="true"><use href="#cube"/></svg>Flying UFO cake made in Blender. Won a free CG Boost compositing course.</div></div>
+</section>
+
 <section><h2 class="sec-h"><svg class="i" aria-hidden="true"><use href="#cap"/></svg>Education</h2>
-<div class="job"><div class="job-head"><h3>Bachelor's Degree (In Progress)</h3><span class="date">2022 – 2026</span></div>
+<div class="job"><div class="job-head"><h3>Bachelor's Degree</h3><span class="date">2022 – 2026</span></div>
 <div class="org"><svg class="i" aria-hidden="true"><use href="#building"/></svg>University of AJK, Azad Kashmir, Pakistan</div></div>
 <div class="job"><div class="job-head"><h3>Pre-Engineering (2-Year Program)</h3><span class="date">2019 – 2021</span></div>
 <div class="org"><svg class="i" aria-hidden="true"><use href="#building"/></svg>Model Science College</div></div>
@@ -166,11 +190,7 @@ section{break-inside:avoid-page}
 <ul class="chips"><li><svg class="i" aria-hidden="true"><use href="#book"/></svg>Reading Books</li><li><svg class="i" aria-hidden="true"><use href="#pen"/></svg>Designing</li><li><svg class="i" aria-hidden="true"><use href="#game"/></svg>Video Games</li></ul></section>
 
 <section><h2 class="sec-h"><svg class="i" aria-hidden="true"><use href="#star"/></svg>References</h2>
-<div class="ref"><h3>Softofix, Creative Agency</h3>
-<div><svg class="i" aria-hidden="true"><use href="#link"/></svg>www.softofix.com</div>
-<div><svg class="i" aria-hidden="true"><use href="#phone"/></svg>+92 341 2932531</div>
-<div><svg class="i" aria-hidden="true"><use href="#mail"/></svg>contact@softofix.com</div>
-<div><svg class="i" aria-hidden="true"><use href="#pin"/></svg>Building 8, Apartment A-2, Civic Centre, Bahria Town</div></div></section>
+<p class="summary">Available on request.</p></section>
 
 </div></main>
 </body></html>
