@@ -35,6 +35,7 @@ function applyProfileTheme(theme) {
 
     // Switch profile images based on initial theme
     applyProfileTheme(stored);
+    labelThemeButton(stored);
 
     // Listen for system theme changes if no manual preference
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
@@ -42,22 +43,27 @@ function applyProfileTheme(theme) {
             if (!localStorage.getItem('portfolio-theme')) {
                 root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
                 applyProfileTheme(e.matches ? 'light' : 'dark');
+                labelThemeButton(e.matches ? 'light' : 'dark');
                 document.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: e.matches ? 'light' : 'dark' } }));
             }
         } catch (err) {}
     });
 })();
 
+// The button says what a press will do, so it follows the theme from the first load.
+function labelThemeButton(theme) {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+}
+
 function setTheme(theme) {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
     try { localStorage.setItem('portfolio-theme', theme); } catch (e) {}
-    const btn = document.getElementById('themeToggle');
-    if (btn) {
-        const light = theme === 'light';
-        btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-        btn.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
-    }
+    labelThemeButton(theme);
     // Switch profile images based on theme
     applyProfileTheme(theme);
     document.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: theme } }));
@@ -246,7 +252,7 @@ setMenu(false);
 
 // Show the actual values immediately, including on deep-linked sections.
 document.querySelectorAll('.skill-card[data-percent]').forEach(card => {
-    card.querySelector('.skill-progress').style.width = card.dataset.percent + '%';
+    card.querySelector('.skill-progress')?.style.setProperty('width', card.dataset.percent + '%');
 });
 
 // ===== Landing page only: contact form, intro reel, video and project popups =====
@@ -442,151 +448,10 @@ const projectDetails = {
         sections: [
             {
                 icon: 'fas fa-film',
-                heading: 'Project Overview',
+                heading: 'My work on the film',
                 content: `
-                    <p>This project represents <strong>5 years of dedicated work</strong> in the field of 3D CGI (Computer-Generated Imagery) and visual effects production. It is my work on Hamad Zaheer’s fantasy feature film <em>Jugaarhi: The Adventure Continues</em>, where I made the CGI in Blender, the VFX in After Effects, and worked on colour grading and editing. <a href="jugaarhi.html">Read more about my work on Jugaarhi</a>.</p>
-                    <p>The project was developed and refined over half a decade, with each year adding new techniques, higher complexity, and more polished results. It serves as a complete portfolio piece demonstrating end-to-end production pipeline mastery — from initial concept and 3D modeling to final color grading and delivery.</p>
-                    <div class="project-detail-stats">
-                        <div class="project-detail-stat">
-                            <span class="project-detail-stat-number">5</span>
-                            <span class="project-detail-stat-label">Years of Work</span>
-                        </div>
-                        <div class="project-detail-stat">
-                            <span class="project-detail-stat-number">7+</span>
-                            <span class="project-detail-stat-label">Software Used</span>
-                        </div>
-                        <div class="project-detail-stat">
-                            <span class="project-detail-stat-number">2020</span>
-                            <span class="project-detail-stat-label">Year Started</span>
-                        </div>
-                    </div>
-                `
-            },
-            {
-                icon: 'fas fa-cube',
-                heading: 'Blender 3D — Modeling, Texturing, Lighting & Rendering',
-                content: `
-                    <p>I used <strong>Blender 3D</strong> for the film’s CGI. As a free and open-source 3D creation suite, Blender provided all the tools necessary to bring imagination to life in three-dimensional space.</p>
-                    <p>The modeling phase involved creating detailed 3D assets from scratch using polygonal modeling techniques. Every object, character, and environment was built vertex by vertex, edge by edge. The process included:</p>
-                    <ul>
-                        <li><strong>Hard-surface modeling</strong> — Creating precise mechanical objects, architectural elements, and product visualizations with clean topology and proper edge flow</li>
-                        <li><strong>Organic modeling</strong> — Sculpting natural forms, characters, and organic surfaces using Blender's powerful sculpting brushes and dynamic topology</li>
-                        <li><strong>UV unwrapping</strong> — Carefully flattening 3D surfaces into 2D coordinate spaces to allow precise texture application without distortion or stretching</li>
-                        <li><strong>Procedural texturing</strong> — Using node-based shader networks to create realistic materials including metals, glass, skin, fabric, and volumetric surfaces</li>
-                        <li><strong>Lighting design</strong> — Setting up three-point lighting, HDRI environment maps, area lights, and volumetric lighting to achieve cinematic mood and atmosphere</li>
-                        <li><strong>Cycles rendering</strong> — Using Blender's physically-based path tracing render engine to produce photorealistic final frames with accurate global illumination, caustics, and motion blur</li>
-                        <li><strong>Animation</strong> — Rigging characters with bone systems, creating keyframe animations, and simulating physics-based motion including cloth, rigid bodies, and particle systems</li>
-                    </ul>
-                `
-            },
-            {
-                icon: 'fas fa-magic',
-                heading: 'After Effects — Compositing, VFX & Motion Graphics',
-                content: `
-                    <p><strong>Adobe After Effects</strong> was the primary tool for compositing — the art of combining multiple visual elements from different sources into a single, cohesive image. This is where the magic of visual effects truly happens.</p>
-                    <p>The compositing workflow involved layering 3D renders from Blender with live-action footage, matte paintings, and procedural effects. Key techniques included:</p>
-                    <ul>
-                        <li><strong>Multi-pass compositing</strong> — Combining diffuse, specular, ambient occlusion, depth, and reflection passes from Blender's render layers to achieve maximum control over the final look</li>
-                        <li><strong>Rotoscoping</strong> — Manually tracing over footage frame by frame to isolate elements and create precise masks for compositing</li>
-                        <li><strong>Motion tracking</strong> — Using 3D camera tracking to insert 3D elements into live-action footage with accurate perspective, scale, and movement</li>
-                        <li><strong>Particle effects</strong> — Creating dust, smoke, sparks, sparks, magical effects, and atmospheric elements using built-in particle systems and plugins</li>
-                        <li><strong>Chroma keying</strong> — Removing green screen backgrounds and cleanly integrating subjects into new environments with proper edge blending and color matching</li>
-                        <li><strong>Color correction</strong> — Matching the color temperature, contrast, and exposure of all composited elements to ensure visual consistency</li>
-                        <li><strong>Motion graphics</strong> — Designing animated titles, lower thirds, infographics, and UI elements with smooth easing curves and professional typography</li>
-                    </ul>
-                `
-            },
-            {
-                icon: 'fas fa-video',
-                heading: 'Premiere Pro — Video Editing & Assembly',
-                content: `
-                    <p><strong>Adobe Premiere Pro</strong> was used as the non-linear editing platform where all the pieces come together. Raw footage, rendered 3D sequences, sound effects, and music were assembled into the final timeline.</p>
-                    <p>The editing process focused on storytelling and pacing — ensuring that every cut serves the narrative and maintains viewer engagement. The workflow included:</p>
-                    <ul>
-                        <li><strong>Timeline assembly</strong> — Organizing hundreds of clips into a coherent sequence with proper pacing, rhythm, and narrative flow</li>
-                        <li><strong>Multi-camera editing</strong> — Syncing and switching between multiple camera angles for dynamic coverage of live-action segments</li>
-                        <li><strong>Transitions</strong> — Designing custom transitions between scenes using wipes, dissolves, light leaks, and motion-matched cuts</li>
-                        <li><strong>Audio mixing</strong> — Balancing dialogue, sound effects, and music tracks with precise level control and audio effects processing</li>
-                        <li><strong>Speed ramping</strong> — Creating smooth slow-motion and time-remapping effects for dramatic emphasis and dynamic visual interest</li>
-                        <li><strong>Export settings</strong> — Delivering final output in multiple formats and resolutions optimized for web, broadcast, and archival purposes</li>
-                    </ul>
-                `
-            },
-            {
-                icon: 'fas fa-sun',
-                heading: 'DaVinci Resolve — Color Grading & Finishing',
-                content: `
-                    <p><strong>DaVinci Resolve</strong> is the industry standard for color grading and was used to give the project its final cinematic color palette. Color grading is arguably the most critical post-production step — it unifies the visual look and establishes the emotional tone.</p>
-                    <p>The grading workflow in DaVinci Resolve involved:</p>
-                    <ul>
-                        <li><strong>Primary color correction</strong> — Adjusting exposure, white balance, and contrast to create a neutral, balanced starting point for every shot</li>
-                        <li><strong>Secondary color correction</strong> — Isolating and adjusting specific colors, skin tones, and objects using qualifiers, power windows, and tracking</li>
-                        <li><strong>Look creation</strong> — Designing custom color grades using LUTs (Look-Up Tables), curves, and color wheels to achieve a distinctive cinematic aesthetic</li>
-                        <li><strong>HDR grading</strong> — Working in high dynamic range to preserve detail in highlights and shadows for maximum visual impact</li>
-                        <li><strong>Shot matching</strong> — Ensuring visual continuity across hundreds of shots filmed in different locations and lighting conditions</li>
-                        <li><strong>Node-based workflow</strong> — Building complex grading trees with parallel and serial nodes for non-destructive, flexible color adjustments</li>
-                    </ul>
-                `
-            },
-            {
-                icon: 'fas fa-fire',
-                heading: 'EmberGen — Real-Time Fluid Simulation',
-                content: `
-                    <p><strong>EmberGen</strong> is a real-time volumetric fluid simulation software that was used to create photorealistic fire, smoke, and explosion effects. Unlike traditional simulation tools, EmberGen provides instant visual feedback through GPU-accelerated computation.</p>
-                    <p>The simulation process involved:</p>
-                    <ul>
-                        <li><strong>Fire simulation</strong> — Creating realistic flames with proper turbulence, temperature gradients, and fuel combustion dynamics</li>
-                        <li><strong>Smoke simulation</strong> — Generating volumetric smoke plumes with accurate dispersion patterns, density variations, and wind interaction</li>
-                        <li><strong>Explosion effects</strong> — Combining fireballs, shockwaves, debris particles, and smoke for catastrophic destruction sequences</li>
-                        <li><strong>Export to pipeline</strong> — Baking simulations to VDB (Voxel Data Base) format for seamless integration into Blender and other 3D applications</li>
-                        <li><strong>Iteration speed</strong> — Leveraging real-time preview to rapidly experiment with different simulation parameters and artistic directions</li>
-                    </ul>
-                `
-            },
-            {
-                icon: 'fas fa-image',
-                heading: 'Photoshop — Texture Creation, Matte Painting & Image Editing',
-                content: `
-                    <p><strong>Adobe Photoshop</strong> played a crucial role throughout the production pipeline, serving as the primary tool for 2D image manipulation and texture creation for 3D assets.</p>
-                    <p>The Photoshop workflow encompassed:</p>
-                    <ul>
-                        <li><strong>Texture painting</strong> — Hand-painting diffuse, normal, roughness, and metallic maps for 3D models to add surface detail and realism</li>
-                        <li><strong>Matte painting</strong> — Creating detailed background environments and digital set extensions that would be impractical or expensive to build in 3D</li>
-                        <li><strong>Photo compositing</strong> — Combining multiple photographs and elements into seamless, photorealistic scenes for backgrounds and reference</li>
-                        <li><strong>Concept art</strong> — Sketching and painting initial visual concepts to guide the direction of 3D modeling and scene composition</li>
-                        <li><strong>Color grading stills</strong> — Color-correcting and enhancing rendered still frames to establish the desired mood and atmosphere</li>
-                        <li><strong>Masking and rotoscoping</strong> — Creating precise alpha masks and selections for compositing workflows in After Effects</li>
-                    </ul>
-                `
-            },
-            {
-                icon: 'fas fa-pen-nib',
-                heading: 'Illustrator — Vector Graphics, Logo Design & Branding',
-                content: `
-                    <p><strong>Adobe Illustrator</strong> was used for all vector-based design work within the project. Its precision and scalability made it ideal for creating graphic elements that needed to remain sharp at any resolution.</p>
-                    <p>The Illustrator contributions included:</p>
-                    <ul>
-                        <li><strong>Logo design</strong> — Creating scalable vector logos and typographic treatments for fictional brands, products, and organizations within the 3D scenes</li>
-                        <li><strong>UI/UX design</strong> — Designing futuristic user interfaces, HUD (Heads-Up Display) elements, and control panels for sci-fi themed sequences</li>
-                        <li><strong>Vector illustrations</strong> — Creating clean, scalable illustrations for signage, labels, packaging, and graphic elements within the 3D environments</li>
-                        <li><strong>Storyboard frames</strong> — Drawing vector storyboards and shot planning diagrams to pre-visualize complex sequences before production</li>
-                        <li><strong>Asset preparation</strong> — Preparing vector files for import into Blender and After Effects with proper layer organization and color profiles</li>
-                    </ul>
-                `
-            },
-            {
-                icon: 'fas fa-clock',
-                heading: 'Production Timeline — 5 Years of Dedication',
-                content: `
-                    <p>This project was not created overnight. It represents a <strong>continuous 5-year commitment</strong> to learning, experimentation, and artistic growth. Each year brought new challenges and opportunities to expand technical and creative capabilities.</p>
-                    <ul>
-                        <li><strong>Year 1 (2020-2021)</strong> — Foundation building: Learning Blender basics, understanding 3D workflow fundamentals, creating simple models and basic animations, establishing the initial art direction</li>
-                        <li><strong>Year 2 (2021-2022)</strong> — Skill expansion: Mastering advanced modeling techniques, exploring After Effects compositing, beginning color grading studies, producing first complete short sequences</li>
-                        <li><strong>Year 3 (2022-2023)</strong> — Professional integration: Working with international freelance clients at Softofix, applying skills to real-world commercial projects, refining pipeline efficiency, integrating EmberGen for simulation work</li>
-                        <li><strong>Year 4 (2023-2024)</strong> — Artistic refinement: Developing a distinctive personal style, experimenting with advanced lighting and rendering techniques, creating complex multi-software sequences, building the comprehensive showreel</li>
-                        <li><strong>Year 5 (2024-2025)</strong> — Final polish: Perfecting every detail, optimizing renders, conducting thorough quality reviews, assembling the final portfolio presentation with full documentation</li>
-                    </ul>
-                    <p>The result is a body of work that demonstrates not just technical proficiency across <strong>7+ professional software applications</strong>, but also the persistence, dedication, and passion required to master the craft of digital visual storytelling.</p>
+                    <p><em>Jugaarhi: The Adventure Continues</em> is Hamad Zaheer’s fantasy feature film. I made the CGI in Blender and worked on the visual effects in After Effects, on the colour grading and on the edit.</p>
+                    <p><a href="jugaarhi.html">Read about my work on Jugaarhi</a></p>
                     <div class="software-tags">
                         <span class="software-tag"><i class="fas fa-cube"></i> Blender 3D</span>
                         <span class="software-tag"><i class="fas fa-magic"></i> After Effects</span>
@@ -829,61 +694,7 @@ const projectDetails = {
     }
 };
 
-// ===== YouTube API — Live Channel Stats =====
-const YT_API_KEY = 'AIzaSyAQWXYjD40-l-9LqQaYm-6Mde6AhwcMDCw';
-const YT_CHANNEL_ID = 'UCmCXdyQ-zh-mJEQcpq3d4Xg';
-let cachedYtStats = null;
-let cachedYtTime = 0;
-
-async function fetchYtStats() {
-    if (cachedYtStats && Date.now() - cachedYtTime < 300000) return cachedYtStats;
-    try {
-        const response = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${YT_CHANNEL_ID}&key=${YT_API_KEY}`, { signal: AbortSignal.timeout(10000) });
-        if (!response.ok) return null;
-        const data = await response.json();
-        if (data.items && data.items.length > 0) {
-            const stats = data.items[0].statistics;
-            cachedYtTime = Date.now();
-            return cachedYtStats = {
-                subscribers: parseInt(stats.subscriberCount),
-                videos: parseInt(stats.videoCount),
-                views: parseInt(stats.viewCount)
-            };
-        }
-    } catch (e) {
-        console.log('YouTube API error:', e);
-    }
-    return null;
-}
-
-function formatNumber(num) {
-    if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-    if (num >= 1000) return (num / 1000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + 'K';
-    return num.toString();
-}
-
-function updateChannelHeader(stats) {
-    if (!stats) return;
-    const subsEl = document.querySelector('.yt-channel-subs');
-    if (subsEl) {
-        subsEl.innerHTML = `<i class="fas fa-users"></i> ${formatNumber(stats.subscribers)} Subscribers`;
-    }
-
-    const cardStats = document.querySelectorAll('[data-category="youtube"] .portfolio-stat');
-    [formatNumber(stats.videos) + ' Videos', formatNumber(stats.views) + ' Views', formatNumber(stats.subscribers) + ' Subscribers'].forEach((value, i) => {
-        if (cardStats[i]) cardStats[i].lastChild.textContent = ' ' + value;
-    });
-
-    // Update project detail stats
-    const statNumbers = document.querySelectorAll('.project-detail-stat-number');
-    if (statNumbers.length >= 3) {
-        statNumbers[0].textContent = formatNumber(stats.videos);
-        statNumbers[1].textContent = formatNumber(stats.views);
-        if (statNumbers[2]) statNumbers[2].textContent = formatNumber(stats.subscribers);
-    }
-}
-
-async function openProjectDetail(projectKey) {
+function openProjectDetail(projectKey) {
     const project = projectDetails[projectKey];
     if (!project) return;
 
@@ -948,13 +759,6 @@ async function openProjectDetail(projectKey) {
         });
     });
 
-    // Fetch live YouTube stats for channel projects
-    if (project.channelHeader) {
-        fetchYtStats().then(stats => {
-            if (stats && projectModal.classList.contains('active') && projectDetailContent.dataset.project === projectKey) updateChannelHeader(stats);
-        });
-    }
-
     projectModalContent.scrollTop = 0;
     projectModal.classList.add('active');
     projectModal.showModal();
@@ -982,12 +786,14 @@ projectModal.addEventListener('cancel', e => {
 });
 
 // Open project detail when clicking portfolio card button
-document.querySelectorAll('.portfolio-card-btn').forEach(btn => {
+document.querySelectorAll('button.portfolio-card-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
         e.preventDefault();
         const card = btn.closest('.portfolio-item');
         const category = card.getAttribute('data-category');
-        if (category === '3d') {
+        if (card.dataset.project) {
+            openProjectDetail(card.dataset.project);
+        } else if (category === '3d') {
             openProjectDetail('3d-cgi');
         } else if (category === 'youtube') {
             openProjectDetail('madiotic');
@@ -1000,7 +806,9 @@ document.querySelectorAll('.portfolio-image').forEach(img => {
     img.addEventListener('click', () => {
         const card = img.closest('.portfolio-item');
         const category = card.getAttribute('data-category');
-        if (category === '3d') {
+        if (card.dataset.project) {
+            openProjectDetail(card.dataset.project);
+        } else if (category === '3d') {
             openProjectDetail('3d-cgi');
         } else if (category === 'youtube') {
             openProjectDetail('madiotic');
@@ -1035,6 +843,22 @@ document.querySelectorAll('.portfolio-image').forEach(image => {
 });
 window.openYtVideo = openYtVideo;
 } // end landing page only
+
+// Teaser stills play in place; without JavaScript, or with a modified click, they open YouTube.
+document.querySelectorAll('a[data-youtube]').forEach(link => {
+    link.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const frame = document.createElement('iframe');
+        frame.className = 'inline-youtube';
+        frame.src = `https://www.youtube.com/embed/${link.dataset.youtube}?autoplay=1&rel=0`;
+        frame.title = link.dataset.title;
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        link.replaceWith(frame);
+        frame.focus();
+    });
+});
 
 document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 

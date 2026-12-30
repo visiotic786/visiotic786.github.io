@@ -154,12 +154,12 @@ export class Site {
     const out = [], INLINE = /^(a|strong|b|em|small|br|time|code)$/, yt = this.yt(root);
     if (yt) out.push({ id: root.eid, type: 'youtube', label: 'YouTube video link', value: 'https://www.youtube.com/watch?v=' + yt, old: yt });
     if (has(root, 'skill-card')) {
-      out.push({ id: root.eid, type: 'percent', label: 'Skill level', value: +attr(root, 'data-percent') || 0 });
+      if (attr(root, 'data-percent')) out.push({ id: root.eid, type: 'percent', label: 'Skill level', value: +attr(root, 'data-percent') || 0 });
       out.push({ id: root.eid, type: 'level', label: 'Level', value: attr(root, 'data-level') || '', options: ['Beginner', 'Intermediate', 'Advanced', 'Expert'] });
     }
     if (has(root, 'ai-model-card')) out.push({ id: root.eid, type: 'cat', label: 'Filter', value: attr(root, 'data-cat'), options: ['video', 'image', 'voice', 'avatar'] });
     const names = { h1: 'Heading', h2: 'Heading', h3: 'Heading', h4: 'Heading', p: 'Text', li: 'Line', figcaption: 'Caption', a: 'Button / link text', label: 'Label', time: 'Date' };
-    const cls = { 'timeline-date': 'From and to', 'timeline-company': 'Company', 'education-date': 'From and to', 'education-school': 'School / university', 'stat-number': 'Number', 'stat-label': 'Label', 'testimonial-quote': 'What the client said', 'contact-label': 'Label', 'contact-value': 'Text', 'section-tag': 'Small label', 'ai-model-name': 'Name', 'ai-model-vendor': 'Company', 'ai-model-desc': 'Description', 'ai-model-use': 'Used for', 'story-year': 'Year', 'yt-video-title': 'Video name', 'yt-video-views': 'Views' };
+    const cls = { 'skill-proof': 'Where I used it', 'timeline-date': 'From and to', 'timeline-company': 'Company', 'education-date': 'From and to', 'education-school': 'School / university', 'stat-number': 'Number', 'stat-label': 'Label', 'testimonial-quote': 'What the client said', 'contact-label': 'Label', 'contact-value': 'Text', 'section-tag': 'Small label', 'ai-model-name': 'Name', 'ai-model-vendor': 'Company', 'ai-model-desc': 'Description', 'ai-model-use': 'Used for', 'story-year': 'Year', 'yt-video-title': 'Video name', 'yt-video-views': 'Views' };
     const visit = el => {
       if (['script', 'style', 'svg', 'form', 'dialog', 'iframe', 'noscript'].includes(el.tagName) && el !== root) return;
       if (has(el, 'work-tile') && !has(el, 'about-photo')) return;

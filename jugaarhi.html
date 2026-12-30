@@ -45,7 +45,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=seo-3">
+    <link rel="stylesheet" href="styles.css?v=pf-1">
     <!-- Fonts and icons load without blocking the first paint -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
@@ -96,14 +96,9 @@
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="work.html" class="nav-link">Work</a></li>
-                <li><a href="index.html#portfolio" class="nav-link">Projects</a></li>
-                <li><a href="index.html#about" class="nav-link">About</a></li>
-                <li><a href="blender.html" class="nav-link">Blender</a></li>
-                <li><a href="blog.html" class="nav-link">Blog</a></li>
-                <li><a href="index.html#skills" class="nav-link">Skills</a></li>
-                <li><a href="ai.html" class="nav-link nav-link--ai">AI Lab<span class="nav-pulse" aria-hidden="true"></span></a></li>
-                <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+                <li><a href="jugaarhi.html" aria-current="page" class="nav-link">Jugaarhi</a></li>
                 <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
                 <li><a href="index.html#contact" class="nav-link">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -162,7 +157,7 @@
                 <p class="page-intro">I’m Muhammad Anas, a VFX artist from Muzaffarabad, Azad Kashmir. On <strong>Jugaarhi: The Adventure Continues</strong>, Hamad Zaheer’s film from Madiotic Films and Kashmir’s first fantasy feature film (also written <em>Jughaari</em>), I worked as a VFX artist and made the film’s CGI in Blender. I also worked on the film as a colour grader and video editor.</p>
             </div>
             <div class="jug-grid">
-                <a class="jug-film" href="https://www.youtube.com/watch?v=zpDXjtl4hls" target="_blank" rel="noopener noreferrer">
+                <a class="jug-film" data-youtube="zpDXjtl4hls" data-title="Jugaarhi: The Adventure Continues, VFX and CGI glimpses" href="https://www.youtube.com/watch?v=zpDXjtl4hls" target="_blank" rel="noopener noreferrer">
                     <img src="https://img.youtube.com/vi/zpDXjtl4hls/maxresdefault.jpg" width="1280" height="720" decoding="async" alt="Official teaser of Jugaarhi: The Adventure Continues, with VFX and CGI by Muhammad Anas">
                     <span class="jug-film-cap"><i class="fas fa-play" aria-hidden="true"></i> Watch the VFX and CGI glimpses</span>
                 </a>
@@ -238,6 +233,16 @@
 
     <footer class="footer">
         <div class="container">
+            <nav class="footer-links" aria-label="All pages">
+                <a href="work.html">All work</a>
+                <a href="jugaarhi.html" aria-current="page">Jugaarhi</a>
+                <a href="services.html">Services</a>
+                <a href="ai.html">AI Lab</a>
+                <a href="blender.html">Blender</a>
+                <a href="blog.html">My story</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="assets/resume.pdf">CV (PDF)</a>
+            </nav>
             <div class="footer-content">
                 <a href="index.html" class="footer-logo">Muhammad Anas<span class="accent">.</span></a>
                 <p>&copy; <span id="copyrightYear">2026</span> Muhammad Anas. All rights reserved.</p>
@@ -267,6 +272,6 @@
             </div>
         </div>
     </dialog>
-    <script src="script.js?v=seo-1" defer></script>
+    <script src="script.js?v=pf-1" defer></script>
 </body>
 </html>
