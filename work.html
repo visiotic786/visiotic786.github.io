@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-theme-color="visiotic">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,6 +39,8 @@
                     saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
                 }
                 document.documentElement.setAttribute('data-theme', saved);
+                var accent = localStorage.getItem('portfolio-accent');
+                if (/^(blue|emerald|rose)$/.test(accent)) document.documentElement.setAttribute('data-theme-color', accent);
             } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
