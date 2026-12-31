@@ -5734,10 +5734,9 @@ html.work-lb-open { overflow: hidden; }
 .about-avatar-clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about-avatar-text h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.5px; margin: 6px 0 12px; }
 .about-avatar-text p { color: var(--text-secondary); line-height: 1.65; max-width: 56ch; }
-.about-gallery { columns: 4 200px; column-gap: 12px; }
+.about-gallery { columns: 3 200px; column-gap: 12px; }
 .about-photo { margin-bottom: 12px; break-inside: avoid; }
 .about-photo img { height: auto; }
-.about-photo-avatar { border-color: var(--accent); }
 @media (max-width: 640px) {
     .about-avatar-intro { grid-template-columns: minmax(0, 1fr); }
     .about-avatar-clip { width: min(100%, 280px); }
@@ -5936,11 +5935,11 @@ html.work-lb-open { overflow: hidden; }
 .split-col h3 { margin: 0 0 14px; font-size: 1.1rem; display: flex; gap: 10px; align-items: center; }
 .split-col h3 i { color: var(--accent-light, #ffca18); }
 .split-col ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--text-secondary); line-height: 1.55; }
-.avatar-feature { display: grid; grid-template-columns: minmax(200px, 320px) 1fr; gap: 28px; align-items: center; }
-.avatar-feature img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); }
+@media (min-width: 961px) { .ai-avatar .container { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; } .ai-avatar .section-header { margin-bottom: 0; } }
+.avatar-feature p + p { margin-top: 14px; }
 .avatar-feature p { color: var(--text-secondary); line-height: 1.7; font-size: 1.02rem; }
 @media (max-width: 1024px) { .step-list { grid-template-columns: repeat(3, 1fr); } .info-grid--4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 760px) { .info-grid--3, .info-grid--4, .split-cols, .avatar-feature, .step-list { grid-template-columns: 1fr; } .time-line li { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 760px) { .info-grid--3, .info-grid--4, .split-cols, .step-list { grid-template-columns: 1fr; } .time-line li { grid-template-columns: 1fr; gap: 4px; } }
 
 /* ===== Jugaarhi page ===== */
 .jug-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }

@@ -1236,7 +1236,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         if (tile) open(tile);
     });
 
-    // About: avatar stills and photos open in the same viewer
+    // About: photos open in the same viewer
     const aboutGallery = document.querySelector('.about-avatar');
     if (aboutGallery) aboutGallery.addEventListener('click', e => {
         const tile = e.target.closest('.work-tile');
