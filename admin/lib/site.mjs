@@ -164,7 +164,7 @@ export class Site {
       if (['script', 'style', 'svg', 'form', 'dialog', 'iframe', 'noscript'].includes(el.tagName) && el !== root) return;
       if (has(el, 'work-tile') && !has(el, 'about-photo')) return;
       if (has(el, 'skill-percent')) return;
-      if (el.tagName === 'picture' && attr(el, 'data-profile')) { out.push({ id: el.eid, type: 'note', label: 'Image', value: 'Replace the hero photo in "Photos and files", where you will find both the light and dark versions.' }); return; }
+      if (el.tagName === 'picture' && attr(el, 'data-profile')) { out.push({ id: el.eid, type: 'note', label: 'Image', value: 'Replace the hero photo in "Photos and files".' }); return; }
       const own = (el.childNodes || []).filter(n => n.nodeName === '#text' && n.value.trim());
       const inside = findAll(el, () => true);
       const label = classes(el).map(c => cls[c]).find(Boolean) || names[el.tagName] || 'Text';
@@ -678,8 +678,9 @@ export class Site {
   // ---------- fixed photos and files ----------
   files() {
     const L = [
-      ['hero-dark', 'Hero photo (dark theme)', 'image', ['assets/profile-hero.webp', 'assets/profile-hero-720.webp']],
-      ['hero-light', 'Hero photo (light theme)', 'image', ['assets/profile-hero-light.webp', 'assets/profile-hero-light-720.webp']],
+      ['hero', 'Hero photo (computer, 4:5)', 'image', ['assets/hero/scene.webp', 'assets/hero/scene-sm.webp']],
+      ['hero-tablet', 'Hero photo (tablet, 9:16)', 'image', ['assets/hero/scene-tablet.webp']],
+      ['hero-phone', 'Hero photo (phone, square)', 'image', ['assets/hero/scene-phone.webp']],
       ['reel', 'Intro reel (video)', 'video', ['assets/m-anas-intro-reel.mp4']],
       ['reel-poster', 'Intro reel thumbnail', 'image', ['assets/intro-post.webp', 'assets/intro-post-1000.webp']],
       ['ai-intro', 'AI intro (video)', 'video', ['assets/ai-intro.mp4']],
