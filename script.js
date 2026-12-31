@@ -76,8 +76,8 @@ if (themeToggleBtn) {
     });
 }
 const PARTICLE_COLORS = {
-    dark: ['124, 58, 237', '99, 102, 241'],
-    light: ['217, 119, 6', '245, 158, 11']
+    dark: ['255, 202, 24', '255, 255, 255'],
+    light: ['20, 20, 20', '255, 202, 24']
 };
 function currentTheme() {
     return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -174,7 +174,7 @@ function animateParticles() {
 
             if (dist < 120) {
                 ctx.beginPath();
-                ctx.strokeStyle = `rgba(${currentTheme() === 'light' ? '217, 119, 6' : '124, 58, 237'}, ${0.08 * (1 - dist / 120)})`;
+                ctx.strokeStyle = `rgba(${currentTheme() === 'light' ? '20, 20, 20' : '255, 202, 24'}, ${0.08 * (1 - dist / 120)})`;
                 ctx.lineWidth = 0.5;
                 ctx.moveTo(particles[i].x, particles[i].y);
                 ctx.lineTo(particles[j].x, particles[j].y);
@@ -703,7 +703,7 @@ function openProjectDetail(projectKey) {
     if (project.channelHeader) {
         headerHTML = `
             <div class="yt-channel-header">
-                <div class="yt-channel-banner" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #533483 100%);">
+                <div class="yt-channel-banner" style="background: linear-gradient(135deg, #050505 0%, #141414 40%, #303030 100%);">
                     ${project.channelBanner ? `<img src="${project.channelBanner}" alt="Channel Banner" class="yt-channel-banner-img" onerror="this.style.display='none'">` : ''}
                 </div>
                 <div class="yt-channel-profile">
@@ -939,24 +939,20 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
     // ---- Accent color ----
     var accentItems = Array.from(document.querySelectorAll('.palette-item[data-theme-color]'));
-    var savedColor = readPreference('portfolio-theme-color');
+    var savedColor = readPreference('portfolio-accent');
 
     function applyColorTheme(color) {
         if (!color) return;
         html.setAttribute('data-theme-color', color);
-        savePreference('portfolio-theme-color', color);
         accentItems.forEach(function (item) {
             item.setAttribute('aria-pressed', String(item.dataset.themeColor === color));
         });
     }
 
-    if (savedColor) {
-        applyColorTheme(savedColor);
-    } else {
-        var currentTheme = html.getAttribute('data-theme') || 'dark';
-        var defaultColor = currentTheme === 'light' ? 'amber' : 'purple';
-        applyColorTheme(defaultColor);
-    }
+    // Brand yellow unless the visitor picks another colour. The old 'portfolio-theme-color' key was
+    // saved on every visit, so it is ignored: otherwise returning visitors would keep purple.
+    var brandColors = accentItems.map(function (item) { return item.dataset.themeColor; });
+    applyColorTheme(brandColors.indexOf(savedColor) > -1 ? savedColor : 'visiotic');
 
     // ---- Nav logo icon ----
     var iconItems = Array.from(document.querySelectorAll('.palette-item[data-logo-icon]'));
@@ -1035,6 +1031,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
                 if (color) {
                     applyColorTheme(color);
+                    savePreference('portfolio-accent', color);
                 } else if (icon) {
                     applyLogoIcon(icon);
                 }
