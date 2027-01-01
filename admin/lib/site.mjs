@@ -678,8 +678,7 @@ export class Site {
   // ---------- fixed photos and files ----------
   files() {
     const L = [
-      ['hero', 'Hero photo (computer, cut out on a clear background)', 'image', ['assets/hero/cutout.webp']],
-      ['hero-phone', 'Hero photo (phone, 9:16)', 'image', ['assets/hero/software-tablet.webp']],
+      ['hero', 'Hero photo (cut out on a clear background)', 'image', ['assets/hero/cutout.webp']],
       ['reel', 'Intro reel (video)', 'video', ['assets/m-anas-intro-reel.mp4']],
       ['reel-poster', 'Intro reel thumbnail', 'image', ['assets/intro-post.webp', 'assets/intro-post-1000.webp']],
       ['ai-intro', 'AI intro (video)', 'video', ['assets/ai-intro.mp4']],

@@ -6136,7 +6136,7 @@ a.portfolio-card-btn { text-decoration: none; }
     .hero-figure { position: relative; order: -1; width: min(84%, 310px); height: auto; aspect-ratio: 1 / 1; margin: 12px 0 18px; border: 3px solid #ffca18; border-radius: 22px; }
 }
 
-/* ===== Home hero: tall name with Anas standing in it; yellow panel on phones ===== */
+/* ===== Home hero: tall golden name with Anas standing in front of it, on every screen ===== */
 /* Anton (SIL Open Font License, Copyright The Anton Project Authors), capitals only.
    Its ascent is set to the cap height, so a line-height of --cap puts the box right on the letters. */
 @font-face { font-family: "Anton Caps"; src: url(assets/fonts/anton-caps.woff2) format("woff2"); font-display: swap; }
@@ -6165,15 +6165,23 @@ a.portfolio-card-btn { text-decoration: none; }
     position: relative; height: var(--s); overflow: hidden;
     background: radial-gradient(44% 64% at 50% 50%, #3d3d3d 0, #1c1c1c 48%, transparent 100%);
 }
-:root[data-theme="light"] .hxd-stage { background: none; }
+:root[data-theme="light"] .hxd-stage { background: radial-gradient(46% 62% at 50% 52%, #ffefb0 0, #fff8e0 46%, transparent 100%); }
 .hxd-copy { display: contents; }
 .hero.hx-d h1 { position: static; font-family: var(--tall), Impact, "Arial Narrow", sans-serif; font-weight: 400; letter-spacing: 0; }
 .hxd-first, .hxd-big { display: block; white-space: nowrap; line-height: var(--cap); position: absolute; }
 .hxd-first { left: var(--l); top: var(--top); font-size: var(--fm); }
 .hxd-big { top: calc(var(--top) + var(--fm) * var(--cap) + var(--s) * .026); font-size: var(--fs); color: #ffca18; }
+/* Golden gradient: only here, inside ANAS. Buttons and the rest of the site keep the flat yellow.
+   The small padding keeps the round S and the outline inside the clipped background. */
+.hxd-big {
+    padding: .02em; margin: -.02em;
+    background: linear-gradient(180deg, #ffdf45 3%, #ffca18 46%, #f3a70b 97%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 .hxd-an { left: var(--l); }
 .hxd-as { right: var(--l); }
-:root[data-theme="light"] .hxd-big { -webkit-text-stroke: 4px #050505; paint-order: stroke fill; }
+:root[data-theme="light"] .hxd-big { -webkit-text-stroke: 3px #050505; }
 .hxd-him { position: absolute; z-index: 1; left: calc(50% + var(--mid)); bottom: 0; height: calc(var(--s) * .95); width: calc(var(--s) * .4371); transform: translateX(-48%); }
 .hxd-him picture { display: contents; }
 .hxd-him img { display: block; width: 100%; height: 100%; }
@@ -6203,24 +6211,33 @@ a.portfolio-card-btn { text-decoration: none; }
     @keyframes hxd-r { from { transform: translateX(-45%); } }
 }
 @media (max-width: 760px) {
-    .hxd-stage, :root[data-theme="light"] .hxd-stage { --pw: calc(100vw - 2 * var(--gutter)); height: auto; background: #050505; }
-    .hxd-copy { display: block; position: relative; z-index: 2; padding: 18px var(--gutter) 74px; background: #ffca18; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%); }
+    /* Same idea as desktop: name on top, him standing in front of it, then the text and buttons */
+    .hxd-stage {
+        --pw: calc(100vw - 2 * var(--gutter));
+        display: flex; flex-direction: column; height: auto; padding: 16px var(--gutter) 30px;
+        background: radial-gradient(90% 46% at 50% 50%, #3a3a3a 0, #191919 52%, #050505 100%);
+    }
+    :root[data-theme="light"] .hxd-stage { background: radial-gradient(90% 46% at 50% 50%, #ffefb0 0, #fff8e0 50%, var(--bg-primary) 100%); }
     .hxd-avail, .hxd-l, .hxd-r, .hxd-first, .hxd-big { position: static; width: auto; animation: none !important; }
-    .hero.hx-d :is(.hx-avail, h1, .hx-text, .hx-credit, .hxd-big) { color: #050505; -webkit-text-stroke: 0; }
-    .hx-d .hx-credit { text-decoration-color: #050505; }
-    .hx-d .hx-avail .mascot-badge { border: 2px solid #050505; }
-    .hero.hx-d h1 { margin: 16px 0 16px; }
+    .hero.hx-d h1 { order: 1; margin: 16px 0 0; }
     .hxd-first { font-size: calc(var(--pw) / var(--muh)); margin-bottom: 10px; }
-    .hxd-big { display: inline-block; font-size: calc(var(--pw) / var(--anas)); vertical-align: top; }
+    .hxd-big { display: inline-block; padding-inline: 0; margin-inline: 0; font-size: calc(var(--pw) / var(--anas)); vertical-align: top; }
+    :root[data-theme="light"] .hxd-big { -webkit-text-stroke-width: 2px; }
     .hxd-nowrap { display: block; white-space: nowrap; font-size: 0; }
+    .hxd-him {
+        order: 2; position: relative; left: auto; bottom: auto; width: 100%; height: 84vw; max-height: 470px;
+        transform: none; margin-top: -11vw; overflow: hidden;
+        -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+    }
+    :root[data-theme="light"] .hxd-him { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+    .hxd-him img { width: min(64vw, 358px); height: auto; margin: 0 auto; transform: translateX(-2%); }
+    .hxd-l { order: 3; }
+    .hxd-r { order: 4; margin-top: 16px; }
     .hx-d .hx-text { font-size: 1rem; line-height: 1.5; }
-    .hxd-r { margin-top: 16px; }
     .hx-d .hx-cta .btn { flex: 1 1 auto; justify-content: center; width: auto; padding-inline: 14px; }
-    :root[data-theme] .hero.hx-d .hx-cta .btn-primary { background: #050505; color: #fff; }
-    :root[data-theme] .hero.hx-d .hx-cta .btn-outline { color: #050505; border: 2px solid #050505; }
-    .hxd-him { position: relative; left: auto; bottom: auto; width: 100%; height: 100vw; transform: none; margin-top: -56px; overflow: hidden; }
-    .hxd-him img { object-fit: cover; object-position: 50% 15%; }
 }
+
+@media (forced-colors: active) { .hxd-big { background: none; -webkit-text-fill-color: currentColor; } }
 
 /* ---------- Articles ---------- */
 .article-list { margin: 0; padding-left: 1.3em; max-width: 62ch; display: grid; gap: 12px; color: var(--text-secondary); line-height: 1.7; list-style: decimal; }
