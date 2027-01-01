@@ -6187,6 +6187,8 @@ a.portfolio-card-btn { text-decoration: none; }
     .hxd-stage { --tallness: .535; }
     .hxd-l { width: min(348px, calc(var(--fs) * var(--an) - 14px)); }
     .hxd-l .hx-text { font-size: .94rem; line-height: 1.55; }
+    .hx-d .hx-cta { gap: 10px; }
+    .hx-d .hx-cta .btn { padding-inline: 18px; }
 }
 @media (min-width: 761px) and (max-width: 1099px) {
     .hxd-stage { --s: clamp(520px, 66vw, 690px); }
@@ -6202,7 +6204,7 @@ a.portfolio-card-btn { text-decoration: none; }
 }
 @media (max-width: 760px) {
     .hxd-stage, :root[data-theme="light"] .hxd-stage { --pw: calc(100vw - 2 * var(--gutter)); height: auto; background: #050505; }
-    .hxd-copy { display: block; position: relative; z-index: 1; padding: 18px var(--gutter) 74px; background: #ffca18; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%); }
+    .hxd-copy { display: block; position: relative; z-index: 2; padding: 18px var(--gutter) 74px; background: #ffca18; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%); }
     .hxd-avail, .hxd-l, .hxd-r, .hxd-first, .hxd-big { position: static; width: auto; animation: none !important; }
     .hero.hx-d :is(.hx-avail, h1, .hx-text, .hx-credit, .hxd-big) { color: #050505; -webkit-text-stroke: 0; }
     .hx-d .hx-credit { text-decoration-color: #050505; }
@@ -6213,7 +6215,7 @@ a.portfolio-card-btn { text-decoration: none; }
     .hxd-nowrap { display: block; white-space: nowrap; font-size: 0; }
     .hx-d .hx-text { font-size: 1rem; line-height: 1.5; }
     .hxd-r { margin-top: 16px; }
-    .hx-d .hx-cta .btn { flex: 1 1 auto; width: auto; padding-inline: 14px; }
+    .hx-d .hx-cta .btn { flex: 1 1 auto; justify-content: center; width: auto; padding-inline: 14px; }
     :root[data-theme] .hero.hx-d .hx-cta .btn-primary { background: #050505; color: #fff; }
     :root[data-theme] .hero.hx-d .hx-cta .btn-outline { color: #050505; border: 2px solid #050505; }
     .hxd-him { position: relative; left: auto; bottom: auto; width: 100%; height: 100vw; transform: none; margin-top: -56px; overflow: hidden; }
