@@ -126,7 +126,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=vk-3">
+    <link rel="preload" href="assets/fonts/anton-caps.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=vk-4">
     <!-- Fonts and icons load without blocking the first paint -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Arimo:wght@700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
@@ -216,42 +217,27 @@
 
     <main id="main" tabindex="-1">
     <!-- Hero Section -->
-    <section class="hero" id="hero" tabindex="-1">
-        <div class="hero-content">
-          <div class="hero-copy">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                Available for Freelance
-            </div>
-            <h1 class="hero-title">
-                <span class="line">Muhammad</span>
-                <span class="line gradient-text">Anas<span aria-hidden="true">.</span></span>
-            </h1>
-            <p class="hero-description">VFX artist, video editor and graphic designer based in Kashmir. I make films, ads and visual identities for brands worldwide.</p>
-            <nav class="hero-disciplines" aria-label="Explore work by technique">
-                <a href="work.html#work-ai"><img src="assets/hero/ai.webp" width="96" height="72" alt="AI films" decoding="async"><span>AI films</span></a>
-                <a href="work.html#work-3d"><img src="assets/hero/3d.webp" width="96" height="72" alt="3D &amp; VFX" decoding="async"><span>3D &amp; VFX</span></a>
-                <a href="work.html#work-edits"><img src="assets/hero/edits.webp" width="96" height="72" alt="Manual edits" decoding="async"><span>Manual edits</span></a>
-                <a href="work.html#work-design"><img src="assets/hero/design.webp" width="96" height="72" alt="Design" decoding="async"><span>Design</span></a>
-            </nav>
-            <div class="hero-cta">
-                <a href="#work" class="btn btn-primary">
-                    <span>View my work</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-                <a href="#contact" class="btn btn-outline">
-                    <span>Get in touch</span>
-                </a>
+    <section class="hero hx hx-d" id="hero" tabindex="-1">
+        <div class="hxd-stage">
+          <div class="hxd-copy">
+            <span class="hx-avail hxd-avail"><img class="mascot-badge" src="assets/mascot.svg" alt="" width="54" height="54">Available for freelance</span>
+            <h1 aria-label="Muhammad Anas"><span class="hxd-first">MUHAMMAD</span> <span class="hxd-nowrap"><span class="hxd-big hxd-an">AN</span><span class="hxd-big hxd-as">AS</span></span></h1>
+            <div class="hxd-l"><p class="hx-text">VFX artist, video editor and graphic designer based in Kashmir. I made VFX and CGI for <a class="hx-credit" href="jugaarhi.html">Jugaarhi</a>, Kashmir’s first fantasy feature film.</p></div>
+            <div class="hxd-r">
+                <div class="hx-cta">
+                    <a href="#work" class="btn btn-primary"><span>View my work</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="#intro-video" class="btn btn-outline"><i class="fas fa-play" aria-hidden="true"></i><span>Watch reel</span></a>
+                </div>
             </div>
           </div>
-          <div class="hero-figure">
+          <div class="hxd-him">
             <picture data-profile="hero">
-              <source media="(max-width: 650px)" srcset="assets/hero/software-phone.webp" width="640" height="640">
-              <source media="(max-width: 960px)" srcset="assets/hero/software-tablet.webp" width="720" height="1280">
-              <img src="assets/hero/software.webp" srcset="assets/hero/software-sm.webp 620w, assets/hero/software.webp 1080w" sizes="510px" alt="Muhammad Anas in a black leather jacket and yellow hoodie, with the icons of the design and video software he uses flying around him" width="1080" height="1350" fetchpriority="high">
+              <source media="(max-width: 760px)" srcset="assets/hero/software-tablet.webp" width="720" height="1280">
+              <img src="assets/hero/cutout.webp" width="421" height="915" alt="Muhammad Anas in a black leather jacket and yellow hoodie" fetchpriority="high">
             </picture>
           </div>
         </div>
+        <div class="hx-wrap">
         <div class="hero-base">
             <div class="hero-stats">
                 <div class="stat">
@@ -275,6 +261,7 @@
                 <span class="reel-symbol"><i class="fas fa-play" aria-hidden="true"></i></span>
                 <span>Watch intro reel<small>00:20</small></span>
             </a>
+        </div>
         </div>
     </section>
 
@@ -1025,6 +1012,6 @@
             </div>
         </div>
     </dialog>
-    <script src="script.js?v=vk-3" defer></script>
+    <script src="script.js?v=vk-4" defer></script>
 </body>
 </html>
