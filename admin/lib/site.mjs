@@ -4,8 +4,13 @@ import * as D from './dom.mjs';
 const { attr, has, classes, kids, find, findAll, closest, clean, text, loc, escText, escAttr } = D;
 
 const PAGES = { home: 'index.html', work: 'work.html', blog: 'blog.html', cv: 'assets/resume.html' };
-const HTML = ['index.html', 'work.html', 'blog.html'];
+// Every page in the main folder belongs to the site. A page made later is picked up on its own where the files can be listed.
+const HTML = ['index.html', 'work.html', 'blog.html', 'services.html', 'ai.html', 'blender.html', 'jugaarhi.html', 'articles.html', 'vfx-artist-kashmir.html', 'start-vfx-with-a-phone.html', 'vfx-software-fantasy-film.html', 'flying-cake-cg-boost.html', '404.html'];
+const NAMES = { 'index.html': 'Home page', 'work.html': 'Work page', 'blog.html': 'Blog / story', 'services.html': 'Services', 'ai.html': 'AI Lab', 'blender.html': 'Blender', 'jugaarhi.html': 'Jugaarhi', 'articles.html': 'Articles', 'vfx-artist-kashmir.html': 'VFX artist in Kashmir', 'start-vfx-with-a-phone.html': 'Article: VFX with a phone', 'vfx-software-fantasy-film.html': 'Article: film software', 'flying-cake-cg-boost.html': 'Article: flying cake' };
+const isHtml = f => /^[\w-]+\.html$/.test(f);
+const nameOf = f => NAMES[f] || f.replace('.html', '').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
 export const TEXTS = [...HTML, 'script.js', 'showreel.js', 'styles.css', 'assets/resume.html', 'sitemap.xml'];
+export const isText = f => TEXTS.includes(f) || isHtml(f);
 const POPUP = /^popup:([\w-]+)$/;
 
 // Things on a page that can be copied, removed or moved on their own.
@@ -40,6 +45,10 @@ export class Site {
   read(f) { return this.io.read(f); }
   write(f, s) { this.io.write(f, s); }
   exists(f) { return this.io.exists(f); }
+  html() { return [...new Set([...HTML, ...(this.io.list?.().filter(isHtml) || [])])].filter(f => this.exists(f)); }
+  // Pages that can be opened in the editor, without "Page not found".
+  editable() { return this.html().filter(f => f !== '404.html' && !/^google[\da-f]+\.html$/.test(f)); }
+  fileOf(key) { return PAGES[key] || this.editable().find(f => f === key + '.html'); }
   splice(f, list) { if (list.length) this.write(f, D.applySplices(this.read(f), list)); }
 
   // ---------- pages and popups ----------
@@ -59,7 +68,7 @@ export class Site {
     return { src, obj, list: obj.properties.map(p => ({ key: key(p), node: p.value, props: Object.fromEntries(p.value.properties.map(q => [key(q), q.value])) })) };
   }
   pages() {
-    const list = [{ key: 'home', name: 'Home page' }, { key: 'work', name: 'Work page' }, { key: 'blog', name: 'Blog / story' }];
+    const list = this.editable().map(f => ({ key: Object.keys(PAGES).find(k => PAGES[k] === f) || f.slice(0, -5), name: nameOf(f) }));
     for (const p of this.popups().list) list.push({ key: 'popup:' + p.key, name: 'Project detail: ' + String(p.props.title?.value || p.key).split(' — ')[0] });
     if (this.exists(PAGES.cv)) list.push({ key: 'cv', name: 'CV (HTML)' });
     return list;
@@ -67,7 +76,7 @@ export class Site {
   load(page) {
     const m = POPUP.exec(page);
     if (!m) {
-      const file = PAGES[page];
+      const file = this.fileOf(page);
       if (!file) throw new Error('Page not found');
       const src = this.read(file);
       return { page, file, src, rev: D.hash(src), regions: [D.doc(src)], strings: {} };
@@ -354,7 +363,7 @@ export class Site {
     const hide = op === 'hide', anchor = attr(el, 'id');
     const toggle = e => [...D.setAttr(e, 'hidden', hide ? '' : null), ...D.setAttr(e, 'style', hide ? 'display:none' : null)];
     this.splice(d.file, merge(toggle(el)));
-    for (const f of HTML) {
+    for (const f of this.html()) {
       const x = D.doc(this.read(f)), sp = [];
       for (const li of findAll(x.root, e => e.tagName === 'li' && closest(e, n => has(n, 'nav-links')))) {
         const a = find(li, e => e.tagName === 'a'), href = a && attr(a, 'href') || '';
@@ -614,24 +623,30 @@ export class Site {
     let part = src.slice(s, e).replace(/\b\d+ pieces\b/g, c.total + ' pieces');
     for (const g in c.by) part = part.replace(new RegExp(`(href="work\\.html#work-${g}">[^<]*<span>)\\d+`), '$1' + c.by[g]);
     if (part !== src.slice(s, e)) this.write('index.html', src.slice(0, s) + part + src.slice(e));
+    // Links such as "See 41 AI pieces" on the other pages.
+    for (const f of this.html()) {
+      const a = this.read(f); let b = a;
+      for (const g in c.by) b = b.replace(new RegExp(`(href="work\\.html#work-${g}">See )\\d+`, 'g'), '$1' + c.by[g]);
+      if (a !== b) this.write(f, b);
+    }
   }
   // Browsers keep old copies of the scripts, so a changed script needs a new address.
   bump(changed) {
     for (const js of ['script.js', 'showreel.js']) if (changed.includes(js)) {
       const v = 'd' + D.hash(this.read(js)).slice(0, 8);
-      for (const f of HTML) { const a = this.read(f), b = a.replace(new RegExp(`(src="${js.replace('.', '\\.')}\\?v=)[\\w-]+`), '$1' + v); if (a !== b) this.write(f, b); }
+      for (const f of this.html()) { const a = this.read(f), b = a.replace(new RegExp(`(src="/?${js.replace('.', '\\.')}\\?v=)[\\w-]+`), '$1' + v); if (a !== b) this.write(f, b); }
     }
   }
   sitemap(changed) {
     if (!this.exists('sitemap.xml')) return;
     const day = new Date().toISOString().slice(0, 10), src = this.read('sitemap.xml');
     let out = src;
-    for (const f of HTML) if (changed.includes(f)) { const u = f === 'index.html' ? '' : f; out = out.replace(new RegExp(`(<loc>https://[^<]*?/${u.replace('.', '\\.')}</loc>\\s*<lastmod>)[^<]*`), '$1' + day); }
+    for (const f of this.html()) if (changed.includes(f)) { const u = f === 'index.html' ? '' : f; out = out.replace(new RegExp(`(<loc>https://[^<]*?/${u.replace('.', '\\.')}</loc>\\s*<lastmod>)[^<]*`), '$1' + day); }
     if (out !== src) this.write('sitemap.xml', out);
   }
   // Delete media that nothing on the site uses any more. Git still has it for Restore.
   sweep(files) {
-    const all = TEXTS.filter(f => this.exists(f)).map(f => this.read(f)).join('\n');
+    const all = [...new Set([...this.html(), ...TEXTS])].filter(f => this.exists(f)).map(f => this.read(f)).join('\n');
     for (const f of new Set(files.filter(Boolean))) if (/^assets\/(work|My Designs|uploads|about)\//.test(f) && !all.includes(f) && this.exists(f)) this.io.remove(f);
   }
   place(tmp, dir, name, ext) {
@@ -646,23 +661,23 @@ export class Site {
     const x = D.doc(this.read('index.html'));
     const href = re => findAll(x.root, e => e.tagName === 'a' && re.test(attr(e, 'href') || '')).map(e => attr(e, 'href'))[0] || '';
     const seo = {};
-    for (const f of HTML) { const r = D.doc(this.read(f)).root; seo[f] = { title: clean(text(find(r, e => e.tagName === 'title'))), description: attr(find(r, e => attr(e, 'name') === 'description'), 'content') }; }
+    for (const f of this.editable()) { const r = D.doc(this.read(f)).root; seo[f] = { name: nameOf(f), title: clean(text(find(r, e => e.tagName === 'title'))), description: attr(find(r, e => attr(e, 'name') === 'description'), 'content') }; }
     const wa = href(/wa\.me/).replace(/\D/g, '');
     const shown = findAll(x.root, e => has(e, 'contact-value')).map(e => clean(text(e))).find(t => t.replace(/\D/g, '') === wa) || '+' + wa;
     return { email: href(/^mailto:/).slice(7), phone: shown, instagram: href(/instagram\.com/), youtube: findAll(x.root, e => has(e, 'social-link')).map(e => attr(e, 'href')).find(h => /youtube/.test(h)) || '', seo };
   }
   setDetails(n) {
-    const o = this.details(), files = ['index.html', 'work.html', 'blog.html', 'script.js', 'showreel.js', 'assets/resume.html'].filter(f => this.exists(f)), swaps = [];
+    const o = this.details(), files = [...this.html(), 'script.js', 'showreel.js', 'assets/resume.html'].filter(f => this.exists(f)), swaps = [];
     const email = String(n.email || '').trim(), phone = clean(n.phone || '');
     if (!/^[^\s@<>"'`\\]+@[^\s@<>"'`\\]+\.[a-z]{2,}$/i.test(email)) throw new Error('The email address is not valid.');
     if (!/^\+[\d ()-]{8,22}$/.test(phone)) throw new Error('Start the phone number with + and the country code, like +92 300 1234567.');
-    for (const k of ['instagram', 'youtube']) if (!/^https:\/\/[^\s"'<>`\\]+$/.test(n[k] || '')) throw new Error(k + ' link must start with https://.');
+    for (const k of ['instagram', 'youtube']) if ((n[k] || o[k]) && !/^https:\/\/[^\s"'<>`\\]+$/.test(n[k] || '')) throw new Error(k + ' link must start with https://.');
     if (email !== o.email) swaps.push([o.email, email]);
     const od = o.phone.replace(/\D/g, ''), nd = phone.replace(/\D/g, '');
     if (phone !== o.phone) swaps.push([o.phone, phone], [o.phone.replace(/\s+/g, '-'), phone.replace(/[\s()]+/g, '-')], ['wa.me/' + od, 'wa.me/' + nd], ['tel:+' + od, 'tel:+' + nd]);
     for (const k of ['instagram', 'youtube']) if (n[k] !== o[k] && o[k]) swaps.push([o[k], n[k]]);
     for (const f of files) { let s = this.read(f); const a = s; for (const [x, y] of swaps) if (x) s = s.split(x).join(y); if (s !== a) this.write(f, s); }
-    for (const f of HTML) {
+    for (const f of this.html()) {
       const a = o.seo[f], b = n.seo?.[f]; if (!b) continue;
       const title = clean(b.title), description = clean(b.description);
       if (!title || !description) throw new Error('The Google title and description cannot be empty.');

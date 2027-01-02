@@ -83,6 +83,29 @@ function particleColor() {
     return set[Math.floor(Math.random() * set.length)];
 }
 
+// ===== Back button closes an open viewer or popup instead of leaving the page =====
+const overlayHistory = (() => {
+    let closeOpen = null;
+    window.addEventListener('popstate', () => {
+        if (!closeOpen) return;
+        const close = closeOpen;
+        closeOpen = null;
+        close();
+    });
+    return {
+        opened(close) {
+            if (!closeOpen) history.pushState({ overlay: true }, '');
+            closeOpen = close;
+        },
+        // Closed with the X, Escape or the backdrop: take the extra history step away again.
+        closed() {
+            if (!closeOpen) return;
+            closeOpen = null;
+            if (history.state?.overlay) history.back();
+        }
+    };
+})();
+
 // ===== Particle Canvas =====
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
@@ -404,6 +427,7 @@ document.querySelectorAll('.video-trigger').forEach(trigger => {
         videoFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
         videoModal.classList.add('active');
         videoModal.showModal();
+        overlayHistory.opened(closeVideoModal);
         document.body.style.overflow = 'hidden';
     });
 });
@@ -413,6 +437,7 @@ function closeVideoModal() {
     videoModal.close();
     videoFrame.removeAttribute('src');
     document.body.style.overflow = '';
+    overlayHistory.closed();
 }
 
 videoModalClose.addEventListener('click', closeVideoModal);
@@ -758,6 +783,7 @@ function openProjectDetail(projectKey) {
     projectModalContent.scrollTop = 0;
     projectModal.classList.add('active');
     projectModal.showModal();
+    overlayHistory.opened(closeProjectModal);
     document.body.style.overflow = 'hidden';
 }
 
@@ -766,6 +792,7 @@ function closeProjectModal() {
     projectModal.close();
     projectDetailContent.innerHTML = '';
     document.body.style.overflow = '';
+    overlayHistory.closed();
 }
 
 projectModalClose.addEventListener('click', closeProjectModal);
@@ -1191,6 +1218,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
         document.documentElement.classList.add('work-lb-open');
         if (typeof dialog.showModal === 'function') dialog.showModal();
         else dialog.setAttribute('open', '');
+        overlayHistory.opened(close);
     }
 
     function step(dir) {
@@ -1206,6 +1234,7 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     dialog.addEventListener('close', () => {
         media.textContent = ''; // stops playback and frees the video
         document.documentElement.classList.remove('work-lb-open');
+        overlayHistory.closed();
         if (opener) opener.focus({ preventScroll: true });
     });
 

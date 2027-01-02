@@ -2,13 +2,12 @@
 import * as gh from './github.js';
 import { merge3 } from './lib/merge.mjs';
 import { message, notes, trashOf } from './lib/actions.mjs';
-import { TEXTS } from './lib/site.mjs';
+import { isText } from './lib/site.mjs';
 
 const db = new Promise((res, rej) => { const r = indexedDB.open('portfolio-admin', 1); r.onupgradeneeded = () => r.result.createObjectStore('work'); r.onsuccess = () => res(r.result); r.onerror = () => rej(new Error('This browser is not letting the dashboard save your work. Turn off private browsing and try again.')); });
 const idb = async (mode, fn) => { const t = (await db).transaction('work', mode), q = fn(t.objectStore('work')); return new Promise((res, rej) => { t.oncomplete = () => res(q.result); t.onerror = t.onabort = () => rej(new Error('This device is out of space, so the change was not saved. Free some space and try again.')); }); };
 const newId = () => [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, '0')).join('');
 const same = (a, b) => a === b || (a == null && b == null) || (!!a?.sha && a.sha === b?.sha);
-const isText = f => TEXTS.includes(f);
 
 export class Store {
   base = null; drafts = []; redo = []; pending = new Map(); recent = new Map(); logs = null;
@@ -22,6 +21,7 @@ export class Store {
   read(f) { const v = this.get(f); if (typeof v !== 'string') throw new Error('Wrong file path'); return v; }
   write(f, s) { this.pending.set(f, s); }
   exists(f) { return this.get(f) !== null; }
+  list() { return [...new Set([...this.base.tree.keys(), ...this.drafts.flatMap(d => Object.keys(d.files)), ...this.pending.keys()])].filter(f => this.exists(f)); }
   size(f) { const v = this.get(f); return typeof v === 'string' ? v.length : v.size; }
   remove(f) { this.pending.set(f, null); }
   put(blob, f) { this.pending.set(f, blob); }
@@ -36,11 +36,15 @@ export class Store {
   save() { return idb('readwrite', s => s.put({ base: this.base, drafts: this.drafts, redo: this.redo }, 'work')); }
   async open() {
     const w = await idb('readonly', s => s.get('work'));
-    if (w?.base) Object.assign(this, w); else this.base = await this.load(await gh.head());
+    if (!w?.base) { this.base = await this.load(await gh.head()); return; }
+    // Work saved by an older dashboard does not hold the text of every page yet.
+    await Promise.all([...w.base.tree.keys()].filter(f => isText(f) && !w.base.texts.has(f)).map(async f => w.base.texts.set(f, await gh.text(w.base.sha, f))));
+    for (const d of [...w.drafts, ...w.redo]) for (const [f, v] of Object.entries(d.files)) if (isText(f) && v && typeof v === 'object') d.files[f] = await gh.text(v.from || w.base.sha, f);
+    Object.assign(this, w);
   }
   async load(sha) {
-    const tree = await gh.tree(sha), names = TEXTS.filter(f => tree.has(f)), old = this.base;
-    const texts = new Map(await Promise.all(names.map(async f => [f, old?.tree.get(f)?.sha === tree.get(f).sha ? old.texts.get(f) : await gh.text(sha, f)])));
+    const tree = await gh.tree(sha), names = [...tree.keys()].filter(isText), old = this.base;
+    const texts = new Map(await Promise.all(names.map(async f => [f, old?.texts.has(f) && old.tree.get(f)?.sha === tree.get(f).sha ? old.texts.get(f) : await gh.text(sha, f)])));
     return { sha, tree, texts };
   }
   async log() { if (this.logs?.sha !== this.base.sha) this.logs = { sha: this.base.sha, list: (await gh.log(this.base.sha)).map(c => ({ ...c, ...notes(c.body) })) }; return this.logs.list; }

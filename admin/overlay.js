@@ -5,7 +5,7 @@
   if (!edit && window.__inApp) addEventListener('click', e => {
     const a = e.target.closest?.('a[href]'); if (!a) return; const h = a.getAttribute('href');
     if (h.startsWith('#')) { e.preventDefault(); (h === '#' ? document.documentElement : document.getElementById(h.slice(1)))?.scrollIntoView({ behavior: 'smooth' }); return; }
-    e.preventDefault(); const go = { '': 'home', 'index.html': 'home', 'work.html': 'work', 'blog.html': 'blog' }[h.split('#')[0]]; if (go) parent.postMessage({ go }, '*');
+    e.preventDefault(); const f = h.split('#')[0].replace(/^\//, ''), go = { '': 'home', 'index.html': 'home' }[f] || /^([\w-]+)\.html$/.exec(f)?.[1]; if (go) parent.postMessage({ go }, '*');
   });
   if (!edit || parent === window) return;
   const say = m => parent.postMessage({ dash: 1, page, rev, ...m }, '*');
