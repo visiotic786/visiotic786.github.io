@@ -355,9 +355,9 @@ async function files() {
 }
 async function details() {
   const d = await call('details'), i = {}, inp = (k, p) => i[k] = el('input', { value: d[k], ...p });
-  const names = { 'index.html': 'Home page', 'work.html': 'Work page', 'blog.html': 'Blog' }, seo = {};
-  view.replaceChildren(el('h2', {}, 'Contact and Google'), el('p', { class: 'lead' }, 'Change it once here and it updates everywhere on the site.'), el('div', { class: 'form' }, f('Email', inp('email', { type: 'email' }), 'Contact form messages go to the email set in Web3Forms. That cannot be changed here.'), f('Phone / WhatsApp', inp('phone')), f('Instagram link', inp('instagram')), f('YouTube channel link', inp('youtube')), el('p', { class: 'hint' }, 'The CV PDF is a separate file. If you change your email or number, upload a new PDF in "Photos and files".'),
-    ...Object.entries(d.seo).flatMap(([k, v]) => { seo[k] = { title: el('input', { value: v.title }), description: el('textarea', { value: v.description }) }; return [el('h3', {}, 'On Google: ' + names[k]), f('Title', seo[k].title), f('Description', seo[k].description)]; }),
+  const seo = {};
+  view.replaceChildren(el('h2', {}, 'Contact and Google'), el('p', { class: 'lead' }, 'Change it once here and it updates everywhere on the site.'), el('div', { class: 'form' }, f('Email', inp('email', { type: 'email' }), 'Contact form messages go to the email set in Web3Forms. That cannot be changed here.'), f('Phone / WhatsApp', inp('phone')), f('Instagram link', inp('instagram')), d.youtube ? f('YouTube channel link', inp('youtube')) : '', el('p', { class: 'hint' }, 'The CV PDF is a separate file. If you change your email or number, upload a new PDF in "Photos and files".'),
+    ...Object.entries(d.seo).flatMap(([k, v]) => { seo[k] = { title: el('input', { value: v.title }), description: el('textarea', { value: v.description }) }; return [el('h3', {}, 'On Google: ' + (v.name || k)), f('Title', seo[k].title), f('Description', seo[k].description)]; }),
     el('div', {}, el('button', { type: 'button', class: 'main', onclick: act(async () => { await call('setDetails', { ...Object.fromEntries(Object.entries(i).map(([k, e]) => [k, e.value.trim()])), seo: Object.fromEntries(Object.entries(seo).map(([k, v]) => [k, { title: v.title.value, description: v.description.value }])) }); await again(); toast('Saved'); }) }, 'Save'))));
 }
 async function trash() {
